@@ -32,6 +32,7 @@ jobs:
         run: docker compose --project-name msw -f docker-compose.yml up -d
 
       - name: 🔨 Build
+        id: build
         run: |
           chmod +x ./gradlew
           ./gradlew build -x test
@@ -40,3 +41,28 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew test
+
+      # CVE check: fails the build on open CRITICAL/HIGH CVEs in the dependencies.
+      # To accept a CVE, add its id to .trivyignore (with a reason).
+      # Runs even when the tests fail, so both results are visible in one run.
+      - name: 🛡️ CVE check backend (dependencies bundled in the jar)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: rootfs
+          scan-ref: backend/build/libs
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          exit-code: 1
+          trivyignores: .trivyignore
+
+      - name: 🛡️ CVE check frontend (package-lock.json)
+        if: ${{ !cancelled() }}
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: frontend
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          exit-code: 1
+          trivyignores: .trivyignore

@@ -1,0 +1,5 @@
+# CVEs that are accepted and must not fail the CVE check in .github/workflows/verify.yml.
+# One id per line, always with a reason. Optionally let the exclusion expire, so it gets re-evaluated:
+#
+#   # not exploitable: we never parse untrusted YAML
+#   CVE-2022-1471 exp:2027-03-31
