@@ -2,10 +2,6 @@ name: Verify
 
 on:
   push:
-    paths-ignore:
-      - '**.md'
-      - '.git/'
-      - '.idea'
     pull_request:
       types:
         - opened
@@ -41,6 +37,23 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew test
+
+      # The frontend is built the same way frontend/Dockerfile does it.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: 🔨 Build Frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+        env:
+          # like the Docker build: do not treat lint warnings as errors
+          CI: false
+          GENERATE_SOURCEMAP: false
 
       # CVE check: fails the build on open CRITICAL/HIGH CVEs in the dependencies.
       # To accept a CVE, add its id to .trivyignore (with a reason).

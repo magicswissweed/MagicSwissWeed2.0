@@ -7,6 +7,9 @@ on:
   push:
     branches:
       - master
+  # Auto-merged Dependabot pull requests do not trigger the push above, so refresh the graph every night as well.
+  schedule:
+    - cron: '0 3 * * *'
   workflow_dispatch:
 
 permissions:
