@@ -12,11 +12,14 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -61,5 +64,27 @@ class FirebaseAccountServiceImplTest {
 
         assertDoesNotExposeUid(assertThrows(FirebaseAccountException.class,
                 () -> firebaseAccountService.accountExists(EXT_USER_ID)));
+    }
+
+    @Test
+    void shouldDeleteAccount() throws Exception {
+        firebaseAccountService.deleteAccountIfExists(EXT_USER_ID);
+
+        verify(firebaseAuth).deleteUser(UID);
+    }
+
+    @Test
+    void shouldIgnoreMissingAccountOnDeletion() throws Exception {
+        doThrow(ACCOUNT_NOT_FOUND).when(firebaseAuth).deleteUser(UID);
+
+        assertDoesNotThrow(() -> firebaseAccountService.deleteAccountIfExists(EXT_USER_ID));
+    }
+
+    @Test
+    void shouldFailIfAccountCannotBeDeleted() throws Exception {
+        doThrow(UNAVAILABLE).when(firebaseAuth).deleteUser(UID);
+
+        assertDoesNotExposeUid(assertThrows(FirebaseAccountException.class,
+                () -> firebaseAccountService.deleteAccountIfExists(EXT_USER_ID)));
     }
 }

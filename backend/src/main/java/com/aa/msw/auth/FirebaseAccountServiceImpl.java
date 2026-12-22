@@ -33,4 +33,15 @@ public class FirebaseAccountServiceImpl implements FirebaseAccountService {
             throw new FirebaseAccountException(e.getErrorCode());
         }
     }
+
+    @Override
+    public void deleteAccountIfExists(UserExtId extUserId) {
+        try {
+            firebaseAuth.deleteUser(extUserId.getId());
+        } catch (FirebaseAuthException e) {
+            if (!isAccountMissing(e)) {
+                throw new FirebaseAccountException(e.getErrorCode());
+            }
+        }
+    }
 }

@@ -25,6 +25,12 @@ public class FirebaseAccountServiceMock implements FirebaseAccountService {
         return !missingAccounts.contains(extUserId.getId());
     }
 
+    @Override
+    public void deleteAccountIfExists(UserExtId extUserId) {
+        throwIfUnavailable();
+        missingAccounts.add(extUserId.getId());
+    }
+
     public void removeAccount(String extUserId) {
         missingAccounts.add(extUserId);
     }
