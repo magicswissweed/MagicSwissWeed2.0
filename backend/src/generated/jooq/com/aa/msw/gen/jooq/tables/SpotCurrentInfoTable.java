@@ -34,6 +34,7 @@ import org.jooq.TableOptions;
 import org.jooq.UniqueKey;
 import org.jooq.impl.DSL;
 import org.jooq.impl.Internal;
+import org.jooq.impl.LazySchema;
 import org.jooq.impl.SQLDataType;
 import org.jooq.impl.TableImpl;
 
@@ -79,7 +80,7 @@ public class SpotCurrentInfoTable extends TableImpl<SpotCurrentInfoTableRecord> 
     }
 
     private SpotCurrentInfoTable(Name alias, Table<SpotCurrentInfoTableRecord> aliased, Field<?>[] parameters, Condition where) {
-        super(alias, null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
+        super(alias, aliased == null ? new LazySchema(DSL.name("public"), DSL.comment(""), () -> Public.PUBLIC) : null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
     }
 
     /**
@@ -134,7 +135,7 @@ public class SpotCurrentInfoTable extends TableImpl<SpotCurrentInfoTableRecord> 
 
         @Override
         public SpotCurrentInfoTablePath as(Table<?> alias) {
-            return new SpotCurrentInfoTablePath(alias.getQualifiedName(), this);
+            return new SpotCurrentInfoTablePath(alias.getUnqualifiedName(), this);
         }
     }
 
@@ -177,7 +178,7 @@ public class SpotCurrentInfoTable extends TableImpl<SpotCurrentInfoTableRecord> 
 
     @Override
     public SpotCurrentInfoTable as(Table<?> alias) {
-        return new SpotCurrentInfoTable(alias.getQualifiedName(), this);
+        return new SpotCurrentInfoTable(alias.getUnqualifiedName(), this);
     }
 
     /**
