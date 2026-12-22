@@ -11,6 +11,7 @@ import ReactDOM from 'react-dom/client';
 import {firebaseUI} from './firebase/FirebaseConfig';
 import {UserAuthContextProvider} from './user/UserAuthContext';
 import {MswOverviewPage} from './overview/MswOverviewPage';
+import {MswPrivacyPage} from "./privacy/MswPrivacyPage";
 import {ErrorNotFound} from "./error/404";
 import {AuthModalProvider} from './user/AuthModalContext';
 import {GoogleMapsProvider} from "./map-provider/GoogleMapsProvider";
@@ -30,6 +31,7 @@ root.render(
                             <Routes>
                                 <Route path="/" element={<Navigate replace to="/spots"/>}/>
                                 <Route path="/spots" element={<MswOverviewPage/>}/>
+                                <Route path="/privacy" element={<MswPrivacyPage/>}/>
                                 <Route path="*" element={<ErrorNotFound/>}/>
                             </Routes>
                         </BrowserRouter>
