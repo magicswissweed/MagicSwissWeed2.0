@@ -11,6 +11,7 @@ import {
 import {firebaseAuth} from '../firebase/FirebaseConfig';
 import {UserApi} from '../gen/msw-api-ts';
 import {authConfiguration} from '../api/config/AuthConfiguration';
+import {isAxiosError} from "axios";
 
 
 // @ts-ignore
@@ -18,6 +19,17 @@ const userAuthContext: Context<any> = createContext();
 
 export function useUserAuth() {
     return useContext(userAuthContext);
+}
+
+function isAccountGone(error: unknown) {
+    return isAxiosError(error) && error.response?.status === 401;
+}
+
+async function logOutIfAccountIsGone(error: unknown) {
+    if (!isAccountGone(error)) {
+        throw error;
+    }
+    await signOut(firebaseAuth);
 }
 
 // @ts-ignore
@@ -34,7 +46,7 @@ export function UserAuthContextProvider({children}) {
                         new UserApi(config).registerUser().then(() => { // Maybe register, maybe downsync, maybe nothing
                             setToken(token) // token is set after making sure that the user is created in the backend
                             setUser(currentuser);
-                        });
+                        }).catch(logOutIfAccountIsGone);
                     });
                 })
             } else {
