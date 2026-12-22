@@ -41,5 +41,6 @@ out/
 .vscode/
 /deployment/
 
-### Lokale Entwürfe (feature-spec Skill) ###
+### Lokale Arbeitsdateien der Claude-Skills ###
 /.local/
+/.claude/worktrees/
