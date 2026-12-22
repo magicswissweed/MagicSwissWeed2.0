@@ -47,6 +47,9 @@
     "@types/pulltorefreshjs": "^0.1.7",
     "@types/react-plotly.js": "^2.6.3"
   },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7"
+  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
