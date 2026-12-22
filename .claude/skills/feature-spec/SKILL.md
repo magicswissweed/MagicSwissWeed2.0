@@ -43,26 +43,8 @@ User, in dem jede offene Entscheidung geklärt wird.
 
 ### 3. Grillen: alle offenen Fragen klären
 
-Interviewe den User unerbittlich zu jedem Aspekt des Vorhabens, bis ein gemeinsames Verständnis besteht. Geh den
-Entscheidungsbaum Ast für Ast durch und löse Abhängigkeiten zwischen Entscheidungen der Reihe nach auf.
-
-- Kann eine Frage durch Erkunden der Codebase beantwortet werden, erkunde die Codebase statt zu fragen.
-- Gib zu **jeder** Frage deine empfohlene Antwort mit kurzer Begründung.
-- Fragen nummerieren (F1, F2, …), damit der User knapp antworten kann. Wenige Fragen pro Runde, die grundlegenden
-  zuerst.
-- Erkläre Fachbegriffe und Code-Zusammenhänge, wenn der User den Code nicht kennt; nimm nichts als bekannt an.
-- Hinterfrage auch eigene frühere Vorschläge, wenn der User nachhakt („warum?“), statt sie zu verteidigen.
-
-Typische Äste:
-
-- Scope und Abgrenzung: Was gehört nicht dazu? Was kommt in Folge-Issues?
-- Fachliches Verhalten inkl. Fehlerfälle (Fail Fast oder Fallback?), Grenzwerte, Opt-in/Default.
-- Architektur: Wo liegt was (Package, Verantwortlichkeit, Schichtgrenzen)? Wie fliessen Daten? Wer darf was lesen?
-- Externe Datenquellen: Länder und Anbieter, fehlende oder veraltete Messwerte, Ausfall der Quelle.
-- UI: Verhalten auf Mobile und als PWA, Dark Mode, Lade- und Fehlerzustände.
-- Security: öffentlich oder nur mit Login (Firebase), Zugriff auf fremde Spots, Validierung an Systemgrenzen, Secrets.
-- Betrieb: Logs, neue Konfiguration oder Secrets auf dem Server, Deployment.
-- Tests, Doku, Migration bestehender Daten, API-/Client-Generierung.
+Rufe den Skill `grill-me` auf (Skill-Tool) und führe das Interview nach dessen Anleitung. Der „Plan“ ist dabei das
+Vorhaben aus dem Issue. Weiter zu Schritt 4 erst, wenn keine Entscheidung mehr offen ist.
 
 ### 4. Refactorings abspalten
 
