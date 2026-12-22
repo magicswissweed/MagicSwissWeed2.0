@@ -1,13 +1,9 @@
 package com.aa.msw.mocks.auth;
 
+import com.aa.msw.auth.RequestUserLoader;
 import com.aa.msw.auth.threadlocal.UserContext;
-import com.aa.msw.database.exceptions.NoSuchUserException;
 import com.aa.msw.database.helpers.id.UserExtId;
-import com.aa.msw.database.helpers.id.UserId;
-import com.aa.msw.database.repository.dao.UserDao;
-import com.aa.msw.database.services.UserDbService;
 import com.aa.msw.integrationtest.TestUser;
-import com.aa.msw.model.User;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.commons.lang3.NotImplementedException;
@@ -21,12 +17,10 @@ import static com.aa.msw.integrationtest.TestUser.ALL_TEST_USERS;
 @Component
 public class TestRequestUserInterceptor implements HandlerInterceptor {
 
-    private final UserDao userDao;
-    private final UserDbService userDbService;
+    private final RequestUserLoader requestUserLoader;
 
-    public TestRequestUserInterceptor(UserDao userDao, UserDbService userDbService) {
-        this.userDao = userDao;
-        this.userDbService = userDbService;
+    public TestRequestUserInterceptor(RequestUserLoader requestUserLoader) {
+        this.requestUserLoader = requestUserLoader;
     }
 
     @Override
@@ -34,19 +28,7 @@ public class TestRequestUserInterceptor implements HandlerInterceptor {
         String token = request.getHeader("authorization");
         TestUser testUser = getTestUser(token);
         UserExtId extUserId = new UserExtId(testUser.extUserId());
-        User user;
-        try {
-            user = userDao.getUser(extUserId);
-            UserContext.setCurrentUser(user);
-        } catch (NoSuchUserException e) { // on register or downsync from firebase
-            user = new User(
-                    new UserId(),
-                    extUserId,
-                    testUser.email(),
-                    "");
-            UserContext.setCurrentUser(user);
-            userDbService.registerUserAndAddPublicSpots();
-        }
+        requestUserLoader.loadOrRegisterUser(extUserId, testUser.email());
 
         return true;
     }

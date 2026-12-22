@@ -1,8 +1,6 @@
 package com.aa.msw.auth;
 
 import com.aa.msw.api.WebConfig;
-import com.aa.msw.database.repository.dao.UserDao;
-import com.aa.msw.database.services.UserDbService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -37,9 +35,7 @@ class SecurityConfigurationTest {
     @MockitoBean
     private JwtDecoder jwtDecoder;
     @MockitoBean
-    private UserDao userDao;
-    @MockitoBean
-    private UserDbService userDbService;
+    private RequestUserLoader requestUserLoader;
 
     @Test
     void preflightIsAnsweredWithoutAuthentication() throws Exception {

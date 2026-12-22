@@ -1,12 +1,7 @@
 package com.aa.msw.auth;
 
 import com.aa.msw.auth.threadlocal.UserContext;
-import com.aa.msw.database.exceptions.NoSuchUserException;
 import com.aa.msw.database.helpers.id.UserExtId;
-import com.aa.msw.database.helpers.id.UserId;
-import com.aa.msw.database.repository.dao.UserDao;
-import com.aa.msw.database.services.UserDbService;
-import com.aa.msw.model.User;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthException;
 import com.google.firebase.auth.FirebaseToken;
@@ -27,12 +22,10 @@ public class RequestUserInterceptor implements HandlerInterceptor {
 
     private static final Logger LOG = LoggerFactory.getLogger(RequestUserInterceptor.class);
 
-    private final UserDao userDao;
-    private final UserDbService userDbService;
+    private final RequestUserLoader requestUserLoader;
 
-    public RequestUserInterceptor(UserDao userDao, UserDbService userDbService) {
-        this.userDao = userDao;
-        this.userDbService = userDbService;
+    public RequestUserInterceptor(RequestUserLoader requestUserLoader) {
+        this.requestUserLoader = requestUserLoader;
     }
 
     @Transactional
@@ -43,19 +36,7 @@ public class RequestUserInterceptor implements HandlerInterceptor {
             try {
                 FirebaseToken decodedToken = FirebaseAuth.getInstance().verifyIdToken(jwt.getTokenValue());
                 UserExtId extUserId = new UserExtId(decodedToken.getUid());
-                User user;
-                try {
-                    user = userDao.getUser(extUserId);
-                    UserContext.setCurrentUser(user);
-                } catch (NoSuchUserException e) { // on register or downsync from firebase
-                    user = new User(
-                            new UserId(),
-                            extUserId,
-                            decodedToken.getEmail(),
-                            "");
-                    UserContext.setCurrentUser(user);
-                    userDbService.registerUserAndAddPublicSpots();
-                }
+                requestUserLoader.loadOrRegisterUser(extUserId, decodedToken.getEmail());
             } catch (FirebaseAuthException e) {
                 LOG.info("Exception when decoding token: " + e.getMessage());
             }
