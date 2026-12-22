@@ -4,6 +4,7 @@ import {Button} from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import {useUserAuth} from "../UserAuthContext";
 import user_icon from '../../assets/user_icon.svg';
+import {MswDeleteAccountModal} from "./MswDeleteAccountModal";
 import {MswThemeSwitch} from "../../overview/theme/MswThemeSwitch";
 
 export const MswProfileModal = () => {
@@ -11,6 +12,13 @@ export const MswProfileModal = () => {
     const [showProfileModal, setShowProfileModal] = useState(false);
     const handleShowProfileModal = () => setShowProfileModal(true);
     const handleCloseProfileModal = () => setShowProfileModal(false);
+
+    const [showDeleteAccountModal, setShowDeleteAccountModal] = useState(false);
+    const handleCloseDeleteAccountModal = () => setShowDeleteAccountModal(false);
+    const handleSwitchToDeleteAccountModal = () => {
+        handleCloseProfileModal();
+        setShowDeleteAccountModal(true);
+    };
 
     // @ts-ignore
     const {user, logOut} = useUserAuth();
@@ -39,6 +47,11 @@ export const MswProfileModal = () => {
                         )}
                         <MswThemeSwitch/>
                         <Button className='logoutButton' variant='danger' onClick={logOut}>Log Out</Button>
+                        <div className='deleteAccountButton'>
+                            <Button variant='link' size='sm' onClick={handleSwitchToDeleteAccountModal}>
+                                Delete account
+                            </Button>
+                        </div>
                     </div>
                 </Modal.Body>
                 <Modal.Footer>
@@ -47,6 +60,7 @@ export const MswProfileModal = () => {
                     </Button>
                 </Modal.Footer>
             </Modal>
+            <MswDeleteAccountModal isOpen={showDeleteAccountModal} closeModal={handleCloseDeleteAccountModal}/>
         </>
     );
 };

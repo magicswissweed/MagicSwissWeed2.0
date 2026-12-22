@@ -61,7 +61,7 @@ export function UserAuthContextProvider({children}) {
 
     return (
         <userAuthContext.Provider
-            value={{user, token, logIn, signUp, logOut, sendForgotPasswordEmail, googleSignIn}}
+            value={{user, token, logIn, signUp, logOut, sendForgotPasswordEmail, googleSignIn, deleteAccount}}
         >
             {children}
         </userAuthContext.Provider>
@@ -85,6 +85,13 @@ export function UserAuthContextProvider({children}) {
     async function logOut() {
         await signOut(firebaseAuth);
         document.location.reload();
+    }
+
+    async function deleteAccount() {
+        const token = await firebaseAuth.currentUser!.getIdToken(false);
+        const config = await authConfiguration(token);
+        await new UserApi(config).deleteUser();
+        await logOut();
     }
 
     function googleSignIn() {
