@@ -17,7 +17,9 @@ public class UserDbService {
 
     @Transactional
     public void registerUserAndAddPublicSpots() {
-        userDao.persist(UserContext.getCurrentUser());
-        spotDbService.addAllPublicSpotsToUser();
+        boolean isNewUser = userDao.persistIfNotExists(UserContext.getCurrentUser());
+        if (isNewUser) {
+            spotDbService.addAllPublicSpotsToUser();
+        }
     }
 }

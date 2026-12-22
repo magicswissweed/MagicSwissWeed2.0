@@ -1,6 +1,7 @@
 package com.aa.msw.auth;
 
 import com.aa.msw.auth.threadlocal.UserContext;
+import com.aa.msw.database.exceptions.NoSuchUserException;
 import com.aa.msw.database.helpers.id.UserExtId;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthException;
@@ -30,13 +31,13 @@ public class RequestUserInterceptor implements HandlerInterceptor {
 
     @Transactional
     @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws NoSuchUserException {
         Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         if (principal instanceof Jwt jwt) {
             try {
                 FirebaseToken decodedToken = FirebaseAuth.getInstance().verifyIdToken(jwt.getTokenValue());
                 UserExtId extUserId = new UserExtId(decodedToken.getUid());
-                requestUserLoader.loadOrRegisterUser(extUserId, decodedToken.getEmail());
+                return requestUserLoader.loadOrRegisterUser(extUserId, decodedToken.getEmail(), response);
             } catch (FirebaseAuthException e) {
                 LOG.info("Exception when decoding token: " + e.getMessage());
             }

@@ -2,6 +2,7 @@ package com.aa.msw.mocks.auth;
 
 import com.aa.msw.auth.RequestUserLoader;
 import com.aa.msw.auth.threadlocal.UserContext;
+import com.aa.msw.database.exceptions.NoSuchUserException;
 import com.aa.msw.database.helpers.id.UserExtId;
 import com.aa.msw.integrationtest.TestUser;
 import jakarta.servlet.http.HttpServletRequest;
@@ -24,13 +25,11 @@ public class TestRequestUserInterceptor implements HandlerInterceptor {
     }
 
     @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws NoSuchUserException {
         String token = request.getHeader("authorization");
         TestUser testUser = getTestUser(token);
         UserExtId extUserId = new UserExtId(testUser.extUserId());
-        requestUserLoader.loadOrRegisterUser(extUserId, testUser.email());
-
-        return true;
+        return requestUserLoader.loadOrRegisterUser(extUserId, testUser.email(), response);
     }
 
     private TestUser getTestUser(String tokenValue) {
