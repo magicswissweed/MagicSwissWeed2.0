@@ -49,6 +49,7 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.77.0
           scan-type: rootfs
           scan-ref: backend/build/libs
           scanners: vuln
@@ -60,6 +61,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.77.0
           scan-type: fs
           scan-ref: frontend
           scanners: vuln
