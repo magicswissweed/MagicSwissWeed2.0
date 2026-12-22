@@ -48,7 +48,8 @@
     "@types/react-plotly.js": "^2.6.3"
   },
   "overrides": {
-    "@grpc/grpc-js": "^1.14.7"
+    "@grpc/grpc-js": "^1.14.7",
+    "underscore": "^1.13.8"
   },
   "scripts": {
     "start": "react-scripts start",
