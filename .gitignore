@@ -39,6 +39,4 @@ out/
 
 ### VS Code ###
 .vscode/
-/deployment/**
-!deployment/README.md
-!deployment/public-spots.sql
+/deployment/

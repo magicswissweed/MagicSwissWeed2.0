@@ -97,4 +97,4 @@ Client). They are grouped per API, each directory with its own environments:
 
 - [Frontend](frontend/README.md)
 - [Backend](backend/README.md)
-- [Deployment](deployment/README.md)
+- [Deployment](docs/deployment/README.md)
