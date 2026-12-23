@@ -3,7 +3,7 @@ import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
 plugins {
     java
     id("idea")
-    id("org.springframework.boot") version "4.1.2"
+    id("org.springframework.boot") version "4.1.4"
     id("io.spring.dependency-management") version "1.1.7"
     id("org.flywaydb.flyway") version "9.7.0"
     id("org.openapi.generator") version "7.5.0"
@@ -32,7 +32,10 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-jackson2")
     implementation("org.openapitools:jackson-databind-nullable:0.2.12")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
-    implementation("com.google.firebase:firebase-admin:9.11.0")
+    implementation("com.google.firebase:firebase-admin:9.12.0")
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-jre")
+    }
     implementation("org.locationtech.proj4j:proj4j:1.4.1")
     implementation("org.locationtech.proj4j:proj4j-epsg:1.4.1")
 
