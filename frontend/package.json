@@ -19,7 +19,7 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@types/uuid": "^10.0.0",
-    "axios": "^1.13.2",
+    "axios": "^1.21.0",
     "bootstrap": "^5.3.8",
     "firebase": "^12.19.0",
     "jwt-decode": "^4.0.0",
