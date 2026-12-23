@@ -54,7 +54,9 @@
     "serialize-javascript": "^7.0.3",
     "resolve-url-loader": "^5.0.0",
     "@svgr/webpack": "^8.1.0",
-    "webpack-dev-middleware": "^7.4.6"
+    "webpack-dev-middleware": "^7.4.6",
+    "css-select": "^7.0.0",
+    "htmlparser2": "^12.0.0"
   },
   "scripts": {
     "start": "react-scripts start",
