@@ -8,6 +8,7 @@
     "@firebase-oss/ui-core": "^7.3.0",
     "@firebase-oss/ui-react": "^7.3.0",
     "@firebase-oss/ui-styles": "^7.0.2-beta",
+    "@fontsource/montserrat": "^5.3.1",
     "@hello-pangea/dnd": "^18.0.1",
     "@khmyznikov/pwa-install": "^0.6.3",
     "@react-google-maps/api": "^2.20.8",

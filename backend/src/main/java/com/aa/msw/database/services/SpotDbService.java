@@ -3,6 +3,7 @@ package com.aa.msw.database.services;
 import com.aa.msw.auth.threadlocal.UserContext;
 import com.aa.msw.database.exceptions.NoDataAvailableException;
 import com.aa.msw.database.helpers.UserToSpot;
+import com.aa.msw.database.helpers.id.SpotId;
 import com.aa.msw.database.helpers.id.UserToSpotId;
 import com.aa.msw.database.repository.dao.*;
 import com.aa.msw.gen.api.ApiStationId;
@@ -52,11 +53,23 @@ public class SpotDbService {
 
     @Transactional
     public void updatePrivateSpot(Spot updatedSpot) {
-        Spot existingSpot = spotDao.get(updatedSpot.getId());
-        if (!existingSpot.isPublic() && userToSpotDao.userHasSpot(existingSpot.getId())) {
-            spotDao.update(updatedSpot);
+        SpotId spotId = updatedSpot.getId();
+        if (!userToSpotDao.userHasSpot(spotId) || spotDao.isPublicSpot(spotId)) {
+            return;
         }
+        spotDao.update(updatedSpot);
         updateSpotCurrentInfo(updatedSpot, getCurrentFlowStatusEnum(updatedSpot));
+    }
+
+    @Transactional
+    public void removeSpotFromCurrentUser(SpotId spotId) {
+        if (!userToSpotDao.userHasSpot(spotId)) {
+            return;
+        }
+        userToSpotDao.removeSpotFromCurrentUser(spotId);
+        if (!spotDao.isPublicSpot(spotId)) {
+            spotDao.delete(spotId);
+        }
     }
 
     @Transactional

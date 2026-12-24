@@ -182,6 +182,19 @@ paths:
       responses:
         '200':
           description: Registration was successful.
+  /api/v1/user:
+    delete:
+      summary: Delete the logged-in user with all personal data, including the Firebase account.
+      security:
+        - bearerAuth: [ ]
+      operationId: deleteUser
+      tags:
+        - user
+      responses:
+        '200':
+          description: The user was deleted.
+        '503':
+          description: Firebase is not available. Nothing was deleted.
   /api/v1/stations:
     get:
       summary: Get a list of all known measuring stations

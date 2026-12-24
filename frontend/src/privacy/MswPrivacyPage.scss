@@ -1,0 +1,29 @@
+@import "../ReactiveMixins";
+
+.privacy-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  text-align: left;
+  overflow-wrap: break-word;
+
+  @include small {
+    padding: 1.5rem 1rem;
+  }
+
+  h1 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+}

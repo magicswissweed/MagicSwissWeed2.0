@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import './MswFooter.scss';
 import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
+import {Link} from "react-router-dom";
 import {BuyMeACoffeeButton} from './BuyMeACoffeeButton';
 
 export const MswFooter = () => {
@@ -27,6 +28,9 @@ export const MswFooter = () => {
                             <Button variant="link" onClick={() => setShowAboutModal(true)}>
                                 About
                             </Button>
+                        </li>
+                        <li>
+                            <Link to="/privacy">Privacy Policy</Link>
                         </li>
                     </ul>
                 </div>

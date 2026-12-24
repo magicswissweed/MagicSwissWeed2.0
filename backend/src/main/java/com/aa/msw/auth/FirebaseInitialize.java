@@ -3,6 +3,7 @@ package com.aa.msw.auth;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.Gson;
 import lombok.Data;
@@ -20,6 +21,8 @@ import java.nio.charset.StandardCharsets;
 @Service
 public class FirebaseInitialize {
 
+    private static final int FIREBASE_TIMEOUT_IN_MILLIS = 10_000;
+
     private final FirebaseConfigProperties firebaseConfigProperties;
 
     public FirebaseInitialize(FirebaseConfigProperties firebaseConfigProperties) {
@@ -35,6 +38,8 @@ public class FirebaseInitialize {
 
         FirebaseOptions options = FirebaseOptions.builder()
                 .setCredentials(GoogleCredentials.fromStream(new ByteArrayInputStream(serviceAccountJson.getBytes(StandardCharsets.UTF_8))))
+                .setConnectTimeout(FIREBASE_TIMEOUT_IN_MILLIS)
+                .setReadTimeout(FIREBASE_TIMEOUT_IN_MILLIS)
                 .build();
 
         return FirebaseApp.initializeApp(options);
@@ -44,6 +49,12 @@ public class FirebaseInitialize {
     @Bean
     FirebaseMessaging firebaseMessaging(FirebaseApp firebaseApp) {
         return FirebaseMessaging.getInstance(firebaseApp);
+    }
+
+    @Profile("!test")
+    @Bean
+    FirebaseAuth firebaseAuth(FirebaseApp firebaseApp) {
+        return FirebaseAuth.getInstance(firebaseApp);
     }
 
     private void setPrivateKeyDependingOnLocalOderDockerImage() {
