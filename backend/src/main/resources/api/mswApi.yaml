@@ -36,6 +36,8 @@ paths:
       parameters:
         - name: stationId
           in: query
+          style: form
+          explode: true
           required: true
           schema:
             $ref: '#/components/schemas/ApiStationId'
