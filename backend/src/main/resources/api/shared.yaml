@@ -1,0 +1,65 @@
+components:
+  schemas:
+    ApiMeasurementType:
+      type: string
+      nullable: false
+      enum:
+        - FLOW
+        - HEIGHT
+        - TEMPERATURE
+    ApiStationId:
+      type: object
+      required: [ country, externalId ]
+      properties:
+        country:
+          type: string
+          description: ISO 3166-1 alpha-2 country code of the station (e.g. CH, FR, DE).
+        externalId:
+          type: string
+          description: The id of the station at its provider.
+    ApiSample:
+      type: object
+      required: [ timestamp, value, measurementType ]
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        value:
+          type: number
+          format: double
+        measurementType:
+          $ref: '#/components/schemas/ApiMeasurementType'
+    ApiLineEntry:
+      type: object
+      required: [ timestamp, value ]
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        value:
+          type: number
+          format: double
+    ApiStation:
+      type: object
+      required: [ id, label, latitude, longitude, supportedMeasurements ]
+      properties:
+        id:
+          $ref: '#/components/schemas/ApiStationId'
+        label:
+          type: string
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+        supportedMeasurements:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiMeasurementType'
+        state:
+          type: string
+          description: State / region the station is located in (e.g. Baden-Württemberg), if known.
+        sourceLink:
+          type: string
+          description: Full URL to the station page of the data source (the authority publishing the data).

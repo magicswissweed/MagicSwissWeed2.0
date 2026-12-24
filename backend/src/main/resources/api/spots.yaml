@@ -1,0 +1,168 @@
+spots:
+  get:
+    summary: Get SpotInformation-List including Current Sample and Forecast for non-logged-in user.
+    operationId: getSpots
+    tags:
+      - spots
+    responses:
+      '200':
+        description: Returns a List with Data for the Spots.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiSpotInformationList'
+spot:
+  post:
+    summary: Add a new private Spot.
+    security:
+      - bearerAuth: [ ]
+    operationId: addPrivateSpot
+    tags:
+      - spots
+    requestBody:
+      description: The new private Spot.
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [ spot, position ]
+            properties:
+              spot:
+                $ref: '#/components/schemas/ApiSpot'
+              position:
+                type: integer
+    responses:
+      '200':
+        description: Added private Spot successfully.
+spotById:
+  patch:
+    summary: Edit a private spot.
+    security:
+      - bearerAuth: [ ]
+    operationId: editPrivateSpot
+    parameters:
+      - name: spotId
+        description: The id of the spot to edit.
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+    requestBody:
+      description: The updated private spot.
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [ spot ]
+            properties:
+              spot:
+                $ref: '#/components/schemas/ApiSpot'
+    tags:
+      - spots
+    responses:
+      '200':
+        description: Edited private spot successfully.
+  delete:
+    summary: Remove a private spot.
+    security:
+      - bearerAuth: [ ]
+    operationId: deletePrivateSpot
+    parameters:
+      - name: spotId
+        description: The id of the spot to delete.
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+    tags:
+      - spots
+    responses:
+      '200':
+        description: Removed private spot successfully.
+spotsOrder:
+  patch:
+    summary: Change the order of the spots
+    security:
+      - bearerAuth: [ ]
+    requestBody:
+      description: The new order of the spots.
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SpotOrderList'
+    operationId: orderSpots
+    tags:
+      - spots
+    responses:
+      '200':
+        description: Ordered spots successfully
+
+components:
+  schemas:
+    ApiSpotInformationList:
+      type: array
+      items:
+        $ref: '#/components/schemas/ApiSpotInformation'
+    ApiSpot:
+      type: object
+      required: [ id, name, stationId, spotType, isPublic, measurementType, minValue, maxValue, station, withNotification ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        stationId:
+          $ref: 'shared.yaml#/components/schemas/ApiStationId'
+        spotType:
+          type: string
+          enum:
+            - RIVER_SURF
+            - BUNGEE_SURF
+        isPublic:
+          type: boolean
+        measurementType:
+          $ref: 'shared.yaml#/components/schemas/ApiMeasurementType'
+        minValue:
+          type: number
+          format: double
+        maxValue:
+          type: number
+          format: double
+        station:
+          $ref: 'shared.yaml#/components/schemas/ApiStation'
+        withNotification:
+          type: boolean
+    ApiSpotInformation:
+      allOf:
+        - $ref: '#/components/schemas/ApiSpot'
+        - type: object
+          required: [ flowStatusEnum, dataPending ]
+          properties:
+            currentSample:
+              $ref: 'shared.yaml#/components/schemas/ApiSample'
+            currentTemperature:
+              $ref: 'shared.yaml#/components/schemas/ApiSample'
+            flowStatusEnum:
+              $ref: '#/components/schemas/ApiFlowStatusEnum'
+            dataPending:
+              type: boolean
+              description: True when no sample data has been fetched yet for this spot's station (e.g. a newly added French spot). The frontend should show a "fetching data" placeholder.
+    ApiFlowStatusEnum:
+      type: string
+      nullable: false
+      enum:
+        - GOOD
+        - BAD
+        - TENDENCY_TO_BECOME_GOOD
+    SpotOrderList:
+      type: array
+      required: [ type, format ]
+      items:
+        type: string
+        format: uuid
