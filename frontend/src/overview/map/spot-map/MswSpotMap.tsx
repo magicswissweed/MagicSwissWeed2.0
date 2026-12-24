@@ -4,6 +4,7 @@ import {ApiSpotSpotTypeEnum} from "../../../gen/msw-api-ts";
 import {MswSpotMapPerCategory} from "./per-category/MswSpotMapPerCategory";
 import {Col, Form, Row} from "react-bootstrap";
 import {SpotModel} from "../../../model/SpotModel";
+import {MswGoogleMapsGate} from "../../../map-provider/MswGoogleMapsGate";
 
 interface MswSpotMapProps {
     riverSurfSpots: Array<SpotModel>,
@@ -15,8 +16,12 @@ export const MswSpotMap: React.FC<MswSpotMapProps> = (props: MswSpotMapProps) =>
 
     return <>
         <div className='map-including-switch-container'>
-            <MswSpotMapPerCategory spots={showSpotCategory === ApiSpotSpotTypeEnum.RiverSurf ?
-                props.riverSurfSpots : props.bungeeSurfSpots}/>
+            <div className="map-container">
+                <MswGoogleMapsGate>
+                    <MswSpotMapPerCategory spots={showSpotCategory === ApiSpotSpotTypeEnum.RiverSurf ?
+                        props.riverSurfSpots : props.bungeeSurfSpots}/>
+                </MswGoogleMapsGate>
+            </div>
 
             <Form>
                 <Row className="align-items-center">

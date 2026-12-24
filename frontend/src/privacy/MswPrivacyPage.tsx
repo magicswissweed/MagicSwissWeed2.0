@@ -2,6 +2,7 @@ import "./MswPrivacyPage.scss";
 import React, {useEffect} from "react";
 import {Link} from "react-router-dom";
 import {MswFooter} from "../footer/MswFooter";
+import {MswWithdrawGoogleMapsConsent} from "./MswWithdrawGoogleMapsConsent";
 
 export const MswPrivacyPage = () => {
     useEffect(() => {
@@ -13,7 +14,7 @@ export const MswPrivacyPage = () => {
             <Link to="/spots">← Back to overview</Link>
 
             <h1>Privacy Policy</h1>
-            <p>Last updated: 22 December 2026</p>
+            <p>Last updated: 24 December 2026</p>
 
             <h2>Who is responsible</h2>
             <p>
@@ -60,8 +61,8 @@ export const MswPrivacyPage = () => {
             <h2>Data stored in your browser</h2>
             <p>
                 Your browser stores your login state, your theme setting (light or dark), data needed for notifications
-                if you allow them, and whether you dismissed the prompt to install the app. We do not use this data to
-                track you.
+                if you allow them, whether you dismissed the prompt to install the app, and when you agreed to load
+                Google Maps. We do not use this data to track you.
             </p>
 
             <h2>Google services</h2>
@@ -80,10 +81,13 @@ export const MswPrivacyPage = () => {
                     <strong>Firebase Cloud Messaging</strong> delivers the notifications to your device.
                 </li>
                 <li>
-                    <strong>Google Maps</strong> shows the maps. It is loaded every time you open the app, without
-                    asking for your consent, and transmits your IP address to Google. Google Maps may load further
-                    content from Google, such as fonts. The legal basis is our legitimate interest in showing you where
-                    the spots and stations are (Art. 6(1)(f) GDPR).
+                    <strong>Google Maps</strong> shows the maps. It is only loaded after you agreed to it. It then
+                    transmits your IP address to Google, and Google may store data in your browser. The legal basis is
+                    your consent (Art. 6(1)(a) GDPR). We remember it in your browser until you withdraw it here or
+                    delete the data of this site in your browser. The{" "}
+                    <a target="_blank" rel="noreferrer" href="https://www.google.com/help/terms_maps/">terms of Google
+                        Maps</a> apply.
+                    <MswWithdrawGoogleMapsConsent/>
                 </li>
             </ul>
 
