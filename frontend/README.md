@@ -48,3 +48,6 @@ date, whenever a change
 - adds or removes a third party (scripts, fonts, APIs called from the browser, ...),
 - stores new personal data, in the database or in the browser,
 - or changes how long personal data is kept.
+
+New personal data also has to be added to the data export (`ApiUserDataExport` in `mswApi.yaml`), which users can download
+in their profile as a complete copy of their data.
