@@ -29,6 +29,16 @@ components:
           format: double
         measurementType:
           $ref: '#/components/schemas/ApiMeasurementType'
+    ApiLineEntry:
+      type: object
+      required: [ timestamp, value ]
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        value:
+          type: number
+          format: double
     ApiStation:
       type: object
       required: [ id, label, latitude, longitude, supportedMeasurements ]

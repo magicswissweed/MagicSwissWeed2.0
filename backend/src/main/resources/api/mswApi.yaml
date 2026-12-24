@@ -7,11 +7,11 @@ servers:
   - url: 'http://localhost:8080/'
 paths:
   /api/v1/sample/lastFewDays/{spotId}:
-    $ref: 'measurements.yaml#/lastFewDays'
+    $ref: 'sample.yaml#/lastFewDays'
   /api/v1/forecast:
-    $ref: 'measurements.yaml#/forecast'
+    $ref: 'forecast.yaml#/forecast'
   /api/v1/historicalYears:
-    $ref: 'measurements.yaml#/historicalYears'
+    $ref: 'historical.yaml#/historicalYears'
   /api/v1/spots:
     $ref: 'spots.yaml#/spots'
   /api/v1/spot:

@@ -1,0 +1,58 @@
+historicalYears:
+  get:
+    summary: Get historical data for all spots of user.
+    security:
+      - bearerAuth: [ ]
+    operationId: getHistoricalData
+    tags:
+      - historical
+    responses:
+      '200':
+        description: Returns historical data for all spots of user
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiHistoricalYearsList'
+
+components:
+  schemas:
+    ApiHistoricalYearsList:
+      type: array
+      items:
+        $ref: '#/components/schemas/StationToApiHistoricalYears'
+    StationToApiHistoricalYears:
+      type: object
+      required: [ station, historical ]
+      properties:
+        station:
+          $ref: 'shared.yaml#/components/schemas/ApiStationId'
+        historical:
+          $ref: '#/components/schemas/ApiHistoricalYears'
+    ApiHistoricalYears:
+      type: object
+      required: [ median, twentyFivePercentile, seventyFivePercentile, max, min, currentYear ]
+      properties:
+        median:
+          type: array
+          items:
+            $ref: 'shared.yaml#/components/schemas/ApiLineEntry'
+        twentyFivePercentile:
+          type: array
+          items:
+            $ref: 'shared.yaml#/components/schemas/ApiLineEntry'
+        seventyFivePercentile:
+          type: array
+          items:
+            $ref: 'shared.yaml#/components/schemas/ApiLineEntry'
+        max:
+          type: array
+          items:
+            $ref: 'shared.yaml#/components/schemas/ApiLineEntry'
+        min:
+          type: array
+          items:
+            $ref: 'shared.yaml#/components/schemas/ApiLineEntry'
+        currentYear:
+          type: array
+          items:
+            $ref: 'shared.yaml#/components/schemas/ApiLineEntry'

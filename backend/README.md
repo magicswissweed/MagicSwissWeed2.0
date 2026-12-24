@@ -24,9 +24,9 @@ flowchart TD
 The API is defined in `src/main/resources/api/`:
 
 - `mswApi.yaml` is the entry point for the generator. It lists all paths and references their definition by a short name,
-  e.g. `measurements.yaml#/forecast`.
-- Each area has its own file with its endpoints and schemas: `spots.yaml`, `measurements.yaml` (forecast, historical data,
-  last few days), `user.yaml`, `stations.yaml` and `notifications.yaml`.
+  e.g. `forecast.yaml#/forecast`.
+- Each area (tag) has its own file with its endpoints and schemas: `spots.yaml`, `sample.yaml` (last few days),
+  `forecast.yaml`, `historical.yaml`, `user.yaml`, `stations.yaml` and `notifications.yaml`.
 - `shared.yaml` contains the schemas used by at least two areas. A schema used by only one area belongs in the file of
   that area.
 
@@ -35,7 +35,7 @@ Rules, because of how the generator resolves references:
 - Every new path needs an entry in `mswApi.yaml`, otherwise it is not generated.
 - Never reference `mswApi.yaml` from another file. The generator would create duplicates like `ApiSample1`.
 - Objects used as query parameters need an explicit `style: form` and `explode: true` (see `stationId` in
-  `measurements.yaml`). Otherwise, the generated frontend code sends them differently.
+  `forecast.yaml`). Otherwise, the generated frontend code sends them differently.
 - The generator only reports misspelled keywords (e.g. `requird`) in `mswApi.yaml`, not in the other files. Check the diff
   of the generated code after every change.
 
