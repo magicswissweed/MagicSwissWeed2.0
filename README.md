@@ -93,6 +93,37 @@ Client). They are grouped per API, each directory with its own environments:
   npm start
 ```
 
+## AI agent sandbox (optional)
+
+[sbxenv.yaml](sbxenv.yaml) defines a [Docker Sandbox](https://docs.docker.com/ai/sandboxes/) for running Claude Code on
+this repo, isolated from the host: `sbx env run` creates and attaches, `sbx env rm` throws it away.
+
+### GitHub MCP server
+
+[.mcp.json](.mcp.json) connects the agent to the GitHub MCP server, with the token read from `GITHUB_MCP_PAT`. To enable
+it:
+
+1. Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens) limited to this
+   repository, with only the permissions the agent should have.
+2. On the host, store it as a sandbox secret. The sandbox only sees a placeholder; the proxy puts the real token into
+   requests to `api.githubcopilot.com`.
+
+    ```bash
+    printf '%s' "$YOUR_PAT" | sbx secret set-custom --sandbox msw \
+      --host api.githubcopilot.com --env GITHUB_MCP_PAT --value-stdin
+    ```
+
+3. If the sandbox already existed when you stored the secret, `GITHUB_MCP_PAT` is not set in it. `sbx secret ls` shows
+   the placeholder (`sbx-cs-…`); hand it to Claude Code inside the sandbox once:
+
+    ```bash
+    sbx exec msw sh -c 'cd ~/.claude && jq ".env.GITHUB_MCP_PAT = \"<placeholder>\"" settings.json > s.tmp && mv s.tmp settings.json'
+    ```
+
+4. Start the sandbox (`sbx env run`), approve the `github` server when Claude asks, and check it with `/mcp`. The
+   answer is stored in `.claude/settings.local.json`, which host and sandbox share: declining the server on the host
+   also disables it in the sandbox.
+
 ## More Information
 
 - [Frontend](frontend/README.md)

@@ -40,3 +40,7 @@ out/
 ### VS Code ###
 .vscode/
 /deployment/
+
+### Lokale Arbeitsdateien der Claude-Skills ###
+/.local/
+/.claude/worktrees/
