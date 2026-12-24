@@ -15,8 +15,10 @@ export const MswSpotMap: React.FC<MswSpotMapProps> = (props: MswSpotMapProps) =>
 
     return <>
         <div className='map-including-switch-container'>
-            <MswSpotMapPerCategory spots={showSpotCategory === ApiSpotSpotTypeEnum.RiverSurf ?
-                props.riverSurfSpots : props.bungeeSurfSpots}/>
+            <div className="map-container">
+                <MswSpotMapPerCategory spots={showSpotCategory === ApiSpotSpotTypeEnum.RiverSurf ?
+                    props.riverSurfSpots : props.bungeeSurfSpots}/>
+            </div>
 
             <Form>
                 <Row className="align-items-center">

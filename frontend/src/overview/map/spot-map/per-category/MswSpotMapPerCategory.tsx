@@ -116,29 +116,27 @@ export const MswSpotMapPerCategory = ({spots}: MswSpotMapPropsPerCategory) => {
     if (!isLoaded) return <p>Loading maps...</p>;
 
     return (
-        <div className="map-container">
-            <GoogleMap
-                mapContainerStyle={{width: "100%", height: "100%"}}
-                zoom={8}
-                center={mapCenter}
-                onLoad={handleMapLoad}
-                onClick={() => setSelectedSpot(null)}
-                options={{styles: theme === 'dark' ? darkMapStyle : lightMapStyle}}
-            >
-                {selectedSpot && selectedPosition && (
-                    <InfoWindow
-                        position={selectedPosition}
-                        onCloseClick={() => setSelectedSpot(null)}
-                        options={{headerDisabled: true}}
-                    >
-                        <p style={{textTransform: "none"}} className="info-window-content">
-                            {selectedSpot.name}: {selectedSpot.currentSample
-                            ? `${formatValue(selectedSpot.currentSample.value)} ${measurementUnit(selectedSpot.measurementType)}`
-                            : 'Data is being fetched...'}
-                        </p>
-                    </InfoWindow>
-                )}
-            </GoogleMap>
-        </div>
+        <GoogleMap
+            mapContainerStyle={{width: "100%", height: "100%"}}
+            zoom={8}
+            center={mapCenter}
+            onLoad={handleMapLoad}
+            onClick={() => setSelectedSpot(null)}
+            options={{styles: theme === 'dark' ? darkMapStyle : lightMapStyle}}
+        >
+            {selectedSpot && selectedPosition && (
+                <InfoWindow
+                    position={selectedPosition}
+                    onCloseClick={() => setSelectedSpot(null)}
+                    options={{headerDisabled: true}}
+                >
+                    <p style={{textTransform: "none"}} className="info-window-content">
+                        {selectedSpot.name}: {selectedSpot.currentSample
+                        ? `${formatValue(selectedSpot.currentSample.value)} ${measurementUnit(selectedSpot.measurementType)}`
+                        : 'Data is being fetched...'}
+                    </p>
+                </InfoWindow>
+            )}
+        </GoogleMap>
     );
 };
