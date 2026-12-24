@@ -195,6 +195,23 @@ paths:
           description: The user was deleted.
         '503':
           description: Firebase is not available. Nothing was deleted.
+  /api/v1/user/export:
+    get:
+      summary: Get a copy of all personal data of the logged-in user, including the data stored in Firebase.
+      security:
+        - bearerAuth: [ ]
+      operationId: exportUserData
+      tags:
+        - user
+      responses:
+        '200':
+          description: All personal data of the user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiUserDataExport'
+        '503':
+          description: Firebase is not available. There is no partial export.
   /api/v1/stations:
     get:
       summary: Get a list of all known measuring stations
@@ -439,4 +456,81 @@ components:
       properties:
         token:
           type: string
-
+    ApiUserDataExport:
+      type: object
+      required: [ exportedAt, account, spots, pushTokens ]
+      properties:
+        exportedAt:
+          type: string
+          format: date-time
+        account:
+          $ref: '#/components/schemas/ApiExportedAccount'
+        firebaseAccount:
+          $ref: '#/components/schemas/ApiExportedFirebaseAccount'
+        spots:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiExportedSpot'
+        pushTokens:
+          type: array
+          items:
+            type: string
+    ApiExportedAccount:
+      type: object
+      required: [ firebaseId ]
+      properties:
+        firebaseId:
+          type: string
+        email:
+          type: string
+    ApiExportedFirebaseAccount:
+      type: object
+      description: The data stored in Firebase Authentication. Missing if the Firebase account does not exist anymore.
+      required: [ emailVerified, loginMethods ]
+      properties:
+        email:
+          type: string
+        emailVerified:
+          type: boolean
+        name:
+          type: string
+        photoUrl:
+          type: string
+        loginMethods:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+        lastLoginAt:
+          type: string
+          format: date-time
+    ApiExportedSpot:
+      type: object
+      required: [ name, spotType, station, measurementType, minValue, maxValue, isPublic, position, withNotification ]
+      properties:
+        name:
+          type: string
+        spotType:
+          type: string
+          enum:
+            - RIVER_SURF
+            - BUNGEE_SURF
+        station:
+          $ref: '#/components/schemas/ApiStationId'
+        measurementType:
+          $ref: '#/components/schemas/ApiMeasurementType'
+        minValue:
+          type: number
+          format: double
+        maxValue:
+          type: number
+          format: double
+        isPublic:
+          type: boolean
+        position:
+          type: integer
+          format: int32
+        withNotification:
+          type: boolean

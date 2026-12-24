@@ -5,6 +5,7 @@ import Modal from "react-bootstrap/Modal";
 import {useUserAuth} from "../UserAuthContext";
 import user_icon from '../../assets/user_icon.svg';
 import {MswDeleteAccountModal} from "./MswDeleteAccountModal";
+import {MswDownloadUserData} from "./MswDownloadUserData";
 import {MswThemeSwitch} from "../../overview/theme/MswThemeSwitch";
 
 export const MswProfileModal = () => {
@@ -47,6 +48,7 @@ export const MswProfileModal = () => {
                         )}
                         <MswThemeSwitch/>
                         <Button className='logoutButton' variant='danger' onClick={logOut}>Log Out</Button>
+                        <MswDownloadUserData/>
                         <div className='deleteAccountButton'>
                             <Button variant='link' size='sm' onClick={handleSwitchToDeleteAccountModal}>
                                 Delete account
