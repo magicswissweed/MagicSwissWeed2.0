@@ -1,0 +1,20 @@
+stations:
+  get:
+    summary: Get a list of all known measuring stations
+    operationId: getStations
+    tags:
+      - station
+    responses:
+      '200':
+        description: Returns a list of all known measuring stations (all providers).
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiStationList'
+
+components:
+  schemas:
+    ApiStationList:
+      type: array
+      items:
+        $ref: 'shared.yaml#/components/schemas/ApiStation'
