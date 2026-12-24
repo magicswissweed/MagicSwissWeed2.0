@@ -1,0 +1,31 @@
+name: Dependency Submission
+
+# Sends the resolved Gradle dependencies (including transitive ones) to the GitHub dependency graph.
+# Without this, Dependabot only knows the versions written in the build files and misses most backend CVEs.
+
+on:
+  push:
+    branches:
+      - master
+  # Auto-merged Dependabot pull requests do not trigger the push above, so refresh the graph every night as well.
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dependency-submission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Generate and submit dependency graph
+        uses: gradle/actions/dependency-submission@v6
