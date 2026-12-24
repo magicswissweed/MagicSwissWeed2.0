@@ -13,7 +13,7 @@ export const MswPrivacyPage = () => {
             <Link to="/spots">← Back to overview</Link>
 
             <h1>Privacy Policy</h1>
-            <p>Last updated: 22 December 2026</p>
+            <p>Last updated: 24 December 2026</p>
 
             <h2>Who is responsible</h2>
             <p>
@@ -80,10 +80,9 @@ export const MswPrivacyPage = () => {
                     <strong>Firebase Cloud Messaging</strong> delivers the notifications to your device.
                 </li>
                 <li>
-                    <strong>Google Maps</strong> shows the maps. It is loaded every time you open the app, without
-                    asking for your consent, and transmits your IP address to Google. Google Maps may load further
-                    content from Google, such as fonts. The legal basis is our legitimate interest in showing you where
-                    the spots and stations are (Art. 6(1)(f) GDPR).
+                    <strong>Google Maps</strong> shows the maps. It is loaded when you open a page or dialog with a map,
+                    without asking for your consent, and transmits your IP address to Google. The legal basis is our
+                    legitimate interest in showing you where the spots and stations are (Art. 6(1)(f) GDPR).
                 </li>
             </ul>
 

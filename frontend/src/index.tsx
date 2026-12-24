@@ -14,7 +14,6 @@ import {MswOverviewPage} from './overview/MswOverviewPage';
 import {MswPrivacyPage} from "./privacy/MswPrivacyPage";
 import {ErrorNotFound} from "./error/404";
 import {AuthModalProvider} from './user/AuthModalContext';
-import {GoogleMapsProvider} from "./map-provider/GoogleMapsProvider";
 import {MswThemeProvider} from "./theme/MswThemeProvider";
 
 const root = ReactDOM.createRoot(
@@ -25,18 +24,16 @@ root.render(
     <UserAuthContextProvider>
         <FirebaseUIProvider ui={firebaseUI}>
             <AuthModalProvider>
-                <GoogleMapsProvider>
-                    <MswThemeProvider>
-                        <BrowserRouter>
-                            <Routes>
-                                <Route path="/" element={<Navigate replace to="/spots"/>}/>
-                                <Route path="/spots" element={<MswOverviewPage/>}/>
-                                <Route path="/privacy" element={<MswPrivacyPage/>}/>
-                                <Route path="*" element={<ErrorNotFound/>}/>
-                            </Routes>
-                        </BrowserRouter>
-                    </MswThemeProvider>
-                </GoogleMapsProvider>
+                <MswThemeProvider>
+                    <BrowserRouter>
+                        <Routes>
+                            <Route path="/" element={<Navigate replace to="/spots"/>}/>
+                            <Route path="/spots" element={<MswOverviewPage/>}/>
+                            <Route path="/privacy" element={<MswPrivacyPage/>}/>
+                            <Route path="*" element={<ErrorNotFound/>}/>
+                        </Routes>
+                    </BrowserRouter>
+                </MswThemeProvider>
             </AuthModalProvider>
         </FirebaseUIProvider>
     </UserAuthContextProvider>,
