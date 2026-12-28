@@ -65,6 +65,14 @@ function isNotEmpty(array: Array<any> | undefined) {
     return array && array.length > 0;
 }
 
+function isDragHandle(target: EventTarget) {
+    return target instanceof Element && target.closest('[data-rfd-drag-handle-draggable-id]') !== null;
+}
+
+function isWritingNotes() {
+    return document.activeElement instanceof HTMLTextAreaElement;
+}
+
 export enum GraphTypeEnum {
     Forecast = 'FORECAST',
     Historical = 'HISTORICAL'
@@ -120,10 +128,26 @@ export const MswOverviewPage = () => {
     // Initialize pull-to-refresh for iOS PWA
     useEffect(() => {
         if (isIosPwa()) {
+            let hasTouchStartedOnDragHandle = false;
+            const rememberTouchStart = (event: TouchEvent) => {
+                const firstFinger = event.touches[0];
+                hasTouchStartedOnDragHandle = isDragHandle(firstFinger.target);
+            };
+            const beforePullToRefresh = {capture: true};
+            window.addEventListener('touchstart', rememberTouchStart, beforePullToRefresh);
+
+            const isPullAllowed = () => window.scrollY <= 0 && !hasTouchStartedOnDragHandle && !isWritingNotes();
+
+            const appWithoutModals = '.App';
             const ptr = PullToRefresh.init({
                 mainElement: '.App',
+                triggerElement: appWithoutModals,
+                shouldPullToRefresh: isPullAllowed,
                 getStyles: () => pullToRefreshStyles,
                 onRefresh() {
+                    if (!isPullAllowed()) {
+                        return;
+                    }
                     return spotsService.fetchData(token).then(() => {
                         // Optional: add a small delay to ensure smooth animation
                         return new Promise(resolve => setTimeout(resolve, 300));
@@ -140,6 +164,7 @@ export const MswOverviewPage = () => {
 
             return () => {
                 ptr.destroy();
+                window.removeEventListener('touchstart', rememberTouchStart, beforePullToRefresh);
             };
         }
     }, [token]);
