@@ -6,7 +6,7 @@ import {SpotList} from './spotlist/SpotList'
 import {MswLoader} from '../loader/MswLoader';
 import {useUserAuth} from '../user/UserAuthContext';
 import {spotsService} from "../service/SpotsService";
-import {Col, Form, Row} from "react-bootstrap";
+import {Col, Form, Row, Toast, ToastContainer} from "react-bootstrap";
 import {MswSpotMap} from "./map/spot-map/MswSpotMap";
 import {FlowColorEnum, SpotModel} from "../model/SpotModel";
 import {stationsService} from "../service/StationsService";
@@ -88,6 +88,7 @@ export const MswOverviewPage = () => {
     const [selectedFlowStatuses, setSelectedFlowStatuses] = useState([FlowColorEnum.GREEN, FlowColorEnum.ORANGE, FlowColorEnum.RED]);
     const [showGraphOfType, setShowGraphOfType] = useState<GraphTypeEnum>(GraphTypeEnum.Forecast);
     const [isLoading, setIsLoading] = useState(true);
+    const [showOfflineMessage, setShowOfflineMessage] = useState(false);
 
     const filteredSpots = useMemo(
         () =>
@@ -153,6 +154,10 @@ export const MswOverviewPage = () => {
                     if (!isPullAllowed()) {
                         return;
                     }
+                    if (!navigator.onLine) {
+                        setShowOfflineMessage(true);
+                        return;
+                    }
                     window.location.reload();
                     return keepIndicatorUntilPageIsReplaced();
                 },
@@ -187,6 +192,12 @@ export const MswOverviewPage = () => {
             )}
             <MswFooter/>
         </div>
+        <ToastContainer position="top-center" containerPosition="fixed" className="p-3">
+            <Toast show={showOfflineMessage} onClose={() => setShowOfflineMessage(false)} delay={3000} autohide
+                   bg="dark">
+                <Toast.Body className="text-white text-center">You are offline.</Toast.Body>
+            </Toast>
+        </ToastContainer>
     </>;
 
     function getContent() {
