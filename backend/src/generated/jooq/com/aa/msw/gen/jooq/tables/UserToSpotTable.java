@@ -26,13 +26,15 @@ import org.jooq.QueryPart;
 import org.jooq.Record;
 import org.jooq.SQL;
 import org.jooq.Schema;
-import org.jooq.Select;
 import org.jooq.Stringly;
 import org.jooq.Table;
 import org.jooq.TableField;
+import org.jooq.TableLike;
 import org.jooq.TableOptions;
 import org.jooq.UniqueKey;
 import org.jooq.impl.DSL;
+import org.jooq.impl.Internal;
+import org.jooq.impl.LazySchema;
 import org.jooq.impl.SQLDataType;
 import org.jooq.impl.TableImpl;
 
@@ -93,7 +95,7 @@ public class UserToSpotTable extends TableImpl<UserToSpotTableRecord> {
     }
 
     private UserToSpotTable(Name alias, Table<UserToSpotTableRecord> aliased, Field<?>[] parameters, Condition where) {
-        super(alias, null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
+        super(alias, aliased == null ? new LazySchema(DSL.name("public"), DSL.comment(""), () -> Public.PUBLIC) : null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
     }
 
     /**
@@ -125,6 +127,8 @@ public class UserToSpotTable extends TableImpl<UserToSpotTableRecord> {
      * A subtype implementing {@link Path} for simplified path-based joins.
      */
     public static class UserToSpotTablePath extends UserToSpotTable implements Path<UserToSpotTableRecord> {
+
+        private static final long serialVersionUID = 1L;
         public <O extends Record> UserToSpotTablePath(Table<O> path, ForeignKey<O, UserToSpotTableRecord> childPath, InverseForeignKey<O, UserToSpotTableRecord> parentPath) {
             super(path, childPath, parentPath);
         }
@@ -144,7 +148,7 @@ public class UserToSpotTable extends TableImpl<UserToSpotTableRecord> {
 
         @Override
         public UserToSpotTablePath as(Table<?> alias) {
-            return new UserToSpotTablePath(alias.getQualifiedName(), this);
+            return new UserToSpotTablePath(alias.getUnqualifiedName(), this);
         }
     }
 
@@ -160,19 +164,7 @@ public class UserToSpotTable extends TableImpl<UserToSpotTableRecord> {
 
     @Override
     public List<ForeignKey<UserToSpotTableRecord, ?>> getReferences() {
-        return Arrays.asList(Keys.USER_TO_SPOT_TABLE__USER_TO_SPOT_TABLE_USER_ID_FKEY, Keys.USER_TO_SPOT_TABLE__USER_TO_SPOT_TABLE_SPOT_ID_FKEY);
-    }
-
-    private transient UserTablePath _userTable;
-
-    /**
-     * Get the implicit join path to the <code>public.user_table</code> table.
-     */
-    public UserTablePath userTable() {
-        if (_userTable == null)
-            _userTable = new UserTablePath(this, Keys.USER_TO_SPOT_TABLE__USER_TO_SPOT_TABLE_USER_ID_FKEY, null);
-
-        return _userTable;
+        return Arrays.asList(Keys.USER_TO_SPOT_TABLE__USER_TO_SPOT_TABLE_SPOT_ID_FKEY, Keys.USER_TO_SPOT_TABLE__USER_TO_SPOT_TABLE_USER_ID_FKEY);
     }
 
     private transient SpotTablePath _spotTable;
@@ -187,6 +179,18 @@ public class UserToSpotTable extends TableImpl<UserToSpotTableRecord> {
         return _spotTable;
     }
 
+    private transient UserTablePath _userTable;
+
+    /**
+     * Get the implicit join path to the <code>public.user_table</code> table.
+     */
+    public UserTablePath userTable() {
+        if (_userTable == null)
+            _userTable = new UserTablePath(this, Keys.USER_TO_SPOT_TABLE__USER_TO_SPOT_TABLE_USER_ID_FKEY, null);
+
+        return _userTable;
+    }
+
     @Override
     public UserToSpotTable as(String alias) {
         return new UserToSpotTable(DSL.name(alias), this);
@@ -199,7 +203,7 @@ public class UserToSpotTable extends TableImpl<UserToSpotTableRecord> {
 
     @Override
     public UserToSpotTable as(Table<?> alias) {
-        return new UserToSpotTable(alias.getQualifiedName(), this);
+        return new UserToSpotTable(alias.getUnqualifiedName(), this);
     }
 
     /**
@@ -231,7 +235,7 @@ public class UserToSpotTable extends TableImpl<UserToSpotTableRecord> {
      */
     @Override
     public UserToSpotTable where(Condition condition) {
-        return new UserToSpotTable(getQualifiedName(), aliased() ? this : null, null, condition);
+        return new UserToSpotTable(getQualifiedName(), aliased() ? this : null, null, Internal.condition(this, condition));
     }
 
     /**
@@ -298,7 +302,7 @@ public class UserToSpotTable extends TableImpl<UserToSpotTableRecord> {
      * Create an inline derived table from this table
      */
     @Override
-    public UserToSpotTable whereExists(Select<?> select) {
+    public UserToSpotTable whereExists(TableLike<?> select) {
         return where(DSL.exists(select));
     }
 
@@ -306,7 +310,7 @@ public class UserToSpotTable extends TableImpl<UserToSpotTableRecord> {
      * Create an inline derived table from this table
      */
     @Override
-    public UserToSpotTable whereNotExists(Select<?> select) {
+    public UserToSpotTable whereNotExists(TableLike<?> select) {
         return where(DSL.notExists(select));
     }
 }

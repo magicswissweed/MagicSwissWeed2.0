@@ -1,0 +1,39 @@
+# Dependabot opens pull requests for dependencies with a known vulnerability (any severity) as soon as a fix exists.
+# This needs "Dependabot security updates" to be enabled in the repository settings.
+#
+# open-pull-requests-limit: 0 turns off the regular version updates, so only security fixes get a pull request.
+# Remove that line for an ecosystem to also get pull requests for every new version.
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0
+    groups:
+      gradle-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0
+    groups:
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"

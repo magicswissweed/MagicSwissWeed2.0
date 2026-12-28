@@ -26,13 +26,15 @@ import org.jooq.QueryPart;
 import org.jooq.Record;
 import org.jooq.SQL;
 import org.jooq.Schema;
-import org.jooq.Select;
 import org.jooq.Stringly;
 import org.jooq.Table;
 import org.jooq.TableField;
+import org.jooq.TableLike;
 import org.jooq.TableOptions;
 import org.jooq.UniqueKey;
 import org.jooq.impl.DSL;
+import org.jooq.impl.Internal;
+import org.jooq.impl.LazySchema;
 import org.jooq.impl.SQLDataType;
 import org.jooq.impl.TableImpl;
 
@@ -83,7 +85,7 @@ public class UserTable extends TableImpl<UserTableRecord> {
     }
 
     private UserTable(Name alias, Table<UserTableRecord> aliased, Field<?>[] parameters, Condition where) {
-        super(alias, null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
+        super(alias, aliased == null ? new LazySchema(DSL.name("public"), DSL.comment(""), () -> Public.PUBLIC) : null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
     }
 
     /**
@@ -115,6 +117,8 @@ public class UserTable extends TableImpl<UserTableRecord> {
      * A subtype implementing {@link Path} for simplified path-based joins.
      */
     public static class UserTablePath extends UserTable implements Path<UserTableRecord> {
+
+        private static final long serialVersionUID = 1L;
         public <O extends Record> UserTablePath(Table<O> path, ForeignKey<O, UserTableRecord> childPath, InverseForeignKey<O, UserTableRecord> parentPath) {
             super(path, childPath, parentPath);
         }
@@ -134,7 +138,7 @@ public class UserTable extends TableImpl<UserTableRecord> {
 
         @Override
         public UserTablePath as(Table<?> alias) {
-            return new UserTablePath(alias.getQualifiedName(), this);
+            return new UserTablePath(alias.getUnqualifiedName(), this);
         }
     }
 
@@ -150,7 +154,7 @@ public class UserTable extends TableImpl<UserTableRecord> {
 
     @Override
     public List<UniqueKey<UserTableRecord>> getUniqueKeys() {
-        return Arrays.asList(Keys.UNIQUE_EXTID, Keys.UNIQUE_EMAIL);
+        return Arrays.asList(Keys.UNIQUE_EMAIL, Keys.UNIQUE_EXTID);
     }
 
     private transient NotificationSubscriptionTablePath _notificationSubscriptionTable;
@@ -191,7 +195,7 @@ public class UserTable extends TableImpl<UserTableRecord> {
 
     @Override
     public UserTable as(Table<?> alias) {
-        return new UserTable(alias.getQualifiedName(), this);
+        return new UserTable(alias.getUnqualifiedName(), this);
     }
 
     /**
@@ -223,7 +227,7 @@ public class UserTable extends TableImpl<UserTableRecord> {
      */
     @Override
     public UserTable where(Condition condition) {
-        return new UserTable(getQualifiedName(), aliased() ? this : null, null, condition);
+        return new UserTable(getQualifiedName(), aliased() ? this : null, null, Internal.condition(this, condition));
     }
 
     /**
@@ -290,7 +294,7 @@ public class UserTable extends TableImpl<UserTableRecord> {
      * Create an inline derived table from this table
      */
     @Override
-    public UserTable whereExists(Select<?> select) {
+    public UserTable whereExists(TableLike<?> select) {
         return where(DSL.exists(select));
     }
 
@@ -298,7 +302,7 @@ public class UserTable extends TableImpl<UserTableRecord> {
      * Create an inline derived table from this table
      */
     @Override
-    public UserTable whereNotExists(Select<?> select) {
+    public UserTable whereNotExists(TableLike<?> select) {
         return where(DSL.notExists(select));
     }
 }

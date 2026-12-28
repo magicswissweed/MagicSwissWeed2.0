@@ -3,8 +3,8 @@ import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
 plugins {
     java
     id("idea")
-    id("org.springframework.boot") version "3.3.0"
-    id("io.spring.dependency-management") version "1.1.5"
+    id("org.springframework.boot") version "4.1.4"
+    id("io.spring.dependency-management") version "1.1.7"
     id("org.flywaydb.flyway") version "9.7.0"
     id("org.openapi.generator") version "7.5.0"
     id("nu.studer.jooq") version "9.0"
@@ -22,41 +22,49 @@ repositories {
 }
 
 dependencies {
-    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-security")
-    implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
+    implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
     implementation("org.springframework.boot:spring-boot-starter-jooq")
-    implementation("org.flywaydb:flyway-core:9.8.2")
-    implementation("org.openapitools:jackson-databind-nullable:0.2.6")
+    implementation("org.springframework.boot:spring-boot-starter-flyway")
+    implementation("org.flywaydb:flyway-database-postgresql")
+    // the code and the generated API models use Jackson 2 (com.fasterxml), keep it as the MVC mapper
+    implementation("org.springframework.boot:spring-boot-jackson2")
+    implementation("org.openapitools:jackson-databind-nullable:0.2.12")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
-    implementation("com.google.firebase:firebase-admin:9.3.0")
+    implementation("com.google.firebase:firebase-admin:9.12.0")
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-jre")
+    }
     implementation("org.locationtech.proj4j:proj4j:1.4.1")
     implementation("org.locationtech.proj4j:proj4j-epsg:1.4.1")
 
     runtimeOnly("org.postgresql:postgresql")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     compileOnly("io.swagger.core.v3:swagger-annotations:2.2.21")
     compileOnly("jakarta.validation:jakarta.validation-api:3.1.0")
-    compileOnly("org.projectlombok:lombok:1.18.32")
+    compileOnly("org.projectlombok:lombok:1.18.46")
 
-    annotationProcessor("org.projectlombok:lombok:1.18.32")
+    annotationProcessor("org.projectlombok:lombok:1.18.46")
 
-    jooqGenerator("org.postgresql:postgresql:42.7.3")
+    jooqGenerator("org.postgresql:postgresql:42.7.14")
 
     testImplementation("junit:junit:4.13.2")
-    testImplementation("io.rest-assured:rest-assured")
+    testImplementation("io.rest-assured:rest-assured:6.3.0")
     testImplementation("org.springframework.boot:spring-boot-testcontainers")
-    testImplementation("org.testcontainers:postgresql")
+    testImplementation("org.testcontainers:testcontainers-postgresql")
 }
 
 tasks.withType<Test> {
     useJUnitPlatform()
 }
 
+val apiSpecDir = "$projectDir/src/main/resources/api"
 val generatedApiDir = "src/generated/api"
 java.sourceSets["main"].java {
     srcDir(generatedApiDir)
@@ -80,7 +88,8 @@ tasks.register<GenerateTask>("openApiGenerateSpring") {
     group = "Msw OpenApi"
 
     generatorName = "spring"
-    inputSpec = "$projectDir/src/main/resources/api/mswApi.yaml"
+    inputSpec = "$apiSpecDir/mswApi.yaml"
+    inputs.dir(apiSpecDir)
     outputDir = "$projectDir/$generatedApiDir"
     apiPackage = "com.aa.msw.gen.api"
     modelPackage = "com.aa.msw.gen.api"
@@ -109,7 +118,8 @@ tasks.register<GenerateTask>("openApiGenerateReact") {
     group = "Msw OpenApi"
 
     generatorName = "typescript-axios"
-    inputSpec = "$projectDir/src/main/resources/api/mswApi.yaml"
+    inputSpec = "$apiSpecDir/mswApi.yaml"
+    inputs.dir(apiSpecDir)
     outputDir = "$projectDir/../frontend/src/gen/msw-api-ts"
 
     configOptions = mapOf(
@@ -119,6 +129,9 @@ tasks.register<GenerateTask>("openApiGenerateReact") {
 }
 
 jooq {
+    // the generator must match the jOOQ runtime that the Spring Boot BOM pins,
+    // otherwise codegen dies with AbstractMethodError on a Boot upgrade
+    version = dependencyManagement.importedProperties["jooq.version"]
     edition = nu.studer.gradle.jooq.JooqEdition.OSS  // default (can be omitted)
 
     configurations {

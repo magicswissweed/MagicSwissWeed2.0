@@ -5,9 +5,10 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@firebase-oss/ui-core": "^7.0.2-beta",
-    "@firebase-oss/ui-react": "^7.0.2-beta",
+    "@firebase-oss/ui-core": "^7.3.0",
+    "@firebase-oss/ui-react": "^7.3.0",
     "@firebase-oss/ui-styles": "^7.0.2-beta",
+    "@fontsource/montserrat": "^5.3.1",
     "@hello-pangea/dnd": "^18.0.1",
     "@khmyznikov/pwa-install": "^0.6.3",
     "@react-google-maps/api": "^2.20.8",
@@ -21,7 +22,7 @@
     "@types/uuid": "^10.0.0",
     "axios": "^1.13.2",
     "bootstrap": "^5.3.8",
-    "firebase": "^12.7.0",
+    "firebase": "^12.19.0",
     "jwt-decode": "^4.0.0",
     "luxon": "^3.7.2",
     "plotly.js-basic-dist-min": "^3.3.1",
@@ -46,6 +47,17 @@
     "@types/luxon": "^3.6.2",
     "@types/pulltorefreshjs": "^0.1.7",
     "@types/react-plotly.js": "^2.6.3"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7",
+    "underscore": "^1.13.8",
+    "websocket-driver": "^0.8.3",
+    "serialize-javascript": "^7.0.3",
+    "resolve-url-loader": "^5.0.0",
+    "@svgr/webpack": "^8.1.0",
+    "webpack-dev-middleware": "^7.4.6",
+    "css-select": "^7.0.0",
+    "htmlparser2": "^12.0.0"
   },
   "scripts": {
     "start": "react-scripts start",

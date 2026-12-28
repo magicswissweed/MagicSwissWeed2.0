@@ -1,0 +1,25 @@
+# Docker Sandboxes (`sbx`) environment for running AI agents on this repo, isolated from the host.
+#   sbx env run        create (first time) and attach
+#   sbx env rm         throw the sandbox away, including its private database
+schemaVersion: "1"
+name: msw
+agent: claude
+workspace: .
+
+# deployment/ is git-ignored. An empty directory is mounted over it, so the agent cannot read it.
+additionalWorkspaces:
+  - path: ./.docker-sbx/empty
+    target: ${{ env.projectDir }}/deployment
+    readOnly: true
+
+kits:
+  - source: ./.docker-sbx/kits/msw
+
+# Backend and frontend dev servers, on a free host port each (`sbx port ls msw` shows which).
+ports:
+  - sandbox: 8080
+  - sandbox: 3000
+
+sandboxOptions:
+  memory: 8g
+  cpus: 4

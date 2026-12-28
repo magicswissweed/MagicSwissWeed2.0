@@ -45,6 +45,149 @@ export interface AddPrivateSpotRequest {
 /**
  * 
  * @export
+ * @interface ApiExportedAccount
+ */
+export interface ApiExportedAccount {
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiExportedAccount
+     */
+    'firebaseId': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiExportedAccount
+     */
+    'email'?: string;
+}
+/**
+ * The data stored in Firebase Authentication. Missing if the Firebase account does not exist anymore.
+ * @export
+ * @interface ApiExportedFirebaseAccount
+ */
+export interface ApiExportedFirebaseAccount {
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiExportedFirebaseAccount
+     */
+    'email'?: string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ApiExportedFirebaseAccount
+     */
+    'emailVerified': boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiExportedFirebaseAccount
+     */
+    'name'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiExportedFirebaseAccount
+     */
+    'photoUrl'?: string;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ApiExportedFirebaseAccount
+     */
+    'loginMethods': Array<string>;
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiExportedFirebaseAccount
+     */
+    'createdAt'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiExportedFirebaseAccount
+     */
+    'lastLoginAt'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface ApiExportedSpot
+ */
+export interface ApiExportedSpot {
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiExportedSpot
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiExportedSpot
+     */
+    'spotType': ApiExportedSpotSpotTypeEnum;
+    /**
+     * 
+     * @type {ApiStationId}
+     * @memberof ApiExportedSpot
+     */
+    'station': ApiStationId;
+    /**
+     * 
+     * @type {ApiMeasurementType}
+     * @memberof ApiExportedSpot
+     */
+    'measurementType': ApiMeasurementType;
+    /**
+     * 
+     * @type {number}
+     * @memberof ApiExportedSpot
+     */
+    'minValue': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ApiExportedSpot
+     */
+    'maxValue': number;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ApiExportedSpot
+     */
+    'isPublic': boolean;
+    /**
+     * 
+     * @type {number}
+     * @memberof ApiExportedSpot
+     */
+    'position': number;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ApiExportedSpot
+     */
+    'withNotification': boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiExportedSpot
+     */
+    'notes'?: string;
+}
+
+export const ApiExportedSpotSpotTypeEnum = {
+    RiverSurf: 'RIVER_SURF',
+    BungeeSurf: 'BUNGEE_SURF'
+} as const;
+
+export type ApiExportedSpotSpotTypeEnum = typeof ApiExportedSpotSpotTypeEnum[keyof typeof ApiExportedSpotSpotTypeEnum];
+
+/**
+ * 
+ * @export
  * @enum {string}
  */
 
@@ -457,6 +600,43 @@ export interface ApiStationId {
      * @memberof ApiStationId
      */
     'externalId': string;
+}
+/**
+ * 
+ * @export
+ * @interface ApiUserDataExport
+ */
+export interface ApiUserDataExport {
+    /**
+     * 
+     * @type {string}
+     * @memberof ApiUserDataExport
+     */
+    'exportedAt': string;
+    /**
+     * 
+     * @type {ApiExportedAccount}
+     * @memberof ApiUserDataExport
+     */
+    'account': ApiExportedAccount;
+    /**
+     * 
+     * @type {ApiExportedFirebaseAccount}
+     * @memberof ApiUserDataExport
+     */
+    'firebaseAccount'?: ApiExportedFirebaseAccount;
+    /**
+     * 
+     * @type {Array<ApiExportedSpot>}
+     * @memberof ApiUserDataExport
+     */
+    'spots': Array<ApiExportedSpot>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ApiUserDataExport
+     */
+    'pushTokens': Array<string>;
 }
 /**
  * 
@@ -1536,6 +1716,66 @@ export const UserApiAxiosParamCreator = function (configuration?: Configuration)
     return {
         /**
          * 
+         * @summary Delete the logged-in user with all personal data, including the Firebase account.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteUser: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v1/user`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get a copy of all personal data of the logged-in user, including the data stored in Firebase.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        exportUserData: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v1/user/export`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Register new User.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1576,6 +1816,30 @@ export const UserApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @summary Delete the logged-in user with all personal data, including the Firebase account.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteUser(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteUser(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['UserApi.deleteUser']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Get a copy of all personal data of the logged-in user, including the data stored in Firebase.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async exportUserData(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiUserDataExport>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.exportUserData(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['UserApi.exportUserData']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Register new User.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1598,6 +1862,24 @@ export const UserApiFactory = function (configuration?: Configuration, basePath?
     return {
         /**
          * 
+         * @summary Delete the logged-in user with all personal data, including the Firebase account.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteUser(options?: any): AxiosPromise<void> {
+            return localVarFp.deleteUser(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get a copy of all personal data of the logged-in user, including the data stored in Firebase.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        exportUserData(options?: any): AxiosPromise<ApiUserDataExport> {
+            return localVarFp.exportUserData(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Register new User.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1615,6 +1897,28 @@ export const UserApiFactory = function (configuration?: Configuration, basePath?
  * @extends {BaseAPI}
  */
 export class UserApi extends BaseAPI {
+    /**
+     * 
+     * @summary Delete the logged-in user with all personal data, including the Firebase account.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof UserApi
+     */
+    public deleteUser(options?: RawAxiosRequestConfig) {
+        return UserApiFp(this.configuration).deleteUser(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get a copy of all personal data of the logged-in user, including the data stored in Firebase.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof UserApi
+     */
+    public exportUserData(options?: RawAxiosRequestConfig) {
+        return UserApiFp(this.configuration).exportUserData(options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @summary Register new User.

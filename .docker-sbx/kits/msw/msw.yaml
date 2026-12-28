@@ -1,0 +1,96 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: MagicSwissWeed
+description: "JDK 21, Node 24 and a private dev Postgres on localhost:5432 for MagicSwissWeed"
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          # Gradle wrapper, plugins and dependencies
+          - services.gradle.org
+          - plugins.gradle.org
+          - plugins-artifacts.gradle.org
+          - repo.maven.apache.org
+          # The Gradle distribution download redirects to a GitHub release asset
+          - github.com
+          - release-assets.githubusercontent.com
+          - objects.githubusercontent.com
+          # Frontend dependencies
+          - registry.npmjs.org
+          # Images for the dev Postgres and for Testcontainers
+          - registry-1.docker.io
+          - auth.docker.io
+          - production.cloudflare.docker.com
+          - production.cloudfront.docker.com
+          # Station data the backend fetches at runtime
+          - api.rivermap.org
+          - www.hydrodaten.admin.ch
+          - api.existenz.ch
+          - www.vigicrues.gouv.fr
+          - www.hvz.baden-wuerttemberg.de
+
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      startup:
+        # The sandbox proxy re-signs HTTPS with a per-sandbox CA that arrives in PROXY_CA_CERT_B64.
+        # The JDK brings its own trust store, so Gradle would fail with "PKIX path building
+        # failed". A copy with the CA added is appended to the JAVA_TOOL_OPTIONS the sandbox
+        # already sets (it carries the JVM proxy settings, which must stay). Startup hooks cannot
+        # change the agent's environment directly, so this goes through the sandbox's persistent
+        # env file, which is sourced before every shell command.
+        - command:
+            - sh
+            - -c
+            - |
+              set -e
+              javaHome=/opt/java/openjdk
+              truststore="$HOME/.sbx-truststore.jks"
+              cp "$javaHome/lib/security/cacerts" "$truststore" && chmod u+w "$truststore"
+              if [ -n "$PROXY_CA_CERT_B64" ]; then
+                echo "$PROXY_CA_CERT_B64" | base64 -d > "$truststore.pem"
+                "$javaHome/bin/keytool" -importcert -noprompt -trustcacerts -alias sbxproxy \
+                  -file "$truststore.pem" -keystore "$truststore" -storepass changeit >/dev/null
+                rm -f "$truststore.pem"
+              fi
+              env=/etc/sandbox-persistent.sh
+              marker='# msw toolchain'
+              sudo touch "$env"
+              sudo sed -i "/^$marker/,\$d" "$env"
+              sudo tee -a "$env" >/dev/null <<ENV
+              $marker
+              export JAVA_HOME="$javaHome"
+              case " \$JAVA_TOOL_OPTIONS " in *" -Djavax.net.ssl.trustStore="*) ;; *)
+                export JAVA_TOOL_OPTIONS="\$JAVA_TOOL_OPTIONS -Djavax.net.ssl.trustStore=$truststore -Djavax.net.ssl.trustStorePassword=changeit" ;;
+              esac
+              ENV
+          description: "Point the JDK at a trust store that includes the sandbox proxy CA"
+          env: [PROXY_CA_CERT_B64]
+
+        # The same docker-compose.yml as on the host, but run by the sandbox's own Docker engine:
+        # the databases (msw, gradlecodegen, test) are private to the sandbox and survive restarts
+        # until `sbx env rm`. The host's dev database is not reachable from here.
+        - command:
+            - sh
+            - -c
+            - |
+              set -e
+              root=${WORKSPACE_DIR:-$(git config --global --get safe.directory | head -n 1)}
+              [ -f "$root/docker-compose.yml" ] || { echo "msw kit: cannot locate the workspace (got '$root', cwd $PWD)" >&2; exit 1; }
+              tries=0
+              until docker info >/dev/null 2>&1; do
+                tries=$((tries + 1))
+                [ "$tries" -le 60 ] || { echo "msw kit: Docker engine not answering after 60s" >&2; exit 1; }
+                sleep 1
+              done
+              docker compose -f "$root/docker-compose.yml" up -d
+              tries=0
+              until docker exec msw-postgres pg_isready -U develop >/dev/null 2>&1; do
+                tries=$((tries + 1))
+                [ "$tries" -le 60 ] || { echo "msw kit: Postgres not ready after 60s" >&2; exit 1; }
+                sleep 1
+              done
+          description: "Start the dev Postgres from docker-compose.yml"
+          env: [WORKSPACE_DIR]

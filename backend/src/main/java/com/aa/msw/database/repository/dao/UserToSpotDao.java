@@ -20,7 +20,7 @@ public interface UserToSpotDao extends Dao<UserToSpotId, UserToSpot> {
 
     void setNotes(SpotId spotId, String notes);
 
-    void deletePrivateSpot(SpotId spotId);
+    void removeSpotFromCurrentUser(SpotId spotId);
 
     List<UserToSpot> getUserToSpotOrdered();
 

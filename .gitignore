@@ -39,6 +39,8 @@ out/
 
 ### VS Code ###
 .vscode/
-/deployment/**
-!deployment/README.md
-!deployment/public-spots.sql
+/deployment/
+
+### Lokale Arbeitsdateien der Claude-Skills ###
+/.local/
+/.claude/worktrees/

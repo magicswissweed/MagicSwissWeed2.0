@@ -1,6 +1,7 @@
 package com.aa.msw.database.repository;
 
 import com.aa.msw.database.helpers.id.SpotId;
+import com.aa.msw.database.helpers.id.UserId;
 import com.aa.msw.database.repository.dao.SpotDao;
 import com.aa.msw.gen.api.ApiStationId;
 import com.aa.msw.gen.jooq.enums.Spottype;
@@ -11,10 +12,12 @@ import com.aa.msw.model.Spot;
 import com.aa.msw.model.SpotTypeEnum;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Set;
 
+import static com.aa.msw.gen.jooq.tables.UserToSpotTable.USER_TO_SPOT_TABLE;
 import static com.aa.msw.database.helpers.EnumConverterHelper.apiMeasurementType;
 import static com.aa.msw.database.helpers.EnumConverterHelper.apiStationId;
 import static com.aa.msw.database.helpers.EnumConverterHelper.measurementType;
@@ -99,6 +102,18 @@ public class SpotRepository extends AbstractRepository<SpotId, Spot, SpotTableRe
         return dsl.selectFrom(TABLE)
                 .where(TABLE.ISPUBLIC)
                 .fetch(this::mapRecord);
+    }
+
+    @Override
+    @Transactional
+    public void deletePrivateSpotsOfUser(UserId userId) {
+        dsl.deleteFrom(TABLE)
+                .where(TABLE.ISPUBLIC.isFalse()
+                        .and(TABLE.ID.in(
+                                dsl.select(USER_TO_SPOT_TABLE.SPOT_ID)
+                                        .from(USER_TO_SPOT_TABLE)
+                                        .where(USER_TO_SPOT_TABLE.USER_ID.eq(userId.getId())))))
+                .execute();
     }
 
     @Override

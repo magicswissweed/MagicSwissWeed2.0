@@ -1,0 +1,27 @@
+name: Dependabot auto-merge
+
+# Turns on auto-merge for every pull request opened by Dependabot.
+# GitHub then merges it by itself once all required checks of the master branch protection are green.
+#
+# This relies on two repository settings:
+#   - Settings -> General -> "Allow auto-merge" is enabled
+#   - master has a branch protection rule with the required status check "verify" (backend and frontend build)
+# Without the required check the pull requests would be merged immediately, without waiting for the build.
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+
+    steps:
+      - name: Enable auto-merge
+        run: gh pr merge --auto --merge "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -22,13 +22,15 @@ import org.jooq.PlainSQL;
 import org.jooq.QueryPart;
 import org.jooq.SQL;
 import org.jooq.Schema;
-import org.jooq.Select;
 import org.jooq.Stringly;
 import org.jooq.Table;
 import org.jooq.TableField;
+import org.jooq.TableLike;
 import org.jooq.TableOptions;
 import org.jooq.UniqueKey;
 import org.jooq.impl.DSL;
+import org.jooq.impl.Internal;
+import org.jooq.impl.LazySchema;
 import org.jooq.impl.SQLDataType;
 import org.jooq.impl.TableImpl;
 
@@ -109,7 +111,7 @@ public class FlywaySchemaHistory extends TableImpl<FlywaySchemaHistoryRecord> {
     }
 
     private FlywaySchemaHistory(Name alias, Table<FlywaySchemaHistoryRecord> aliased, Field<?>[] parameters, Condition where) {
-        super(alias, null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
+        super(alias, aliased == null ? new LazySchema(DSL.name("public"), DSL.comment(""), () -> Public.PUBLIC) : null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
     }
 
     /**
@@ -162,7 +164,7 @@ public class FlywaySchemaHistory extends TableImpl<FlywaySchemaHistoryRecord> {
 
     @Override
     public FlywaySchemaHistory as(Table<?> alias) {
-        return new FlywaySchemaHistory(alias.getQualifiedName(), this);
+        return new FlywaySchemaHistory(alias.getUnqualifiedName(), this);
     }
 
     /**
@@ -194,7 +196,7 @@ public class FlywaySchemaHistory extends TableImpl<FlywaySchemaHistoryRecord> {
      */
     @Override
     public FlywaySchemaHistory where(Condition condition) {
-        return new FlywaySchemaHistory(getQualifiedName(), aliased() ? this : null, null, condition);
+        return new FlywaySchemaHistory(getQualifiedName(), aliased() ? this : null, null, Internal.condition(this, condition));
     }
 
     /**
@@ -261,7 +263,7 @@ public class FlywaySchemaHistory extends TableImpl<FlywaySchemaHistoryRecord> {
      * Create an inline derived table from this table
      */
     @Override
-    public FlywaySchemaHistory whereExists(Select<?> select) {
+    public FlywaySchemaHistory whereExists(TableLike<?> select) {
         return where(DSL.exists(select));
     }
 
@@ -269,7 +271,7 @@ public class FlywaySchemaHistory extends TableImpl<FlywaySchemaHistoryRecord> {
      * Create an inline derived table from this table
      */
     @Override
-    public FlywaySchemaHistory whereNotExists(Select<?> select) {
+    public FlywaySchemaHistory whereNotExists(TableLike<?> select) {
         return where(DSL.notExists(select));
     }
 }

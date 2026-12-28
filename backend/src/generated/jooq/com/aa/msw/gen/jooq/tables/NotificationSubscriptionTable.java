@@ -25,13 +25,15 @@ import org.jooq.QueryPart;
 import org.jooq.Record;
 import org.jooq.SQL;
 import org.jooq.Schema;
-import org.jooq.Select;
 import org.jooq.Stringly;
 import org.jooq.Table;
 import org.jooq.TableField;
+import org.jooq.TableLike;
 import org.jooq.TableOptions;
 import org.jooq.UniqueKey;
 import org.jooq.impl.DSL;
+import org.jooq.impl.Internal;
+import org.jooq.impl.LazySchema;
 import org.jooq.impl.SQLDataType;
 import org.jooq.impl.TableImpl;
 
@@ -79,7 +81,7 @@ public class NotificationSubscriptionTable extends TableImpl<NotificationSubscri
     }
 
     private NotificationSubscriptionTable(Name alias, Table<NotificationSubscriptionTableRecord> aliased, Field<?>[] parameters, Condition where) {
-        super(alias, null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
+        super(alias, aliased == null ? new LazySchema(DSL.name("public"), DSL.comment(""), () -> Public.PUBLIC) : null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
     }
 
     /**
@@ -114,6 +116,8 @@ public class NotificationSubscriptionTable extends TableImpl<NotificationSubscri
      * A subtype implementing {@link Path} for simplified path-based joins.
      */
     public static class NotificationSubscriptionTablePath extends NotificationSubscriptionTable implements Path<NotificationSubscriptionTableRecord> {
+
+        private static final long serialVersionUID = 1L;
         public <O extends Record> NotificationSubscriptionTablePath(Table<O> path, ForeignKey<O, NotificationSubscriptionTableRecord> childPath, InverseForeignKey<O, NotificationSubscriptionTableRecord> parentPath) {
             super(path, childPath, parentPath);
         }
@@ -133,7 +137,7 @@ public class NotificationSubscriptionTable extends TableImpl<NotificationSubscri
 
         @Override
         public NotificationSubscriptionTablePath as(Table<?> alias) {
-            return new NotificationSubscriptionTablePath(alias.getQualifiedName(), this);
+            return new NotificationSubscriptionTablePath(alias.getUnqualifiedName(), this);
         }
     }
 
@@ -181,7 +185,7 @@ public class NotificationSubscriptionTable extends TableImpl<NotificationSubscri
 
     @Override
     public NotificationSubscriptionTable as(Table<?> alias) {
-        return new NotificationSubscriptionTable(alias.getQualifiedName(), this);
+        return new NotificationSubscriptionTable(alias.getUnqualifiedName(), this);
     }
 
     /**
@@ -213,7 +217,7 @@ public class NotificationSubscriptionTable extends TableImpl<NotificationSubscri
      */
     @Override
     public NotificationSubscriptionTable where(Condition condition) {
-        return new NotificationSubscriptionTable(getQualifiedName(), aliased() ? this : null, null, condition);
+        return new NotificationSubscriptionTable(getQualifiedName(), aliased() ? this : null, null, Internal.condition(this, condition));
     }
 
     /**
@@ -280,7 +284,7 @@ public class NotificationSubscriptionTable extends TableImpl<NotificationSubscri
      * Create an inline derived table from this table
      */
     @Override
-    public NotificationSubscriptionTable whereExists(Select<?> select) {
+    public NotificationSubscriptionTable whereExists(TableLike<?> select) {
         return where(DSL.exists(select));
     }
 
@@ -288,7 +292,7 @@ public class NotificationSubscriptionTable extends TableImpl<NotificationSubscri
      * Create an inline derived table from this table
      */
     @Override
-    public NotificationSubscriptionTable whereNotExists(Select<?> select) {
+    public NotificationSubscriptionTable whereNotExists(TableLike<?> select) {
         return where(DSL.notExists(select));
     }
 }

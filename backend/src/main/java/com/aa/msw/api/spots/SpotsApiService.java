@@ -92,6 +92,7 @@ public class SpotsApiService {
             UserToSpot oldUserToPublicSpotMapping = userToSpotDao.get(UserContext.getCurrentUser().userId(), updatedSpot.spotId());
             deleteMapping(oldUserToPublicSpotMapping);
             addPrivateSpot(newPrivateSpot, oldUserToPublicSpotMapping.position(), withNotification);
+            userToSpotDao.setNotes(newPrivateSpot.spotId(), oldUserToPublicSpotMapping.notes());
         } else {
             editPrivateSpot(updatedSpot);
             userToSpotDao.setWithNotification(updatedSpot.spotId(), withNotification);
@@ -117,7 +118,7 @@ public class SpotsApiService {
 
 
     public void deletePrivateSpot(SpotId spotId) {
-        userToSpotDao.deletePrivateSpot(spotId);
+        spotDbService.removeSpotFromCurrentUser(spotId);
     }
 
     public void orderSpots(List<SpotId> orderedSpotIds) {

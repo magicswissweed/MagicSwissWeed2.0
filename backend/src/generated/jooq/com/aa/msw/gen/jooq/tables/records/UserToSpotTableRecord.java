@@ -142,7 +142,7 @@ public class UserToSpotTableRecord extends UpdatableRecordImpl<UserToSpotTableRe
         setPosition(position);
         setWithnotification(withnotification);
         setNotes(notes);
-        resetChangedOnNotNull();
+        resetTouchedOnNotNull();
     }
 
     /**
@@ -158,7 +158,7 @@ public class UserToSpotTableRecord extends UpdatableRecordImpl<UserToSpotTableRe
             setPosition(value.getPosition());
             setWithnotification(value.getWithnotification());
             setNotes(value.getNotes());
-            resetChangedOnNotNull();
+            resetTouchedOnNotNull();
         }
     }
 }

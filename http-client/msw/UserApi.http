@@ -4,4 +4,14 @@
 POST {{base-path}}/user/register
 Authorization: Bearer {{auth_token}}
 
+###
+# @name Delete User
+#
+DELETE {{base-path}}/user
+Authorization: Bearer {{auth_token}}
 
+###
+# @name Export User Data
+#
+GET {{base-path}}/user/export
+Authorization: Bearer {{auth_token}}
