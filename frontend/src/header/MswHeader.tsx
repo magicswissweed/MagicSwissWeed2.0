@@ -64,7 +64,7 @@ export const MswHeader = () => {
 
     return <>
         <header className="App-header">
-            <div className="loginOrLogoutContainer m-2">
+            <div className="loginOrLogoutContainer mt-2">
                 {loginOrLogout}
             </div>
             <div className="title">

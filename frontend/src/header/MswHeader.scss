@@ -58,7 +58,7 @@
   display: flex;
   position: absolute;
   top: 0;
-  right: 0;
+  right: max(0.5rem, calc((100% - #{$both-spot-columns-width}) / 2));
   justify-content: right;
 }
 
