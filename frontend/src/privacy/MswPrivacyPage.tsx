@@ -13,7 +13,7 @@ export const MswPrivacyPage = () => {
             <Link to="/spots">← Back to overview</Link>
 
             <h1>Privacy Policy</h1>
-            <p>Last updated: 22 December 2026</p>
+            <p>Last updated: 24 December 2026</p>
 
             <h2>Who is responsible</h2>
             <p>
@@ -103,9 +103,9 @@ export const MswPrivacyPage = () => {
             <p>
                 You can request information about your data, a copy of it, its correction or its deletion, and you can
                 object to its processing. Write to{" "}
-                <a href="mailto:magicswissweed@gmail.com">magicswissweed@gmail.com</a>. You can also delete your account
-                yourself at any time in your user profile. This removes your account and all data listed above from our
-                database and from Firebase Authentication.
+                <a href="mailto:magicswissweed@gmail.com">magicswissweed@gmail.com</a>. You can also download a copy of
+                your data or delete your account yourself at any time in your user profile. The deletion removes your
+                account and all data listed above from our database and from Firebase Authentication.
             </p>
             <p>
                 You can also lodge a complaint with a data protection authority: in Switzerland with the Federal Data

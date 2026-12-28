@@ -5,6 +5,7 @@
  */
 package com.aa.msw.gen.api;
 
+import com.aa.msw.gen.api.ApiUserDataExport;
 import io.swagger.v3.oas.annotations.ExternalDocumentation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -31,7 +32,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-22T16:29:50.923778591+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-24T13:49:31.047408416+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
 @Validated
 @Tag(name = "user", description = "the user API")
 public interface UserApi {
@@ -63,6 +64,46 @@ public interface UserApi {
     default ResponseEntity<Void> deleteUser(
         
     ) {
+        return new ResponseEntity<>(HttpStatus.NOT_IMPLEMENTED);
+
+    }
+
+
+    /**
+     * GET /api/v1/user/export : Get a copy of all personal data of the logged-in user, including the data stored in Firebase.
+     *
+     * @return All personal data of the user. (status code 200)
+     *         or Firebase is not available. There is no partial export. (status code 503)
+     */
+    @Operation(
+        operationId = "exportUserData",
+        summary = "Get a copy of all personal data of the logged-in user, including the data stored in Firebase.",
+        tags = { "user" },
+        responses = {
+            @ApiResponse(responseCode = "200", description = "All personal data of the user.", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = ApiUserDataExport.class))
+            }),
+            @ApiResponse(responseCode = "503", description = "Firebase is not available. There is no partial export.")
+        }
+    )
+    @RequestMapping(
+        method = RequestMethod.GET,
+        value = "/api/v1/user/export",
+        produces = { "application/json" }
+    )
+    
+    default ResponseEntity<ApiUserDataExport> exportUserData(
+        
+    ) {
+        getRequest().ifPresent(request -> {
+            for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {
+                if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
+                    String exampleString = "{ \"firebaseAccount\" : { \"emailVerified\" : true, \"photoUrl\" : \"photoUrl\", \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"lastLoginAt\" : \"2000-01-23T04:56:07.000+00:00\", \"name\" : \"name\", \"email\" : \"email\", \"loginMethods\" : [ \"loginMethods\", \"loginMethods\" ] }, \"spots\" : [ { \"minValue\" : 0.8008281904610115, \"maxValue\" : 6.027456183070403, \"name\" : \"name\", \"station\" : { \"country\" : \"country\", \"externalId\" : \"externalId\" }, \"spotType\" : \"RIVER_SURF\", \"isPublic\" : true, \"position\" : 1, \"withNotification\" : true }, { \"minValue\" : 0.8008281904610115, \"maxValue\" : 6.027456183070403, \"name\" : \"name\", \"station\" : { \"country\" : \"country\", \"externalId\" : \"externalId\" }, \"spotType\" : \"RIVER_SURF\", \"isPublic\" : true, \"position\" : 1, \"withNotification\" : true } ], \"pushTokens\" : [ \"pushTokens\", \"pushTokens\" ], \"exportedAt\" : \"2000-01-23T04:56:07.000+00:00\", \"account\" : { \"firebaseId\" : \"firebaseId\", \"email\" : \"email\" } }";
+                    ApiUtil.setExampleResponse(request, "application/json", exampleString);
+                    break;
+                }
+            }
+        });
         return new ResponseEntity<>(HttpStatus.NOT_IMPLEMENTED);
 
     }
