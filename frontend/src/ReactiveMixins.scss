@@ -26,3 +26,9 @@ $both-spot-columns-width: 2 * $spot-column-width + $spot-column-gap - 2 * $spot-
     @content;
   }
 }
+
+@mixin large {
+  @media screen and (min-width: $screen-large-min) {
+    @content;
+  }
+}

@@ -37,6 +37,17 @@
       @include medium {
         margin: 5px;
       }
+
+      @include large {
+        margin: 1rem 0;
+        min-width: auto;
+      }
+    }
+
+    .btn-link {
+      @include large {
+        padding-inline: 0;
+      }
     }
 
     a, .btn-link {
