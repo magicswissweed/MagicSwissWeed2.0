@@ -10,7 +10,7 @@
 }
 
 .surfspots {
-  column-gap: 40px;
+  column-gap: $spot-column-gap;
   margin: auto;
   flex-grow: 1;
   display: flex;

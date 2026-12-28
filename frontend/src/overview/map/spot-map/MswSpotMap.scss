@@ -1,3 +1,5 @@
+@import "../../../ReactiveMixins";
+
 .map-including-switch-container {
   margin-top: 20px;
   padding-top: 40px;
@@ -7,6 +9,7 @@
 
 .map-container {
   width: 95%;
+  max-width: $both-spot-columns-width;
   height: 500px;
   margin: auto;
 }

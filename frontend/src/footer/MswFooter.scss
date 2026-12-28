@@ -11,7 +11,9 @@
   .Footer_list {
     list-style: none;
     padding: 0;
-    margin: 0 2rem;
+    width: calc(100% - 4rem);
+    max-width: $both-spot-columns-width;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
