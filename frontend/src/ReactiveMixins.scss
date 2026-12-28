@@ -4,6 +4,11 @@ $screen-large-min: 1000px;
 $screen-small-max: $screen-medium-min - 1;
 $screen-medium-max: $screen-large-min - 1;
 
+$spot-column-width: 700px;
+$spot-column-gap: 40px;
+$spot-card-margin: 10px;
+$both-spot-columns-width: 2 * $spot-column-width + $spot-column-gap - 2 * $spot-card-margin;
+
 @mixin not-small {
   @media screen and (min-width: ($screen-small-max + 1)) {
     @content;
@@ -18,6 +23,12 @@ $screen-medium-max: $screen-large-min - 1;
 
 @mixin medium {
   @media screen and (min-width: $screen-medium-min) and (max-width: $screen-medium-max) {
+    @content;
+  }
+}
+
+@mixin large {
+  @media screen and (min-width: $screen-large-min) {
     @content;
   }
 }
