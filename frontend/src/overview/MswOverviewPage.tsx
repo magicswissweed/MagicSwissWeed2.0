@@ -73,6 +73,11 @@ function isWritingNotes() {
     return document.activeElement instanceof HTMLTextAreaElement;
 }
 
+function keepIndicatorUntilPageIsReplaced() {
+    const maxReloadDurationMs = 10_000;
+    return new Promise<void>(resolve => setTimeout(resolve, maxReloadDurationMs));
+}
+
 export enum GraphTypeEnum {
     Forecast = 'FORECAST',
     Historical = 'HISTORICAL'
@@ -148,10 +153,8 @@ export const MswOverviewPage = () => {
                     if (!isPullAllowed()) {
                         return;
                     }
-                    return spotsService.fetchData(token).then(() => {
-                        // Optional: add a small delay to ensure smooth animation
-                        return new Promise(resolve => setTimeout(resolve, 300));
-                    });
+                    window.location.reload();
+                    return keepIndicatorUntilPageIsReplaced();
                 },
                 instructionsPullToRefresh: 'Pull down to refresh',
                 instructionsReleaseToRefresh: 'Release to refresh',
@@ -167,7 +170,7 @@ export const MswOverviewPage = () => {
                 window.removeEventListener('touchstart', rememberTouchStart, beforePullToRefresh);
             };
         }
-    }, [token]);
+    }, []);
 
     return <>
         <div className="App">
