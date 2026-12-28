@@ -38,6 +38,17 @@ public class UserRepository extends AbstractRepository<UserId, User, UserTableRe
         }
     }
 
+    @Override
+    @Transactional
+    public boolean persistIfNotExists(User user) {
+        int numberOfInsertedUsers = dsl.insertInto(TABLE)
+                .set(mapDomain(user))
+                .onConflict(TABLE.EXTID)
+                .doNothing()
+                .execute();
+        return numberOfInsertedUsers > 0;
+    }
+
 
     @Override
     protected User mapRecord(UserTableRecord record) {

@@ -31,7 +31,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-08-27T13:53:43.871951+02:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-22T16:29:50.923778591+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
 @Validated
 @Tag(name = "user", description = "the user API")
 public interface UserApi {
@@ -39,6 +39,34 @@ public interface UserApi {
     default Optional<NativeWebRequest> getRequest() {
         return Optional.empty();
     }
+
+    /**
+     * DELETE /api/v1/user : Delete the logged-in user with all personal data, including the Firebase account.
+     *
+     * @return The user was deleted. (status code 200)
+     *         or Firebase is not available. Nothing was deleted. (status code 503)
+     */
+    @Operation(
+        operationId = "deleteUser",
+        summary = "Delete the logged-in user with all personal data, including the Firebase account.",
+        tags = { "user" },
+        responses = {
+            @ApiResponse(responseCode = "200", description = "The user was deleted."),
+            @ApiResponse(responseCode = "503", description = "Firebase is not available. Nothing was deleted.")
+        }
+    )
+    @RequestMapping(
+        method = RequestMethod.DELETE,
+        value = "/api/v1/user"
+    )
+    
+    default ResponseEntity<Void> deleteUser(
+        
+    ) {
+        return new ResponseEntity<>(HttpStatus.NOT_IMPLEMENTED);
+
+    }
+
 
     /**
      * POST /api/v1/user/register : Register new User.

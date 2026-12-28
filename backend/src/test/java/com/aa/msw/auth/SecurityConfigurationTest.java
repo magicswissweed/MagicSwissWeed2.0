@@ -1,18 +1,19 @@
 package com.aa.msw.auth;
 
 import com.aa.msw.api.WebConfig;
-import com.aa.msw.database.repository.dao.UserDao;
-import com.aa.msw.database.services.UserDbService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.security.oauth2.jwt.BadJwtException;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -37,9 +38,7 @@ class SecurityConfigurationTest {
     @MockitoBean
     private JwtDecoder jwtDecoder;
     @MockitoBean
-    private UserDao userDao;
-    @MockitoBean
-    private UserDbService userDbService;
+    private RequestUserLoader requestUserLoader;
 
     @Test
     void preflightIsAnsweredWithoutAuthentication() throws Exception {
@@ -61,6 +60,20 @@ class SecurityConfigurationTest {
     @Test
     void protectedEndpointRequiresAuthentication() throws Exception {
         mvc.perform(get("/api/v1/user").header("Origin", ORIGIN))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void deletingUserWithoutTokenIsRejectedByCsrfProtection() throws Exception {
+        mvc.perform(delete("/api/v1/user").header("Origin", ORIGIN))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void deletingUserWithInvalidTokenIsRejected() throws Exception {
+        when(jwtDecoder.decode("invalid")).thenThrow(new BadJwtException("invalid"));
+
+        mvc.perform(delete("/api/v1/user").header("Origin", ORIGIN).header("Authorization", "Bearer invalid"))
                 .andExpect(status().isUnauthorized());
     }
 

@@ -117,7 +117,7 @@ public class SpotsApiService {
 
 
     public void deletePrivateSpot(SpotId spotId) {
-        userToSpotDao.deletePrivateSpot(spotId);
+        spotDbService.removeSpotFromCurrentUser(spotId);
     }
 
     public void orderSpots(List<SpotId> orderedSpotIds) {

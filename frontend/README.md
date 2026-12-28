@@ -40,3 +40,11 @@ new SpotsApi(config).getAllSpots()
     .then(this.writeSpotsToState);
 ```
 
+## Privacy policy
+
+The privacy policy (`src/privacy/MswPrivacyPage.tsx`) has to describe what the app actually does. Adapt it, including its
+date, whenever a change
+
+- adds or removes a third party (scripts, fonts, APIs called from the browser, ...),
+- stores new personal data, in the database or in the browser,
+- or changes how long personal data is kept.

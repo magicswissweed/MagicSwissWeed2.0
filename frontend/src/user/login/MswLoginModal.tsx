@@ -3,6 +3,7 @@ import React, {useEffect, useRef, useState} from "react";
 import {Alert, Button, Form} from "react-bootstrap";
 import {GoogleSignInButton} from "@firebase-oss/ui-react";
 import Modal from "react-bootstrap/Modal";
+import {MswPrivacyHint} from "../../privacy/MswPrivacyHint";
 import {useUserAuth} from "../UserAuthContext";
 
 interface MswLoginModalProps {
@@ -112,6 +113,8 @@ export const MswLoginModal = (props: MswLoginModalProps) => {
                         Don't have an account?
                         <Button variant="link" onClick={onOpenSignupModal}>Sign Up</Button>
                     </div>
+
+                    <MswPrivacyHint action="logging in"/>
                 </Modal.Body>
                 <Modal.Footer>
                     <Button variant="outline-dark" onClick={props.closeModal}>

@@ -83,8 +83,7 @@ public class UserToSpotRepository extends AbstractRepository<UserToSpotId, UserT
 
     @Override
     @Transactional
-    // this only deletes the mapping from the user to the spot. The spot stays in the db.
-    public void deletePrivateSpot(SpotId spotId) {
+    public void removeSpotFromCurrentUser(SpotId spotId) {
         dsl.deleteFrom(TABLE)
                 .where(TABLE.SPOT_ID.eq(spotId.getId())
                         .and(TABLE.USER_ID.eq(UserContext.getCurrentUser().userId().getId())))

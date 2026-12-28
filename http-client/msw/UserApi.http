@@ -4,4 +4,8 @@
 POST {{base-path}}/user/register
 Authorization: Bearer {{auth_token}}
 
-
+###
+# @name Delete User
+#
+DELETE {{base-path}}/user
+Authorization: Bearer {{auth_token}}

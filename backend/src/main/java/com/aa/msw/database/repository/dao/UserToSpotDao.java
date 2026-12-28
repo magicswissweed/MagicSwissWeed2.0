@@ -18,7 +18,7 @@ public interface UserToSpotDao extends Dao<UserToSpotId, UserToSpot> {
 
     void setWithNotification(SpotId spotId, boolean withNotification);
 
-    void deletePrivateSpot(SpotId spotId);
+    void removeSpotFromCurrentUser(SpotId spotId);
 
     List<UserToSpot> getUserToSpotOrdered();
 
