@@ -64,6 +64,7 @@ tasks.withType<Test> {
     useJUnitPlatform()
 }
 
+val apiSpecDir = "$projectDir/src/main/resources/api"
 val generatedApiDir = "src/generated/api"
 java.sourceSets["main"].java {
     srcDir(generatedApiDir)
@@ -87,7 +88,8 @@ tasks.register<GenerateTask>("openApiGenerateSpring") {
     group = "Msw OpenApi"
 
     generatorName = "spring"
-    inputSpec = "$projectDir/src/main/resources/api/mswApi.yaml"
+    inputSpec = "$apiSpecDir/mswApi.yaml"
+    inputs.dir(apiSpecDir)
     outputDir = "$projectDir/$generatedApiDir"
     apiPackage = "com.aa.msw.gen.api"
     modelPackage = "com.aa.msw.gen.api"
@@ -115,7 +117,8 @@ tasks.register<GenerateTask>("openApiGenerateReact") {
     group = "Msw OpenApi"
 
     generatorName = "typescript-axios"
-    inputSpec = "$projectDir/src/main/resources/api/mswApi.yaml"
+    inputSpec = "$apiSpecDir/mswApi.yaml"
+    inputs.dir(apiSpecDir)
     outputDir = "$projectDir/../frontend/src/gen/msw-api-ts"
 
     configOptions = mapOf(

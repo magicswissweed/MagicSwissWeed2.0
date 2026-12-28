@@ -116,8 +116,8 @@ von dem der Branch abzweigt.
 #### Generierter Code
 
 - **API:** `./gradlew openApiGenerateSpring openApiGenerateReact`. Der generierte Code kommt in denselben Commit wie die
-  Änderung an `mswApi.yaml`. Die Generierung ändert in allen Backend-Dateien den Zeitstempel in `@Generated`; Dateien,
-  in denen sich nur dieser ändert, vor dem Commit mit `git restore` zurücksetzen.
+  Änderung an den API-Dateien (`backend/src/main/resources/api/`). Die Generierung ändert in allen Backend-Dateien den
+  Zeitstempel in `@Generated`; Dateien, in denen sich nur dieser ändert, vor dem Commit mit `git restore` zurücksetzen.
 - **DB:** `./gradlew generateJooq` (führt vorher die Migrationen aus). Migration und generierter Code kommen in denselben
   Commit.
 - Die Codegen-DB `gradlecodegen` wird von allen Branches geteilt. Schlägt die Flyway-Validierung fehl, weil dort

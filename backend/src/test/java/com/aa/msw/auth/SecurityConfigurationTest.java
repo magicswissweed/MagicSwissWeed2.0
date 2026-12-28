@@ -64,6 +64,12 @@ class SecurityConfigurationTest {
     }
 
     @Test
+    void exportingUserDataRequiresAuthentication() throws Exception {
+        mvc.perform(get("/api/v1/user/export").header("Origin", ORIGIN))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void deletingUserWithoutTokenIsRejectedByCsrfProtection() throws Exception {
         mvc.perform(delete("/api/v1/user").header("Origin", ORIGIN))
                 .andExpect(status().isForbidden());

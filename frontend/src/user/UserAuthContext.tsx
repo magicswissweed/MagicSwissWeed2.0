@@ -9,7 +9,7 @@ import {
     User,
 } from "firebase/auth";
 import {firebaseAuth} from '../firebase/FirebaseConfig';
-import {UserApi} from '../gen/msw-api-ts';
+import {ApiUserDataExport, UserApi} from '../gen/msw-api-ts';
 import {authConfiguration} from '../api/config/AuthConfiguration';
 import {isAxiosError} from "axios";
 
@@ -61,7 +61,7 @@ export function UserAuthContextProvider({children}) {
 
     return (
         <userAuthContext.Provider
-            value={{user, token, logIn, signUp, logOut, sendForgotPasswordEmail, googleSignIn, deleteAccount}}
+            value={{user, token, logIn, signUp, logOut, sendForgotPasswordEmail, googleSignIn, exportUserData, deleteAccount}}
         >
             {children}
         </userAuthContext.Provider>
@@ -87,10 +87,19 @@ export function UserAuthContextProvider({children}) {
         document.location.reload();
     }
 
-    async function deleteAccount() {
+    async function userApiWithFreshToken(): Promise<UserApi> {
         const token = await firebaseAuth.currentUser!.getIdToken(false);
-        const config = await authConfiguration(token);
-        await new UserApi(config).deleteUser();
+        return new UserApi(await authConfiguration(token));
+    }
+
+    async function exportUserData(): Promise<ApiUserDataExport> {
+        const userApi = await userApiWithFreshToken();
+        return (await userApi.exportUserData()).data;
+    }
+
+    async function deleteAccount() {
+        const userApi = await userApiWithFreshToken();
+        await userApi.deleteUser();
         await logOut();
     }
 

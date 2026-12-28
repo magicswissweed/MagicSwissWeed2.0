@@ -5,7 +5,6 @@ import './MswSpotMapPerCategory.scss';
 import {FlowColorEnum, SpotModel} from "../../../../model/SpotModel";
 import {darkMapStyle, lightMapStyle} from "../../map-styles";
 import {useTheme} from "../../../../theme/MswThemeContext";
-import {useGoogleMaps} from "../../../../map-provider/GoogleMapsProvider";
 import {formatValue} from "../../../../utils/formatValue";
 import {measurementUnit} from "../../../../helper/ApiMeasurementTypeHelper";
 
@@ -21,7 +20,6 @@ interface MswSpotMapPropsPerCategory {
 }
 
 export const MswSpotMapPerCategory = ({spots}: MswSpotMapPropsPerCategory) => {
-    const {isLoaded, loadError} = useGoogleMaps();
     const [selectedSpot, setSelectedSpot] = useState<SpotModel | null>(null);
     const [selectedPosition, setSelectedPosition] = useState<google.maps.LatLngLiteral | null>(null);
 
@@ -91,7 +89,7 @@ export const MswSpotMapPerCategory = ({spots}: MswSpotMapPropsPerCategory) => {
     };
 
     const updateMap = useCallback(() => {
-        if (!mapRef.current || !isLoaded) return;
+        if (!mapRef.current) return;
 
         clearMap();
 
@@ -101,7 +99,7 @@ export const MswSpotMapPerCategory = ({spots}: MswSpotMapPropsPerCategory) => {
             map: mapRef.current,
             renderer: {render: renderClusterIcon}
         });
-    }, [spots, isLoaded]);
+    }, [spots]);
 
     useEffect(() => {
         updateMap();
@@ -112,33 +110,28 @@ export const MswSpotMapPerCategory = ({spots}: MswSpotMapPropsPerCategory) => {
         updateMap();
     };
 
-    if (loadError) return <p>Error loading maps</p>;
-    if (!isLoaded) return <p>Loading maps...</p>;
-
     return (
-        <div className="map-container">
-            <GoogleMap
-                mapContainerStyle={{width: "100%", height: "100%"}}
-                zoom={8}
-                center={mapCenter}
-                onLoad={handleMapLoad}
-                onClick={() => setSelectedSpot(null)}
-                options={{styles: theme === 'dark' ? darkMapStyle : lightMapStyle}}
-            >
-                {selectedSpot && selectedPosition && (
-                    <InfoWindow
-                        position={selectedPosition}
-                        onCloseClick={() => setSelectedSpot(null)}
-                        options={{headerDisabled: true}}
-                    >
-                        <p style={{textTransform: "none"}} className="info-window-content">
-                            {selectedSpot.name}: {selectedSpot.currentSample
-                            ? `${formatValue(selectedSpot.currentSample.value)} ${measurementUnit(selectedSpot.measurementType)}`
-                            : 'Data is being fetched...'}
-                        </p>
-                    </InfoWindow>
-                )}
-            </GoogleMap>
-        </div>
+        <GoogleMap
+            mapContainerStyle={{width: "100%", height: "100%"}}
+            zoom={8}
+            center={mapCenter}
+            onLoad={handleMapLoad}
+            onClick={() => setSelectedSpot(null)}
+            options={{styles: theme === 'dark' ? darkMapStyle : lightMapStyle}}
+        >
+            {selectedSpot && selectedPosition && (
+                <InfoWindow
+                    position={selectedPosition}
+                    onCloseClick={() => setSelectedSpot(null)}
+                    options={{headerDisabled: true}}
+                >
+                    <p style={{textTransform: "none"}} className="info-window-content">
+                        {selectedSpot.name}: {selectedSpot.currentSample
+                        ? `${formatValue(selectedSpot.currentSample.value)} ${measurementUnit(selectedSpot.measurementType)}`
+                        : 'Data is being fetched...'}
+                    </p>
+                </InfoWindow>
+            )}
+        </GoogleMap>
     );
 };

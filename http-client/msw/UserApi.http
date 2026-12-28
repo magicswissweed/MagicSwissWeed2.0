@@ -9,3 +9,9 @@ Authorization: Bearer {{auth_token}}
 #
 DELETE {{base-path}}/user
 Authorization: Bearer {{auth_token}}
+
+###
+# @name Export User Data
+#
+GET {{base-path}}/user/export
+Authorization: Bearer {{auth_token}}
