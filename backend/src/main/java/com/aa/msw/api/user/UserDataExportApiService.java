@@ -90,6 +90,6 @@ public class UserDataExportApiService {
                 spot.isPublic(),
                 userToSpot.position(),
                 userToSpot.withNotification()
-        );
+        ).notes(userToSpot.notes());
     }
 }

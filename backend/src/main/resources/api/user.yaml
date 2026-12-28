@@ -118,3 +118,5 @@ components:
           format: int32
         withNotification:
           type: boolean
+        notes:
+          type: string

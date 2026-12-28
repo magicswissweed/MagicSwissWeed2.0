@@ -16,6 +16,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -31,6 +32,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class SecurityConfigurationTest {
 
     private static final String ORIGIN = "https://msw.ponteshare.ch";
+    private static final String SPOT_NOTES_PATH = "/api/v1/spot/00000000-0000-0000-0000-000000000000/notes";
 
     @Autowired
     private MockMvc mvc;
@@ -80,6 +82,20 @@ class SecurityConfigurationTest {
         when(jwtDecoder.decode("invalid")).thenThrow(new BadJwtException("invalid"));
 
         mvc.perform(delete("/api/v1/user").header("Origin", ORIGIN).header("Authorization", "Bearer invalid"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void updatingSpotNotesWithoutTokenIsRejectedByCsrfProtection() throws Exception {
+        mvc.perform(patch(SPOT_NOTES_PATH).header("Origin", ORIGIN))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void updatingSpotNotesWithInvalidTokenIsRejected() throws Exception {
+        when(jwtDecoder.decode("invalid")).thenThrow(new BadJwtException("invalid"));
+
+        mvc.perform(patch(SPOT_NOTES_PATH).header("Origin", ORIGIN).header("Authorization", "Bearer invalid"))
                 .andExpect(status().isUnauthorized());
     }
 

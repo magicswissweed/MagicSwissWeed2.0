@@ -18,6 +18,8 @@ paths:
     $ref: 'spots.yaml#/spot'
   /api/v1/spot/{spotId}:
     $ref: 'spots.yaml#/spotById'
+  /api/v1/spot/{spotId}/notes:
+    $ref: 'spots.yaml#/spotNotes'
   /api/v1/spots/order:
     $ref: 'spots.yaml#/spotsOrder'
   /api/v1/user/register:

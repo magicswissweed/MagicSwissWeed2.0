@@ -32,7 +32,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-24T13:49:31.047408416+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-28T15:36:58.581878+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
 @Validated
 @Tag(name = "user", description = "the user API")
 public interface UserApi {
@@ -98,7 +98,7 @@ public interface UserApi {
         getRequest().ifPresent(request -> {
             for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {
                 if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
-                    String exampleString = "{ \"firebaseAccount\" : { \"emailVerified\" : true, \"photoUrl\" : \"photoUrl\", \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"lastLoginAt\" : \"2000-01-23T04:56:07.000+00:00\", \"name\" : \"name\", \"email\" : \"email\", \"loginMethods\" : [ \"loginMethods\", \"loginMethods\" ] }, \"spots\" : [ { \"minValue\" : 0.8008281904610115, \"maxValue\" : 6.027456183070403, \"name\" : \"name\", \"station\" : { \"country\" : \"country\", \"externalId\" : \"externalId\" }, \"spotType\" : \"RIVER_SURF\", \"isPublic\" : true, \"position\" : 1, \"withNotification\" : true }, { \"minValue\" : 0.8008281904610115, \"maxValue\" : 6.027456183070403, \"name\" : \"name\", \"station\" : { \"country\" : \"country\", \"externalId\" : \"externalId\" }, \"spotType\" : \"RIVER_SURF\", \"isPublic\" : true, \"position\" : 1, \"withNotification\" : true } ], \"pushTokens\" : [ \"pushTokens\", \"pushTokens\" ], \"exportedAt\" : \"2000-01-23T04:56:07.000+00:00\", \"account\" : { \"firebaseId\" : \"firebaseId\", \"email\" : \"email\" } }";
+                    String exampleString = "{ \"firebaseAccount\" : { \"emailVerified\" : true, \"photoUrl\" : \"photoUrl\", \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"lastLoginAt\" : \"2000-01-23T04:56:07.000+00:00\", \"name\" : \"name\", \"email\" : \"email\", \"loginMethods\" : [ \"loginMethods\", \"loginMethods\" ] }, \"spots\" : [ { \"minValue\" : 0.8008281904610115, \"notes\" : \"notes\", \"maxValue\" : 6.027456183070403, \"name\" : \"name\", \"station\" : { \"country\" : \"country\", \"externalId\" : \"externalId\" }, \"spotType\" : \"RIVER_SURF\", \"isPublic\" : true, \"position\" : 1, \"withNotification\" : true }, { \"minValue\" : 0.8008281904610115, \"notes\" : \"notes\", \"maxValue\" : 6.027456183070403, \"name\" : \"name\", \"station\" : { \"country\" : \"country\", \"externalId\" : \"externalId\" }, \"spotType\" : \"RIVER_SURF\", \"isPublic\" : true, \"position\" : 1, \"withNotification\" : true } ], \"pushTokens\" : [ \"pushTokens\", \"pushTokens\" ], \"exportedAt\" : \"2000-01-23T04:56:07.000+00:00\", \"account\" : { \"firebaseId\" : \"firebaseId\", \"email\" : \"email\" } }";
                     ApiUtil.setExampleResponse(request, "application/json", exampleString);
                     break;
                 }

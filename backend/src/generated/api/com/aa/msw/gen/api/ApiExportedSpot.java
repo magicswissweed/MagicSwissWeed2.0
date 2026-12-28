@@ -7,7 +7,6 @@ import com.aa.msw.gen.api.ApiStationId;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -21,7 +20,7 @@ import jakarta.annotation.Generated;
  * ApiExportedSpot
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-24T13:49:31.047408416+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-28T15:36:58.581878+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
 public class ApiExportedSpot {
 
   private String name;
@@ -76,6 +75,8 @@ public class ApiExportedSpot {
   private Integer position;
 
   private Boolean withNotification;
+
+  private String notes;
 
   public ApiExportedSpot() {
     super();
@@ -276,6 +277,26 @@ public class ApiExportedSpot {
     this.withNotification = withNotification;
   }
 
+  public ApiExportedSpot notes(String notes) {
+    this.notes = notes;
+    return this;
+  }
+
+  /**
+   * Get notes
+   * @return notes
+  */
+  
+  @Schema(name = "notes", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("notes")
+  public String getNotes() {
+    return notes;
+  }
+
+  public void setNotes(String notes) {
+    this.notes = notes;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -293,12 +314,13 @@ public class ApiExportedSpot {
         Objects.equals(this.maxValue, apiExportedSpot.maxValue) &&
         Objects.equals(this.isPublic, apiExportedSpot.isPublic) &&
         Objects.equals(this.position, apiExportedSpot.position) &&
-        Objects.equals(this.withNotification, apiExportedSpot.withNotification);
+        Objects.equals(this.withNotification, apiExportedSpot.withNotification) &&
+        Objects.equals(this.notes, apiExportedSpot.notes);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, spotType, station, measurementType, minValue, maxValue, isPublic, position, withNotification);
+    return Objects.hash(name, spotType, station, measurementType, minValue, maxValue, isPublic, position, withNotification, notes);
   }
 
   @Override
@@ -314,6 +336,7 @@ public class ApiExportedSpot {
     sb.append("    isPublic: ").append(toIndentedString(isPublic)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    withNotification: ").append(toIndentedString(withNotification)).append("\n");
+    sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
     sb.append("}");
     return sb.toString();
   }

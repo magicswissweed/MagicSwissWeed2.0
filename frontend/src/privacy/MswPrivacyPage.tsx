@@ -14,7 +14,7 @@ export const MswPrivacyPage = () => {
             <Link to="/spots">← Back to overview</Link>
 
             <h1>Privacy Policy</h1>
-            <p>Last updated: 24 December 2026</p>
+            <p>Last updated: 28 December 2026</p>
 
             <h2>Who is responsible</h2>
             <p>
@@ -35,8 +35,8 @@ export const MswPrivacyPage = () => {
                     log you in and to assign your spots to you.
                 </li>
                 <li>
-                    <strong>Spots:</strong> the spots you add, the order of your spots and for which spots you want
-                    notifications. We need them to show you your personal overview.
+                    <strong>Spots:</strong> the spots you add, the order of your spots, your private notes on spots and
+                    for which spots you want notifications. We need them to show you your personal overview.
                 </li>
                 <li>
                     <strong>Push tokens:</strong> if you allow notifications in the installed app, an identifier of your
