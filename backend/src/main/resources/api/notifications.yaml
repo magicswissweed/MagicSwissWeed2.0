@@ -1,0 +1,27 @@
+register:
+  post:
+    summary: Register for Push-Notifications
+    security:
+      - bearerAuth: [ ]
+    operationId: registerForPushNotifications
+    tags:
+      - notifications
+    requestBody:
+      description: The Subscription.
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/PushNotificationSubscription'
+    responses:
+      '200':
+        description: Subscribed successfully.
+
+components:
+  schemas:
+    PushNotificationSubscription:
+      type: object
+      required: [ token ]
+      properties:
+        token:
+          type: string

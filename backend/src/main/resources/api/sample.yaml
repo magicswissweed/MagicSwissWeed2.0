@@ -1,0 +1,30 @@
+lastFewDays:
+  get:
+    summary: Get Samples from last Few Days for a single spot.
+    security:
+      - bearerAuth: [ ]
+    operationId: getLastFewDaysSamples
+    parameters:
+      - name: spotId
+        description: The id of the spot to get the samples for.
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+    tags:
+      - sample
+    responses:
+      '200':
+        description: Returns the Samples from the last Few Days for the spot.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiLastFewDaysSamples'
+
+components:
+  schemas:
+    ApiLastFewDaysSamples:
+      type: array
+      items:
+        $ref: 'shared.yaml#/components/schemas/ApiSample'

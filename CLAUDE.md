@@ -5,9 +5,9 @@ Setup und Start: `README.md`. Details: `backend/README.md`, `frontend/README.md`
 ## Konventionen
 
 - **Schichten im Backend:** `ApiController` → `ApiService` → `Dao` (Interface, implementiert vom `Repository` mit jOOQ).
-- **API-Änderungen** beginnen in `backend/src/main/resources/api/mswApi.yaml`. Danach Backend- und Frontend-Code
-  generieren (`openApiGenerateSpring` und `openApiGenerateReact`, immer beide) und einchecken. Backend und Frontend
-  gemeinsam deployen.
+- **API-Änderungen** beginnen in `backend/src/main/resources/api/`, in der Datei des Bereichs (Regeln:
+  `backend/README.md`). Danach Backend- und Frontend-Code generieren (`openApiGenerateSpring` und
+  `openApiGenerateReact`, immer beide) und einchecken. Backend und Frontend gemeinsam deployen.
 - **DB-Änderungen** brauchen eine neue Flyway-Migration in `backend/src/main/resources/db/migration/` und neu
   generierten, eingecheckten jOOQ-Code (`generateJooq`). Bestehende Migrationen nie ändern.
 - **Generierten Code** (`backend/src/generated/`, `frontend/src/gen/`) nie von Hand ändern.
