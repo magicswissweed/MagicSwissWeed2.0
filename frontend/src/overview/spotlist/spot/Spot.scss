@@ -2,8 +2,6 @@
 @import "../../../index";
 @import "../../../theme";
 
-$icons-container-width: 40px;
-
 .spot {
   display: flex;
   flex-direction: column;
@@ -35,7 +33,7 @@ $icons-container-width: 40px;
   display: flex;
   align-content: center;
   flex-direction: column;
-  width: $icons-container-width;
+  width: $min-touch-target-size;
 }
 
 .icon {
@@ -48,20 +46,16 @@ $icons-container-width: 40px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 5.5px 0;
   padding: 0 !important;
   border: none !important;
   border-radius: 0;
-  min-width: 0;
+  min-width: $min-touch-target-size;
+  min-height: $min-touch-target-size;
 
   svg {
     width: 24px;
     height: 24px;
     color: var(--bg-inverted);
-  }
-
-  @include small {
-    margin: 2.5px 0;
   }
 }
 
