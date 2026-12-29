@@ -54,25 +54,14 @@ $icons-container-width: 40px;
   border-radius: 0;
   min-width: 0;
 
-  .inverted-bg-icon {
-    color: var(--bg-inverted);
-
-    * {
-      fill: currentColor !important;
-    }
-  }
-
-  .svg-icon {
+  svg {
     width: 24px;
     height: 24px;
+    color: var(--bg-inverted);
   }
 
   @include small {
     margin: 2.5px 0;
-
-    .arrow-icon > .svg-icon {
-      margin: 2.5px 0
-    }
   }
 }
 
@@ -84,12 +73,6 @@ $icons-container-width: 40px;
 
 .spot.open .spot-summary button.collapsible-icon {
   transform: rotate(180deg);
-}
-
-.collapsible-icon {
-  .svg-icon {
-    cursor: pointer;
-  }
 }
 
 .collapsibleContent {
@@ -158,12 +141,6 @@ $icons-container-width: 40px;
     flex-direction: column;
     row-gap: 10px;
   }
-}
-
-.icons-container .arrow-icon .inverted-bg-icon {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
 }
 
 .lastFewdays-graph-container {
