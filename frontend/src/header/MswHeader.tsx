@@ -38,10 +38,6 @@ export const MswHeader = () => {
         loginOrLogout = <>
             <MswAddSpot/>
             {/* <Button variant='danger' size='sm' onClick={logOut}>Log Out</Button> */}
-
-            {/* <div className='icon' onClick={() => setShowProfileModal(true)}>
-              <img className="button" alt="Show user information." title="Show user information." src={user_icon}/>
-            </div> */}
             <MswProfileModal/>
         </>
     } else {
