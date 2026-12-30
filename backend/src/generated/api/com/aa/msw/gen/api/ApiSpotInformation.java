@@ -10,6 +10,9 @@ import com.aa.msw.gen.api.ApiStationId;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 import java.time.OffsetDateTime;
 import jakarta.validation.Valid;
@@ -24,7 +27,7 @@ import jakarta.annotation.Generated;
  * ApiSpotInformation
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-28T15:36:58.581878+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-30T12:02:03.125001+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
 public class ApiSpotInformation {
 
   private UUID id;
@@ -86,6 +89,9 @@ public class ApiSpotInformation {
 
   private ApiSample currentTemperature;
 
+  @Valid
+  private List<@Valid ApiSample> currentSamples = new ArrayList<>();
+
   private ApiFlowStatusEnum flowStatusEnum;
 
   private Boolean dataPending;
@@ -99,7 +105,7 @@ public class ApiSpotInformation {
   /**
    * Constructor with only required parameters
    */
-  public ApiSpotInformation(UUID id, String name, ApiStationId stationId, SpotTypeEnum spotType, Boolean isPublic, ApiMeasurementType measurementType, Double minValue, Double maxValue, ApiStation station, Boolean withNotification, ApiFlowStatusEnum flowStatusEnum, Boolean dataPending) {
+  public ApiSpotInformation(UUID id, String name, ApiStationId stationId, SpotTypeEnum spotType, Boolean isPublic, ApiMeasurementType measurementType, Double minValue, Double maxValue, ApiStation station, Boolean withNotification, List<@Valid ApiSample> currentSamples, ApiFlowStatusEnum flowStatusEnum, Boolean dataPending) {
     this.id = id;
     this.name = name;
     this.stationId = stationId;
@@ -110,6 +116,7 @@ public class ApiSpotInformation {
     this.maxValue = maxValue;
     this.station = station;
     this.withNotification = withNotification;
+    this.currentSamples = currentSamples;
     this.flowStatusEnum = flowStatusEnum;
     this.dataPending = dataPending;
   }
@@ -354,6 +361,34 @@ public class ApiSpotInformation {
     this.currentTemperature = currentTemperature;
   }
 
+  public ApiSpotInformation currentSamples(List<@Valid ApiSample> currentSamples) {
+    this.currentSamples = currentSamples;
+    return this;
+  }
+
+  public ApiSpotInformation addCurrentSamplesItem(ApiSample currentSamplesItem) {
+    if (this.currentSamples == null) {
+      this.currentSamples = new ArrayList<>();
+    }
+    this.currentSamples.add(currentSamplesItem);
+    return this;
+  }
+
+  /**
+   * The current sample of every measurement type available at the spot's station, including the main measurement type of the spot.
+   * @return currentSamples
+  */
+  @NotNull @Valid 
+  @Schema(name = "currentSamples", description = "The current sample of every measurement type available at the spot's station, including the main measurement type of the spot.", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("currentSamples")
+  public List<@Valid ApiSample> getCurrentSamples() {
+    return currentSamples;
+  }
+
+  public void setCurrentSamples(List<@Valid ApiSample> currentSamples) {
+    this.currentSamples = currentSamples;
+  }
+
   public ApiSpotInformation flowStatusEnum(ApiFlowStatusEnum flowStatusEnum) {
     this.flowStatusEnum = flowStatusEnum;
     return this;
@@ -435,6 +470,7 @@ public class ApiSpotInformation {
         Objects.equals(this.withNotification, apiSpotInformation.withNotification) &&
         Objects.equals(this.currentSample, apiSpotInformation.currentSample) &&
         Objects.equals(this.currentTemperature, apiSpotInformation.currentTemperature) &&
+        Objects.equals(this.currentSamples, apiSpotInformation.currentSamples) &&
         Objects.equals(this.flowStatusEnum, apiSpotInformation.flowStatusEnum) &&
         Objects.equals(this.dataPending, apiSpotInformation.dataPending) &&
         Objects.equals(this.notes, apiSpotInformation.notes);
@@ -442,7 +478,7 @@ public class ApiSpotInformation {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, stationId, spotType, isPublic, measurementType, minValue, maxValue, station, withNotification, currentSample, currentTemperature, flowStatusEnum, dataPending, notes);
+    return Objects.hash(id, name, stationId, spotType, isPublic, measurementType, minValue, maxValue, station, withNotification, currentSample, currentTemperature, currentSamples, flowStatusEnum, dataPending, notes);
   }
 
   @Override
@@ -461,6 +497,7 @@ public class ApiSpotInformation {
     sb.append("    withNotification: ").append(toIndentedString(withNotification)).append("\n");
     sb.append("    currentSample: ").append(toIndentedString(currentSample)).append("\n");
     sb.append("    currentTemperature: ").append(toIndentedString(currentTemperature)).append("\n");
+    sb.append("    currentSamples: ").append(toIndentedString(currentSamples)).append("\n");
     sb.append("    flowStatusEnum: ").append(toIndentedString(flowStatusEnum)).append("\n");
     sb.append("    dataPending: ").append(toIndentedString(dataPending)).append("\n");
     sb.append("    notes: ").append(toIndentedString(notes)).append("\n");

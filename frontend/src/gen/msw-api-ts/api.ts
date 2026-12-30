@@ -507,6 +507,12 @@ export interface ApiSpotInformation {
      */
     'currentTemperature'?: ApiSample;
     /**
+     * The current sample of every measurement type available at the spot\'s station, including the main measurement type of the spot.
+     * @type {Array<ApiSample>}
+     * @memberof ApiSpotInformation
+     */
+    'currentSamples': Array<ApiSample>;
+    /**
      * 
      * @type {ApiFlowStatusEnum}
      * @memberof ApiSpotInformation

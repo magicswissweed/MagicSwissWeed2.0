@@ -178,10 +178,17 @@ public class SpotsApiService {
                 .station(toApiStation(station, latestSamplesForStation.keySet()))
                 .currentSample(currentSample)
                 .currentTemperature(latestSamplesForStation.get(TEMPERATURE))
+                .currentSamples(sortByMeasurementType(latestSamplesForStation.values()))
                 .dataPending(currentSample == null)
                 .flowStatusEnum(getFlowStatusEnum(spot.spotId()))
                 .withNotification(isWithNotification(spot, userToSpot))
                 .notes(getNotes(userToSpot)));
+    }
+
+    private static List<ApiSample> sortByMeasurementType(Collection<ApiSample> samples) {
+        return samples.stream()
+                .sorted(Comparator.comparing(ApiSample::getMeasurementType))
+                .toList();
     }
 
     private boolean isVigicruesStation(ApiStationId stationId) {
