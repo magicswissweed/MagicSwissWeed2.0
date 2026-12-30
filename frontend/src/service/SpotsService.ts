@@ -37,6 +37,13 @@ class SpotsService {
         this.notifySubscribers();
     }
 
+    reorder(reorderedSpots: Array<SpotModel>): void {
+        const reorderedIds = new Set(reorderedSpots.map((spot) => spot.id));
+        const remainingReorderedSpots = [...reorderedSpots];
+        this.setSpots(this.spots.map((spot) =>
+            reorderedIds.has(spot.id) ? remainingReorderedSpots.shift()! : spot));
+    }
+
     subscribe(callback: SubscriberCallback): void {
         this.subscribers.push(callback);
     }

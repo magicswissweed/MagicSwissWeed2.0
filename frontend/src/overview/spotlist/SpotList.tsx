@@ -1,10 +1,11 @@
 import './SpotList.scss';
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useEffect} from 'react';
 import {SpotsApi} from '../../gen/msw-api-ts';
 import {authConfiguration} from '../../api/config/AuthConfiguration';
 import {useUserAuth} from '../../user/UserAuthContext';
 import {Spot} from "./spot/Spot";
 import {SpotModel} from "../../model/SpotModel";
+import {spotsService} from "../../service/SpotsService";
 import curved_arrow from '../../assets/curved_arrow.svg';
 import {useAuthModal} from '../../user/AuthModalContext';
 import {DragDropContext, Draggable, Droppable} from "@hello-pangea/dnd";
@@ -16,15 +17,11 @@ interface SpotListProps {
 }
 
 export const SpotList = (props: SpotListProps) => {
-    const [spots, setSpots] = useState<Array<SpotModel>>(props.spots);
+    const {spots} = props;
     const {setShowSignupModal} = useAuthModal();
 
     // @ts-ignore
     const {user, token} = useUserAuth();
-
-    useEffect(() => {
-        setSpots(props.spots);
-    }, [props.spots]);
 
     // FIXME: is the effect only dependent on the token for the initial order? If so: move to backend for more clarity
     const saveSpotsOrdering = useCallback(async (spots: Array<SpotModel>) => {
@@ -50,7 +47,7 @@ export const SpotList = (props: SpotListProps) => {
         const [removed] = reorderedItems.splice(result.source.index, 1);
         reorderedItems.splice(result.destination.index, 0, removed);
 
-        setSpots(reorderedItems);
+        spotsService.reorder(reorderedItems);
     };
 
     return <>
