@@ -35,6 +35,8 @@ repositories {
     mavenCentral()
 }
 
+extra["opentelemetry.version"] = "1.67.0"
+
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-security")
