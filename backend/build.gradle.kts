@@ -1,5 +1,19 @@
 import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
 
+buildscript {
+    dependencies {
+        constraints {
+            val pluginDependenciesWithFixedVulnerabilities = listOf(
+                "com.fasterxml.jackson.core:jackson-databind:2.21.10",
+                "com.github.jknack:handlebars:4.5.8",
+                "com.google.guava:guava:33.7.2-jre",
+                "org.mozilla:rhino:1.7.15.1",
+            )
+            pluginDependenciesWithFixedVulnerabilities.forEach { classpath(it) }
+        }
+    }
+}
+
 plugins {
     java
     id("idea")
