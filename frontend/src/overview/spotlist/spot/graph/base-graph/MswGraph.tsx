@@ -1,5 +1,4 @@
-import {SpotModel} from "../../../../../model/SpotModel";
-import {ApiMeasurementType} from "../../../../../gen/msw-api-ts";
+import {ApiMeasurementType, ApiStationId} from "../../../../../gen/msw-api-ts";
 import {Config, Layout} from 'plotly.js';
 // react-plotly.js already bundles this exact module; reuse it so we don't pull a
 // second copy of plotly into the bundle.
@@ -13,14 +12,20 @@ import {measurementLabel} from "../../../../../helper/ApiMeasurementTypeHelper";
 // Structural type covering ApiSample, ApiLineEntry, and ad-hoc {timestamp, value} points.
 export type TimeSeriesPoint = { timestamp: string; value: number };
 
-export class MswGraphProps {
-    spot: SpotModel;
-    isMini: boolean;
+export interface AcceptableRange {
+    min: number;
+    max: number;
+}
 
-    constructor(spot: SpotModel, isMini = false) {
-        this.spot = spot;
-        this.isMini = isMini;
-    }
+export interface MswGraphProps {
+    stationId: ApiStationId;
+    measurementType: ApiMeasurementType;
+    acceptableRange?: AcceptableRange;
+    isMini: boolean;
+}
+
+export function getUiRevision({stationId, measurementType}: MswGraphProps): string {
+    return `${stationId.country}-${stationId.externalId}-${measurementType}`;
 }
 
 // Common time constants
@@ -128,8 +133,7 @@ export function getPlotlyConfig(isMini: boolean): Partial<Config> {
 export function getCommonPlotlyLayout(
     isMini: boolean,
     allTimestamps: string[],
-    minValue: number,
-    maxValue: number,
+    acceptableRange: AcceptableRange | undefined,
     showCurrentTimeLine: boolean,
     theme: MswTheme,
     uirevision: string
@@ -198,13 +202,13 @@ export function getCommonPlotlyLayout(
                     }]
                     : []
             ),
-            // Horizontal band for acceptable flow range
-            ...(minValue !== undefined && maxValue !== undefined && allTimestamps.length > 0 ? [{
+            // Horizontal band for acceptable range
+            ...(acceptableRange && allTimestamps.length > 0 ? [{
                 type: 'rect' as const,
                 x0: allTimestamps[0],
                 x1: allTimestamps[allTimestamps.length - 1],
-                y0: minValue,
-                y1: maxValue,
+                y0: acceptableRange.min,
+                y1: acceptableRange.max,
                 fillcolor: plotColors.acceptableRange.fill,
                 line: {width: 0},
                 layer: 'below' as const

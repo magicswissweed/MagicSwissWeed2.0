@@ -229,17 +229,25 @@ export const Spot = (props: SpotProps) => {
     }
 
     function getGraph(spot: SpotModel, isMini: boolean) {
+        const graphProps = {
+            stationId: spot.stationId,
+            measurementType: spot.measurementType,
+            acceptableRange: {min: spot.minValue, max: spot.maxValue},
+            isMini
+        };
+
         let forecastContent = <>
-            <MswForecastGraph spot={spot} isMini={isMini} forecast={forecast} loaded={forecastLoaded}
+            <MswForecastGraph {...graphProps} currentSample={spot.currentSample} forecast={forecast} loaded={forecastLoaded}
                               lastFewDays={lastFewDays} lastFewDaysLoaded={lastFewDaysLoaded}/>
         </>;
 
         let lastMeasurementsContent = <>
-            <MswLastMeasurementsGraph spot={spot} isMini={isMini} lastFewDays={lastFewDays} loaded={lastFewDaysLoaded}/>
+            <MswLastMeasurementsGraph {...graphProps} currentSample={spot.currentSample} lastFewDays={lastFewDays}
+                                      loaded={lastFewDaysLoaded}/>
         </>;
 
         let historicalYearsContent = <>
-            <MswHistoricalYearsGraph spot={spot} isMini={isMini}/>
+            <MswHistoricalYearsGraph {...graphProps} historical={spot.historical}/>
         </>;
 
         if (props.showGraphOfType === GraphTypeEnum.Forecast) {

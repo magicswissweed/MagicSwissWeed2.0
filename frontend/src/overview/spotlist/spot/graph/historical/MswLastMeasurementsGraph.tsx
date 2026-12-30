@@ -5,6 +5,7 @@ import {
     getPlotlyConfig,
     getTicksAt,
     getTimestamps,
+    getUiRevision,
     MswGraphProps,
     ONE_WEEK,
     plotColors,
@@ -17,20 +18,19 @@ import {useMemo} from "react";
 import {ApiSample} from "../../../../../gen/msw-api-ts";
 
 interface MswLastMeasurementsGraphProps extends MswGraphProps {
+    currentSample: ApiSample | undefined;
     lastFewDays: Array<ApiSample> | undefined;
     loaded: boolean;
 }
 
 export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) => {
     const {theme} = useTheme();
-    const {lastFewDays, loaded} = props;
+    const {currentSample, acceptableRange, lastFewDays, loaded} = props;
 
     const lineData = loaded && lastFewDays ?
         [
             ...lastFewDays,
-            ...(props.spot.currentSample
-                ? [{timestamp: props.spot.currentSample.timestamp, value: props.spot.currentSample.value}]
-                : [])
+            ...(currentSample ? [currentSample] : [])
         ] :
         [];
 
@@ -45,7 +45,7 @@ export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) =
     let midDayTicks = getTicksAt(12, sortedTimestamps);
     let startOfDayTicks = getTicksAt(0, sortedTimestamps);
 
-    const uirevision = `${props.spot.stationId.externalId}-${props.spot.measurementType}`;
+    const uirevision = getUiRevision(props);
     const clampHandlers = useTimeAxisClamp(
         sortedTimestamps.length ? Date.parse(sortedTimestamps[0]) : undefined,
         lastMs,
@@ -54,8 +54,7 @@ export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) =
         const baseLayout = getCommonPlotlyLayout(
             props.isMini,
             sortedTimestamps,
-            props.spot.minValue,
-            props.spot.maxValue,
+            acceptableRange,
             false,
             theme,
             uirevision);
@@ -99,8 +98,8 @@ export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) =
         };
     }, [
         props.isMini,
-        props.spot.minValue,
-        props.spot.maxValue,
+        acceptableRange?.min,
+        acceptableRange?.max,
         lineData,
         theme,
         uirevision
@@ -117,7 +116,7 @@ export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) =
     return (
         <Plot
             data={[
-                createTrace(lineData, !props.isMini, props.isMini, plotColors.measured, 'Measured', props.spot.measurementType)
+                createTrace(lineData, !props.isMini, props.isMini, plotColors.measured, 'Measured', props.measurementType)
             ]}
             layout={layout}
             style={{width: '100%', height: '100%'}}

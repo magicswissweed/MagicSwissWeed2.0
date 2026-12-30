@@ -8,6 +8,7 @@ import {
     getPlotlyConfig,
     getTicksAt,
     getTimestamps,
+    getUiRevision,
     MswGraphProps,
     ONE_DAY,
     plotColors,
@@ -19,6 +20,7 @@ import {useMemo} from "react";
 import {useTheme} from "../../../../../theme/MswThemeContext";
 
 interface MswForecastGraphProps extends MswGraphProps {
+    currentSample: ApiSample | undefined;
     forecast: ApiForecast | undefined;
     loaded: boolean;
     lastFewDays?: Array<ApiSample>;
@@ -29,8 +31,7 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
     const {theme} = useTheme();
 
     // Get data for plotting
-    const {currentSample} = props.spot ?? {};
-    const {minValue, maxValue} = props.spot ?? {};
+    const {currentSample, acceptableRange} = props;
     const {measuredData, median, twentyFivePercentile, seventyFivePercentile, max, min} = props.forecast ?? {};
 
     const currentTime = currentSample?.timestamp;
@@ -77,7 +78,7 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
     // Get common layout and extend it with forecast-specific settings
     let midDayTicks = getTicksAt(12, allTimestamps);
     let startOfDayTicks = getTicksAt(0, allTimestamps)
-    const uirevision = `${props.spot.stationId.externalId}-${props.spot.measurementType}`;
+    const uirevision = getUiRevision(props);
     const firstMs = allTimestamps.length ? Date.parse(allTimestamps[0]) : undefined;
     const lastMs = allTimestamps.length ? Date.parse(allTimestamps[allTimestamps.length - 1]) : undefined;
     const currentMs = currentTime ? Date.parse(currentTime) : undefined;
@@ -90,7 +91,7 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
         : undefined;
     const clampHandlers = useTimeAxisClamp(firstMs, lastMs, !props.isMini);
     const layout = useMemo(() => {
-        let baseLayout = getCommonPlotlyLayout(props.isMini, allTimestamps, minValue, maxValue, true, theme, uirevision);
+        let baseLayout = getCommonPlotlyLayout(props.isMini, allTimestamps, acceptableRange, true, theme, uirevision);
 
         return {
             ...baseLayout,
@@ -133,8 +134,8 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
     }, [
         props.isMini,
         allTimestamps,
-        minValue,
-        maxValue,
+        acceptableRange?.min,
+        acceptableRange?.max,
         theme,
         uirevision,
         currentMs,
@@ -174,7 +175,7 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
                     props.isMini,
                     plotColors.median,
                     'Median',
-                    props.spot.measurementType,
+                    props.measurementType,
                 ),
                 createTrace(
                     processedData.measured!,
@@ -182,7 +183,7 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
                     props.isMini,
                     plotColors.measured,
                     'Measured',
-                    props.spot.measurementType,
+                    props.measurementType,
                 )
             ]}
             layout={layout}

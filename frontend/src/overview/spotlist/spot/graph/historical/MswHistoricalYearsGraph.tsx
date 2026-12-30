@@ -1,10 +1,12 @@
 import '../base-graph/MswGraph.scss'
 import {
+    AcceptableRange,
     createAreaTrace,
     createTrace,
     getCommonPlotlyLayout,
     getPlotlyConfig,
     getTimestamps,
+    getUiRevision,
     MswGraphProps,
     plotColors,
     useTimeAxisClamp
@@ -12,17 +14,21 @@ import {
 import Plot from 'react-plotly.js';
 import {useMemo} from "react";
 import {useTheme} from "../../../../../theme/MswThemeContext";
-import {SpotModel} from "../../../../../model/SpotModel";
+import {ApiHistoricalYears} from "../../../../../gen/msw-api-ts";
 
-export const MswHistoricalYearsGraph = (props: MswGraphProps) => {
+interface MswHistoricalYearsGraphProps extends MswGraphProps {
+    historical: ApiHistoricalYears | undefined;
+}
+
+export const MswHistoricalYearsGraph = (props: MswHistoricalYearsGraphProps) => {
     const {theme} = useTheme();
 
     const maxY = useMemo(() => {
-        return calculateMaxY(props.spot);
-    }, [props.spot, props.spot.historical]);
+        return calculateMaxY(props.historical, props.acceptableRange);
+    }, [props.historical, props.acceptableRange?.max]);
 
-    const uirevision = `${props.spot.stationId.externalId}-${props.spot.measurementType}`;
-    const medianTimestamps = getTimestamps(props.spot.historical?.median || []);
+    const uirevision = getUiRevision(props);
+    const medianTimestamps = getTimestamps(props.historical?.median || []);
     const clampHandlers = useTimeAxisClamp(
         medianTimestamps.length ? Date.parse(medianTimestamps[0]) : undefined,
         medianTimestamps.length ? Date.parse(medianTimestamps[medianTimestamps.length - 1]) : undefined,
@@ -34,9 +40,8 @@ export const MswHistoricalYearsGraph = (props: MswGraphProps) => {
 
         let baseLayout = getCommonPlotlyLayout(
             props.isMini,
-            getTimestamps(props.spot.historical?.median || []),
-            props.spot.minValue,
-            props.spot.maxValue,
+            getTimestamps(props.historical?.median || []),
+            props.acceptableRange,
             true,
             theme,
             uirevision);
@@ -86,15 +91,15 @@ export const MswHistoricalYearsGraph = (props: MswGraphProps) => {
         }
     }, [
         props.isMini,
-        getTimestamps(props.spot.historical?.median || []),
-        props.spot.minValue,
-        props.spot.maxValue,
+        getTimestamps(props.historical?.median || []),
+        props.acceptableRange?.min,
+        props.acceptableRange?.max,
         theme,
         maxY,
         uirevision
     ]);
 
-    if (!props.spot.historical) {
+    if (!props.historical) {
         return (
             <div>Detailed Graph not possible at the moment...</div>
         );
@@ -105,36 +110,36 @@ export const MswHistoricalYearsGraph = (props: MswGraphProps) => {
             data={[
                 // Bottom layer: Min-max range
                 ...createAreaTrace(
-                    props.spot.historical?.max!,
-                    props.spot.historical?.min!,
+                    props.historical?.max!,
+                    props.historical?.min!,
                     'Min-Max',
                     plotColors.minMaxRange.fill,
                     props.isMini),
 
                 // Middle layer: 25-75 percentile range
                 ...createAreaTrace(
-                    props.spot.historical?.seventyFivePercentile!,
-                    props.spot.historical?.twentyFivePercentile!,
+                    props.historical?.seventyFivePercentile!,
+                    props.historical?.twentyFivePercentile!,
                     '25-75%',
                     plotColors.percentileRange.fill,
                     props.isMini),
 
                 // Top layers: Historical median and measured data
                 createTrace(
-                    props.spot.historical?.median!,
+                    props.historical?.median!,
                     !props.isMini,
                     props.isMini,
                     plotColors.median,
                     'Median',
-                    props.spot.measurementType,
+                    props.measurementType,
                 ),
                 createTrace(
-                    props.spot.historical?.currentYear!,
+                    props.historical?.currentYear!,
                     !props.isMini,
                     props.isMini,
                     plotColors.measured,
                     'Measured',
-                    props.spot.measurementType)
+                    props.measurementType)
             ]}
             layout={layout}
             style={{
@@ -149,13 +154,13 @@ export const MswHistoricalYearsGraph = (props: MswGraphProps) => {
     );
 };
 
-function calculateMaxY(spot: SpotModel): number {
+function calculateMaxY(historical: ApiHistoricalYears | undefined, acceptableRange: AcceptableRange | undefined): number {
     const paddingPercent = 10;
-    const maxAllowedFlow = spot.maxValue || 0;
+    const maxAllowedFlow = acceptableRange?.max || 0;
 
     // FIXME: looks like min and max got confused on fetching the data. We simply 'fix' it in the frontend by using min instead of max here
-    let maxOfHistoricalMax = Math.max(...(spot.historical?.min || []).map(m => m.value));
-    let maxOfCurrentYearMax = Math.max(...(spot.historical?.currentYear || []).map(m => m.value));
+    let maxOfHistoricalMax = Math.max(...(historical?.min || []).map(m => m.value));
+    let maxOfCurrentYearMax = Math.max(...(historical?.currentYear || []).map(m => m.value));
     const max = Math.max(
         maxOfCurrentYearMax,
         maxOfHistoricalMax,
