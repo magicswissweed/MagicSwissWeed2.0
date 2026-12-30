@@ -33,11 +33,7 @@ class SpotsService {
     }
 
     updateNotes(id: string, notes: string): void {
-        this.spots = this.spots.map((spot) => {
-            if (spot.id !== id) return spot;
-            spot.notes = notes;
-            return spot;
-        });
+        this.spots = this.spots.map((spot) => spot.id === id ? {...spot, notes} : spot);
         this.notifySubscribers();
     }
 
