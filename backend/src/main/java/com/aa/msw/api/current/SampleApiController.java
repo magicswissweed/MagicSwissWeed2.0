@@ -20,6 +20,6 @@ public class SampleApiController implements SampleApi {
 
     @Override
     public ResponseEntity<List<ApiSample>> getLastFewDaysSamples(UUID spotId) {
-        return ResponseEntity.ok(sampleApiService.getLastFewDaysSamples(new SpotId(spotId)));
+        return ResponseEntity.of(sampleApiService.getLastFewDaysSamples(new SpotId(spotId)));
     }
 }

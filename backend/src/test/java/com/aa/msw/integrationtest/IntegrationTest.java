@@ -110,8 +110,11 @@ public abstract class IntegrationTest {
     }
 
     protected RequestSpecification getTemplateRequest(TestUser user) {
-        return given()
-                .header(HttpHeaders.AUTHORIZATION, "Bearer " + user.token())
-                .port(port);
+        return getLoggedOutTemplateRequest()
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + user.token());
+    }
+
+    protected RequestSpecification getLoggedOutTemplateRequest() {
+        return given().port(port);
     }
 }
