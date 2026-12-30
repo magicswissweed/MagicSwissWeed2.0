@@ -1,8 +1,6 @@
 lastFewDays:
   get:
-    summary: Get Samples from last Few Days for a single spot.
-    security:
-      - bearerAuth: [ ]
+    summary: Get Samples from last Few Days for a public spot or a spot of the logged-in user.
     operationId: getLastFewDaysSamples
     parameters:
       - name: spotId
@@ -21,6 +19,8 @@ lastFewDays:
           application/json:
             schema:
               $ref: '#/components/schemas/ApiLastFewDaysSamples'
+      '404':
+        description: The spot does not exist or is a private spot of another user.
 
 components:
   schemas:
