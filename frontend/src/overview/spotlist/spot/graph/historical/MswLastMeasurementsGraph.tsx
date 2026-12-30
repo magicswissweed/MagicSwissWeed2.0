@@ -25,7 +25,9 @@ export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) =
     const {theme} = useTheme();
     const {currentSample, acceptableRange, lastFewDays} = props;
 
-    const lineData = currentSample ? [...lastFewDays, currentSample] : lastFewDays;
+    const latestTimestamp = lastFewDays[lastFewDays.length - 1]?.timestamp;
+    const isCurrentSampleNewer = currentSample && (!latestTimestamp || currentSample.timestamp > latestTimestamp);
+    const lineData = isCurrentSampleNewer ? [...lastFewDays, currentSample] : lastFewDays;
 
     // All available data (30 days) is kept so the user can pan back, but the
     // default view shows the most recent 7 days.

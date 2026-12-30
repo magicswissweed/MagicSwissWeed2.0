@@ -182,7 +182,7 @@ export function getCommonPlotlyLayout(
         },
         margin: isMini ?
             {l: 5, r: 5, t: 5, b: 5} :
-            {l: 30, r: 30, t: 0, b: 30}, // provide space for x-axis labels without legend
+            {l: 12, r: 12, t: 0, b: 30}, // provide space for x-axis labels without legend
         shapes: [
             // Vertical line showing current time
             ...(
@@ -218,6 +218,7 @@ export function getCommonPlotlyLayout(
         hovermode: isMini ? false : 'closest' as const,
         dragmode: isMini ? (false as const) : ('pan' as const),
         font: {
+            family: 'Montserrat, sans-serif',
             color: `rgba(${themeDependingColors.invertedRgb}, 1)`
         },
     };
