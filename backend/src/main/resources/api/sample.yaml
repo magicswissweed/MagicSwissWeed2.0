@@ -10,11 +10,17 @@ lastFewDays:
           type: string
           format: uuid
         required: true
+      - name: measurementType
+        description: The measurement type of the samples. Defaults to the main measurement type of the spot.
+        in: query
+        required: false
+        schema:
+          $ref: 'shared.yaml#/components/schemas/ApiMeasurementType'
     tags:
       - sample
     responses:
       '200':
-        description: Returns the Samples from the last Few Days for the spot.
+        description: Returns the Samples from the last Few Days for the spot. Empty if there are none.
         content:
           application/json:
             schema:

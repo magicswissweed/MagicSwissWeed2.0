@@ -1041,10 +1041,11 @@ export const SampleApiAxiosParamCreator = function (configuration?: Configuratio
          * 
          * @summary Get Samples from last Few Days for a public spot or a spot of the logged-in user.
          * @param {string} spotId The id of the spot to get the samples for.
+         * @param {ApiMeasurementType} [measurementType] The measurement type of the samples. Defaults to the main measurement type of the spot.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLastFewDaysSamples: async (spotId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getLastFewDaysSamples: async (spotId: string, measurementType?: ApiMeasurementType, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'spotId' is not null or undefined
             assertParamExists('getLastFewDaysSamples', 'spotId', spotId)
             const localVarPath = `/api/v1/sample/lastFewDays/{spotId}`
@@ -1059,6 +1060,10 @@ export const SampleApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+            if (measurementType !== undefined) {
+                localVarQueryParameter['measurementType'] = measurementType;
+            }
 
 
     
@@ -1085,11 +1090,12 @@ export const SampleApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get Samples from last Few Days for a public spot or a spot of the logged-in user.
          * @param {string} spotId The id of the spot to get the samples for.
+         * @param {ApiMeasurementType} [measurementType] The measurement type of the samples. Defaults to the main measurement type of the spot.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getLastFewDaysSamples(spotId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ApiSample>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getLastFewDaysSamples(spotId, options);
+        async getLastFewDaysSamples(spotId: string, measurementType?: ApiMeasurementType, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ApiSample>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLastFewDaysSamples(spotId, measurementType, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SampleApi.getLastFewDaysSamples']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1108,11 +1114,12 @@ export const SampleApiFactory = function (configuration?: Configuration, basePat
          * 
          * @summary Get Samples from last Few Days for a public spot or a spot of the logged-in user.
          * @param {string} spotId The id of the spot to get the samples for.
+         * @param {ApiMeasurementType} [measurementType] The measurement type of the samples. Defaults to the main measurement type of the spot.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLastFewDaysSamples(spotId: string, options?: any): AxiosPromise<Array<ApiSample>> {
-            return localVarFp.getLastFewDaysSamples(spotId, options).then((request) => request(axios, basePath));
+        getLastFewDaysSamples(spotId: string, measurementType?: ApiMeasurementType, options?: any): AxiosPromise<Array<ApiSample>> {
+            return localVarFp.getLastFewDaysSamples(spotId, measurementType, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -1128,12 +1135,13 @@ export class SampleApi extends BaseAPI {
      * 
      * @summary Get Samples from last Few Days for a public spot or a spot of the logged-in user.
      * @param {string} spotId The id of the spot to get the samples for.
+     * @param {ApiMeasurementType} [measurementType] The measurement type of the samples. Defaults to the main measurement type of the spot.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SampleApi
      */
-    public getLastFewDaysSamples(spotId: string, options?: RawAxiosRequestConfig) {
-        return SampleApiFp(this.configuration).getLastFewDaysSamples(spotId, options).then((request) => request(this.axios, this.basePath));
+    public getLastFewDaysSamples(spotId: string, measurementType?: ApiMeasurementType, options?: RawAxiosRequestConfig) {
+        return SampleApiFp(this.configuration).getLastFewDaysSamples(spotId, measurementType, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

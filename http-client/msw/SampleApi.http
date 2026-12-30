@@ -5,6 +5,12 @@
 GET {{base-path}}/sample/lastFewDays/02dd6d9d-1a1c-4835-b81c-1a038aacd9ab
 
 ###
+# @name Get Samples of last 30 days of a specific measurement type
+# measurementType is FLOW, HEIGHT or TEMPERATURE. Without it, the main measurement type of the spot is used.
+#
+GET {{base-path}}/sample/lastFewDays/02dd6d9d-1a1c-4835-b81c-1a038aacd9ab?measurementType=TEMPERATURE
+
+###
 # @name Get Samples of last 30 days for an own private spot
 #
 GET {{base-path}}/sample/lastFewDays/37996bbb-546d-411d-837b-53fc56643f0f
