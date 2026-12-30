@@ -153,6 +153,7 @@ $separator: 1px solid rgba(var(--bg-inverted-rgb), 0.15);
   align-items: center;
   justify-content: center;
   margin: 0 (-$graph-side-margin);
+  touch-action: pan-y;
 
   &.recent {
     height: 380px;

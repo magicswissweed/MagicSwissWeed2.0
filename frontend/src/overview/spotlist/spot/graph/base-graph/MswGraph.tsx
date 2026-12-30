@@ -246,10 +246,13 @@ function toMs(v: any): number {
 // `wheel` event) — there is no native two-finger pinch handler, so touch devices
 // can pan but not zoom. This attaches a capture-phase touch handler that zooms the
 // x-axis around the pinch midpoint, clamped to [minMs, maxMs]. Capture + preventing
-// the default keeps the browser from page-zooming and stops Plotly's single-finger
-// pan from firing at the same time. Returns a cleanup function.
-function attachPinchZoom(gd: any, boundsRef: {current: {minMs?: number; maxMs?: number}}) {
-    let active = false;
+// the default keeps the browser from page-zooming. Plotly's single-finger pan is
+// replaced, because it prevents the page from being scrolled over a graph: horizontal
+// swipes pan the graph, vertical ones are left to the browser (touch-action in
+// MswSpotDetail.scss). Returns a cleanup function.
+function attachTouchGestures(gd: any, boundsRef: {current: {minMs?: number; maxMs?: number}}) {
+    let isPinching = false;
+    let panStartX: number | undefined;
     let startDist = 1;
     let startR0 = 0;
     let startR1 = 0;
@@ -257,13 +260,21 @@ function attachPinchZoom(gd: any, boundsRef: {current: {minMs?: number; maxMs?: 
     let midFraction = 0.5;
 
     const onTouchStart = (e: TouchEvent) => {
-        if (e.touches.length !== 2) {
-            active = false;
-            return;
-        }
+        e.stopPropagation();
+        isPinching = false;
+        panStartX = undefined;
         const xa = gd._fullLayout && gd._fullLayout.xaxis;
         const {minMs, maxMs} = boundsRef.current;
         if (!xa || minMs === undefined || maxMs === undefined) return;
+
+        startR0 = toMs(xa.range[0]);
+        startR1 = toMs(xa.range[1]);
+
+        if (e.touches.length === 1) {
+            panStartX = e.touches[0].clientX;
+            return;
+        }
+        if (e.touches.length !== 2) return;
 
         const rect = gd.getBoundingClientRect();
         const axisLeft = rect.left + xa._offset;
@@ -272,26 +283,34 @@ function attachPinchZoom(gd: any, boundsRef: {current: {minMs?: number; maxMs?: 
         const x1 = e.touches[0].clientX;
         const x2 = e.touches[1].clientX;
         startDist = Math.max(Math.abs(x1 - x2), 1);
-        startR0 = toMs(xa.range[0]);
-        startR1 = toMs(xa.range[1]);
 
         const f1 = (x1 - axisLeft) / axisWidth;
         const f2 = (x2 - axisLeft) / axisWidth;
         midFraction = Math.min(Math.max((f1 + f2) / 2, 0), 1);
         anchorData = startR0 + midFraction * (startR1 - startR0);
 
-        active = true;
+        isPinching = true;
         e.preventDefault();
-        e.stopPropagation();
+    };
+
+    const pan = (currentX: number, minMs: number, maxMs: number) => {
+        const msPerPixel = (startR1 - startR0) / gd._fullLayout.xaxis._length;
+        const shift = (panStartX! - currentX) * msPerPixel;
+        const [n0, n1] = clampToBounds(startR0 + shift, startR1 + shift, minMs, maxMs);
+        Plotly.relayout(gd, {'xaxis.range[0]': n0, 'xaxis.range[1]': n1});
     };
 
     const onTouchMove = (e: TouchEvent) => {
-        if (!active || e.touches.length !== 2) return;
-        e.preventDefault();
-        e.stopPropagation();
-
         const {minMs, maxMs} = boundsRef.current;
         if (minMs === undefined || maxMs === undefined) return;
+
+        if (panStartX !== undefined) {
+            pan(e.touches[0].clientX, minMs, maxMs);
+            return;
+        }
+        if (!isPinching || e.touches.length !== 2) return;
+        e.preventDefault();
+        e.stopPropagation();
 
         const curDist = Math.max(Math.abs(e.touches[0].clientX - e.touches[1].clientX), 1);
         const scale = startDist / curDist; // fingers spread => smaller window => zoom in
@@ -304,7 +323,7 @@ function attachPinchZoom(gd: any, boundsRef: {current: {minMs?: number; maxMs?: 
     };
 
     const onTouchEnd = (e: TouchEvent) => {
-        if (e.touches.length < 2) active = false;
+        if (e.touches.length < 2) isPinching = false;
     };
 
     const opts = {passive: false, capture: true} as const;
@@ -322,20 +341,20 @@ function attachPinchZoom(gd: any, boundsRef: {current: {minMs?: number; maxMs?: 
 // Keeps horizontal pan/zoom within [minMs, maxMs]. When the user drags past an
 // edge, the whole window is slid back inside the bounds with its width preserved
 // (instead of pinning one edge, which would shrink/zoom the view). Also wires up
-// two-finger pinch-to-zoom on touch devices (unless the graph is static/mini).
+// the gestures on touch devices (unless the graph is static/mini).
 // Returns Plot event handlers to spread onto the <Plot> element.
-export function useTimeAxisClamp(minMs: number | undefined, maxMs: number | undefined, enablePinchZoom = true) {
+export function useTimeAxisClamp(minMs: number | undefined, maxMs: number | undefined, enableTouchGestures = true) {
     const graphDivRef = useRef<any>(null);
     const cleanupRef = useRef<(() => void) | null>(null);
-    // Pinch listeners are attached once on init but must see the latest bounds.
+    // Touch listeners are attached once on init but must see the latest bounds.
     const boundsRef = useRef<{minMs?: number; maxMs?: number}>({minMs, maxMs});
     boundsRef.current = {minMs, maxMs};
 
     const onInitialized = useCallback((_figure: any, graphDiv: any) => {
         graphDivRef.current = graphDiv;
         if (cleanupRef.current) cleanupRef.current();
-        cleanupRef.current = enablePinchZoom ? attachPinchZoom(graphDiv, boundsRef) : null;
-    }, [enablePinchZoom]);
+        cleanupRef.current = enableTouchGestures ? attachTouchGestures(graphDiv, boundsRef) : null;
+    }, [enableTouchGestures]);
 
     const onRelayout = useCallback((eventData: any) => {
         const gd = graphDivRef.current;
