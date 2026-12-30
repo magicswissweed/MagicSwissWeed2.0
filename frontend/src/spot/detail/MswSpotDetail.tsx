@@ -1,6 +1,8 @@
 import './MswSpotDetail.scss';
 import React, {useState} from "react";
+import {PiArrowSquareOut} from "react-icons/pi";
 import {ApiMeasurementType, ApiSample} from "../../gen/msw-api-ts";
+import {MswIcon} from "../../icon/MswIcon";
 import {SpotModel} from "../../model/SpotModel";
 import {useUserAuth} from "../../user/UserAuthContext";
 import {MswCurrentMeasurements} from "./MswCurrentMeasurements";
@@ -22,7 +24,15 @@ export const MswSpotDetail = ({spot}: MswSpotDetailProps) => {
 
     return (
         <div className="spot-detail">
-            <p className="station-name">{spot.station.label}</p>
+            <p className="station-name">
+                {spot.station.sourceLink
+                    ? <a href={spot.station.sourceLink} target="_blank" rel="noreferrer">
+                        {spot.station.label}
+                        <MswIcon icon={PiArrowSquareOut}/>
+                    </a>
+                    : spot.station.label
+                }
+            </p>
             {selectedSample
                 ? <>
                     <MswCurrentMeasurements spot={spot}

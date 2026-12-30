@@ -29,6 +29,23 @@ $separator: 1px solid rgba(var(--bg-inverted-rgb), 0.15);
     @include small {
       margin-bottom: 18px;
     }
+
+    a {
+      margin: -12px 0;
+      padding: 12px 0;
+      color: inherit;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: var(--bg-inverted);
+      }
+    }
+
+    svg {
+      margin-left: 6px;
+      font-size: 16px;
+      vertical-align: text-bottom;
+    }
   }
 
   section {

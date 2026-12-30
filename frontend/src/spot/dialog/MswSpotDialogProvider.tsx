@@ -86,8 +86,7 @@ export const MswSpotDialogProvider = ({spots, children}: MswSpotDialogProviderPr
                 return <>
                     <Modal.Header className="spot-detail-header">
                         <Modal.Title as="h2">{spot.name}</Modal.Title>
-                        <MswSpotActions spot={spot}
-                                        onEdit={() => open(spot.id, 'edit')}
+                        <MswSpotActions onEdit={() => open(spot.id, 'edit')}
                                         onDelete={() => open(spot.id, 'delete')}/>
                         <Button variant="link" className="icon" onClick={closeView} aria-label="Close">
                             <MswIcon icon={PiX}/>
