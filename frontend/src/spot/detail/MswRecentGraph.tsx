@@ -10,6 +10,7 @@ import {useUserAuth} from "../../user/UserAuthContext";
 import {formatTimestamp} from "../../utils/formatTimestamp";
 import {useLoadable} from "../../utils/useLoadable";
 import {getAcceptableRange} from "../getAcceptableRange";
+import {MswZoomableGraph} from "./MswZoomableGraph";
 
 interface MswRecentGraphProps {
     spot: SpotModel;
@@ -41,7 +42,7 @@ export const MswRecentGraph = ({spot, currentSample}: MswRecentGraphProps) => {
                     {forecast && `, forecast ${formatTimestamp(forecast.timestamp)}`}
                 </p>
             </div>
-            <div className="graph recent">{getGraph()}</div>
+            <MswZoomableGraph className="recent">{getGraph()}</MswZoomableGraph>
         </section>
     );
 

@@ -166,6 +166,7 @@ $separator: 1px solid rgba(var(--bg-inverted-rgb), 0.15);
 }
 
 .graph {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -186,6 +187,25 @@ $separator: 1px solid rgba(var(--bg-inverted-rgb), 0.15);
     @include small {
       height: 230px;
     }
+  }
+}
+
+.zoom-hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.2s;
+
+  &.visible {
+    opacity: 1;
   }
 }
 

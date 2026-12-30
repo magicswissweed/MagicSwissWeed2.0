@@ -7,6 +7,13 @@ export function isIos(): boolean {
 }
 
 /**
+ * Detects if the current device is running macOS
+ */
+export function isMac(): boolean {
+    return /macintosh/.test(window.navigator.userAgent.toLowerCase());
+}
+
+/**
  * Detects if the app is running as a PWA (installed)
  */
 export function isPwa(): boolean {

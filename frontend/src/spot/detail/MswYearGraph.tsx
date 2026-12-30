@@ -4,6 +4,7 @@ import {measurementLabel, measurementUnit} from "../../helper/ApiMeasurementType
 import {SpotModel} from "../../model/SpotModel";
 import {MswHistoricalYearsGraph} from "../../overview/spotlist/spot/graph/historical/MswHistoricalYearsGraph";
 import {getAcceptableRange} from "../getAcceptableRange";
+import {MswZoomableGraph} from "./MswZoomableGraph";
 
 interface MswYearGraphProps {
     spot: SpotModel;
@@ -18,11 +19,11 @@ export const MswYearGraph = ({spot, historical}: MswYearGraphProps) => (
             <h3>This year compared</h3>
             <p>{measurementLabel(HISTORICAL_TYPE)} in {measurementUnit(HISTORICAL_TYPE)}</p>
         </div>
-        <div className="graph year">
+        <MswZoomableGraph className="year">
             <MswHistoricalYearsGraph stationId={spot.stationId}
                                      measurementType={HISTORICAL_TYPE}
                                      acceptableRange={getAcceptableRange(spot, HISTORICAL_TYPE)}
                                      historical={historical}/>
-        </div>
+        </MswZoomableGraph>
     </section>
 );
