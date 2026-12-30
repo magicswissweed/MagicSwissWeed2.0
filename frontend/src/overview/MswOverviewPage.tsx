@@ -6,7 +6,7 @@ import {SpotList} from './spotlist/SpotList'
 import {MswLoader} from '../loader/MswLoader';
 import {useUserAuth} from '../user/UserAuthContext';
 import {spotsService} from "../service/SpotsService";
-import {Col, Form, Row, Toast, ToastContainer} from "react-bootstrap";
+import {Toast, ToastContainer} from "react-bootstrap";
 import {MswSpotMap} from "./map/spot-map/MswSpotMap";
 import {FlowColorEnum, SpotModel} from "../model/SpotModel";
 import {stationsService} from "../service/StationsService";
@@ -78,15 +78,9 @@ function keepIndicatorUntilPageIsReplaced() {
     return new Promise<void>(resolve => setTimeout(resolve, maxReloadDurationMs));
 }
 
-export enum GraphTypeEnum {
-    Forecast = 'FORECAST',
-    Historical = 'HISTORICAL'
-}
-
 export const MswOverviewPage = () => {
     const [spots, setSpots] = useState<Array<SpotModel>>([]);
     const [selectedFlowStatuses, setSelectedFlowStatuses] = useState([FlowColorEnum.GREEN, FlowColorEnum.ORANGE, FlowColorEnum.RED]);
-    const [showGraphOfType, setShowGraphOfType] = useState<GraphTypeEnum>(GraphTypeEnum.Forecast);
     const [isLoading, setIsLoading] = useState(true);
     const [showOfflineMessage, setShowOfflineMessage] = useState(false);
 
@@ -212,32 +206,12 @@ export const MswOverviewPage = () => {
             />
             <div className="surfspots">
                 {isNotEmpty(riverSurfSpots) &&
-                    <SpotList title="Riversurf" spots={riverSurfSpots} showGraphOfType={showGraphOfType}
+                    <SpotList title="Riversurf" spots={riverSurfSpots}
                               isSavingNewOrderAllowed={areAllFlowStatusEnumsSelected}/>}
                 {isNotEmpty(bungeeSurfSpots) &&
-                    <SpotList title="Bungeesurf" spots={bungeeSurfSpots} showGraphOfType={showGraphOfType}
+                    <SpotList title="Bungeesurf" spots={bungeeSurfSpots}
                               isSavingNewOrderAllowed={areAllFlowStatusEnumsSelected}/>}
             </div>
-            <Form>
-                <Row className="align-items-center">
-                    <Col className="text-end">Forecast</Col>
-                    <Col xs="auto">
-                        <Form.Check
-                            type="switch"
-                            id="graph-toggle"
-                            checked={showGraphOfType === GraphTypeEnum.Historical}
-                            onChange={() => {
-                                if (showGraphOfType === GraphTypeEnum.Forecast) {
-                                    setShowGraphOfType(GraphTypeEnum.Historical)
-                                } else {
-                                    setShowGraphOfType(GraphTypeEnum.Forecast)
-                                }
-                            }}
-                        />
-                    </Col>
-                    <Col className="text-start">Historical</Col>
-                </Row>
-            </Form>
             <MswSpotMap riverSurfSpots={riverSurfSpots} bungeeSurfSpots={bungeeSurfSpots}/>
         </>;
     }

@@ -4,7 +4,6 @@ import {SpotsApi} from '../../gen/msw-api-ts';
 import {authConfiguration} from '../../api/config/AuthConfiguration';
 import {useUserAuth} from '../../user/UserAuthContext';
 import {Spot} from "./spot/Spot";
-import {GraphTypeEnum} from "../MswOverviewPage";
 import {SpotModel} from "../../model/SpotModel";
 import curved_arrow from '../../assets/curved_arrow.svg';
 import {useAuthModal} from '../../user/AuthModalContext';
@@ -13,7 +12,6 @@ import {DragDropContext, Draggable, Droppable} from "@hello-pangea/dnd";
 interface SpotListProps {
     title: string,
     spots: Array<SpotModel>,
-    showGraphOfType: GraphTypeEnum,
     isSavingNewOrderAllowed: boolean
 }
 
@@ -74,8 +72,7 @@ export const SpotList = (props: SpotListProps) => {
                                             <div className="draggable-container"
                                                  ref={draggableProvided.innerRef} {...draggableProvided.draggableProps}>
                                                 <Spot spot={spot}
-                                                      dragHandleProps={draggableProvided.dragHandleProps}
-                                                      showGraphOfType={props.showGraphOfType}/>
+                                                      dragHandleProps={draggableProvided.dragHandleProps}/>
                                             </div>
                                         )}
                                     </Draggable>

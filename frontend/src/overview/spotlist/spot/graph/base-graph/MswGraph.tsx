@@ -24,7 +24,7 @@ export interface MswGraphProps {
     isMini: boolean;
 }
 
-export function getUiRevision({stationId, measurementType}: MswGraphProps): string {
+export function getUiRevision({stationId, measurementType}: Pick<MswGraphProps, 'stationId' | 'measurementType'>): string {
     return `${stationId.country}-${stationId.externalId}-${measurementType}`;
 }
 

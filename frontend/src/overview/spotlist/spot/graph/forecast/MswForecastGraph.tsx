@@ -15,16 +15,13 @@ import {
     TimeSeriesPoint,
     useTimeAxisClamp
 } from "../base-graph/MswGraph";
-import {MswLoader} from "../../../../../loader/MswLoader";
 import {useMemo} from "react";
 import {useTheme} from "../../../../../theme/MswThemeContext";
 
 interface MswForecastGraphProps extends MswGraphProps {
     currentSample: ApiSample | undefined;
-    forecast: ApiForecast | undefined;
-    loaded: boolean;
+    forecast: ApiForecast;
     lastFewDays?: Array<ApiSample>;
-    lastFewDaysLoaded?: boolean;
 }
 
 export const MswForecastGraph = (props: MswForecastGraphProps) => {
@@ -32,19 +29,19 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
 
     // Get data for plotting
     const {currentSample, acceptableRange} = props;
-    const {measuredData, median, twentyFivePercentile, seventyFivePercentile, max, min} = props.forecast ?? {};
+    const {measuredData, median, twentyFivePercentile, seventyFivePercentile, max, min} = props.forecast;
 
     const currentTime = currentSample?.timestamp;
 
     const useHistory = !props.isMini && (props.lastFewDays?.length ?? 0) > 0;
     const baseMeasured: TimeSeriesPoint[] = useHistory
         ? props.lastFewDays!.filter(s => !currentTime || s.timestamp <= currentTime)
-        : (measuredData ?? []);
+        : measuredData;
 
     // The forecast bands below are cut off at currentTime (the latest live
     // sample), but the measuredData fallback above is a snapshot frozen at
     // forecast generation time, which can lag well behind currentTime (mini
-    // graphs, logged-out users without lastFewDays). Append the live current
+    // graphs, stations without lastFewDays). Append the live current
     // sample so "Measured" always reaches the same cutoff as the forecast
     // bands, instead of leaving a gap between the two.
     const lastMeasuredTime = baseMeasured.length ? baseMeasured[baseMeasured.length - 1].timestamp : undefined;
@@ -53,7 +50,7 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
         : baseMeasured;
 
     // Get timestamps for x-axis grid and labels
-    const allTimestamps = getTimestamps([...pastMeasured, ...median ?? []]);
+    const allTimestamps = getTimestamps([...pastMeasured, ...median]);
 
     // Update all series with current measurement if available
     const removeSamplesBeforeCurrentTime = (series: ApiLineEntry[]) => {
@@ -68,11 +65,11 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
     // Process all data series
     const processedData = {
         measured: pastMeasured,
-        median: removeSamplesBeforeCurrentTime(median ?? []),
-        min: removeSamplesBeforeCurrentTime(min ?? []),
-        max: removeSamplesBeforeCurrentTime(max ?? []),
-        p25: removeSamplesBeforeCurrentTime(twentyFivePercentile ?? []),
-        p75: removeSamplesBeforeCurrentTime(seventyFivePercentile ?? [])
+        median: removeSamplesBeforeCurrentTime(median),
+        min: removeSamplesBeforeCurrentTime(min),
+        max: removeSamplesBeforeCurrentTime(max),
+        p25: removeSamplesBeforeCurrentTime(twentyFivePercentile),
+        p75: removeSamplesBeforeCurrentTime(seventyFivePercentile)
     };
 
     // Get common layout and extend it with forecast-specific settings
@@ -84,8 +81,8 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
     const currentMs = currentTime ? Date.parse(currentTime) : undefined;
     // With history available, default to one day before the current moment, then
     // the forecast; older history stays reachable by panning. Without history
-    // (mini preview, or logged-out users who can't fetch it) keep the original
-    // full-extent default range.
+    // (mini preview, or no samples in the last few days) keep the full-extent
+    // default range.
     const defaultXRange: [number, number] | undefined = (useHistory && currentMs !== undefined && lastMs !== undefined)
         ? [currentMs - ONE_DAY, lastMs]
         : undefined;
@@ -141,13 +138,6 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
         currentMs,
         lastMs
     ]);
-
-    if (!props.loaded || (!props.isMini && !props.lastFewDaysLoaded)) {
-        return <MswLoader/>;
-    }
-    if (!props.forecast) {
-        return <div>Detailed Forecast not possible at the moment...</div>;
-    }
 
     return (
         <Plot

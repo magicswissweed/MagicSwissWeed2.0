@@ -16,8 +16,8 @@ import {useMemo} from "react";
 import {useTheme} from "../../../../../theme/MswThemeContext";
 import {ApiHistoricalYears} from "../../../../../gen/msw-api-ts";
 
-interface MswHistoricalYearsGraphProps extends MswGraphProps {
-    historical: ApiHistoricalYears | undefined;
+interface MswHistoricalYearsGraphProps extends Omit<MswGraphProps, 'isMini'> {
+    historical: ApiHistoricalYears;
 }
 
 export const MswHistoricalYearsGraph = (props: MswHistoricalYearsGraphProps) => {
@@ -28,19 +28,18 @@ export const MswHistoricalYearsGraph = (props: MswHistoricalYearsGraphProps) => 
     }, [props.historical, props.acceptableRange?.max]);
 
     const uirevision = getUiRevision(props);
-    const medianTimestamps = getTimestamps(props.historical?.median || []);
+    const medianTimestamps = getTimestamps(props.historical.median);
     const clampHandlers = useTimeAxisClamp(
         medianTimestamps.length ? Date.parse(medianTimestamps[0]) : undefined,
-        medianTimestamps.length ? Date.parse(medianTimestamps[medianTimestamps.length - 1]) : undefined,
-        !props.isMini);
+        medianTimestamps.length ? Date.parse(medianTimestamps[medianTimestamps.length - 1]) : undefined);
     const layout = useMemo(() => {
         const invertedRgb = getComputedStyle(document.documentElement)
             .getPropertyValue('--bg-inverted-rgb')
             .trim();
 
         let baseLayout = getCommonPlotlyLayout(
-            props.isMini,
-            getTimestamps(props.historical?.median || []),
+            false,
+            getTimestamps(props.historical.median),
             props.acceptableRange,
             true,
             theme,
@@ -90,8 +89,7 @@ export const MswHistoricalYearsGraph = (props: MswHistoricalYearsGraphProps) => 
             ]
         }
     }, [
-        props.isMini,
-        getTimestamps(props.historical?.median || []),
+        getTimestamps(props.historical.median),
         props.acceptableRange?.min,
         props.acceptableRange?.max,
         theme,
@@ -99,44 +97,38 @@ export const MswHistoricalYearsGraph = (props: MswHistoricalYearsGraphProps) => 
         uirevision
     ]);
 
-    if (!props.historical) {
-        return (
-            <div>Detailed Graph not possible at the moment...</div>
-        );
-    }
-
     return (
         <Plot
             data={[
                 // Bottom layer: Min-max range
                 ...createAreaTrace(
-                    props.historical?.max!,
-                    props.historical?.min!,
+                    props.historical.max,
+                    props.historical.min,
                     'Min-Max',
                     plotColors.minMaxRange.fill,
-                    props.isMini),
+                    false),
 
                 // Middle layer: 25-75 percentile range
                 ...createAreaTrace(
-                    props.historical?.seventyFivePercentile!,
-                    props.historical?.twentyFivePercentile!,
+                    props.historical.seventyFivePercentile,
+                    props.historical.twentyFivePercentile,
                     '25-75%',
                     plotColors.percentileRange.fill,
-                    props.isMini),
+                    false),
 
                 // Top layers: Historical median and measured data
                 createTrace(
-                    props.historical?.median!,
-                    !props.isMini,
-                    props.isMini,
+                    props.historical.median,
+                    true,
+                    false,
                     plotColors.median,
                     'Median',
                     props.measurementType,
                 ),
                 createTrace(
-                    props.historical?.currentYear!,
-                    !props.isMini,
-                    props.isMini,
+                    props.historical.currentYear,
+                    true,
+                    false,
                     plotColors.measured,
                     'Measured',
                     props.measurementType)
@@ -147,20 +139,20 @@ export const MswHistoricalYearsGraph = (props: MswHistoricalYearsGraphProps) => 
                 height: '100%'
             }}
             useResizeHandler={true}
-            config={getPlotlyConfig(props.isMini)}
+            config={getPlotlyConfig(false)}
             onInitialized={clampHandlers.onInitialized}
             onRelayout={clampHandlers.onRelayout}
         />
     );
 };
 
-function calculateMaxY(historical: ApiHistoricalYears | undefined, acceptableRange: AcceptableRange | undefined): number {
+function calculateMaxY(historical: ApiHistoricalYears, acceptableRange: AcceptableRange | undefined): number {
     const paddingPercent = 10;
     const maxAllowedFlow = acceptableRange?.max || 0;
 
     // FIXME: looks like min and max got confused on fetching the data. We simply 'fix' it in the frontend by using min instead of max here
-    let maxOfHistoricalMax = Math.max(...(historical?.min || []).map(m => m.value));
-    let maxOfCurrentYearMax = Math.max(...(historical?.currentYear || []).map(m => m.value));
+    let maxOfHistoricalMax = Math.max(...historical.min.map(m => m.value));
+    let maxOfCurrentYearMax = Math.max(...historical.currentYear.map(m => m.value));
     const max = Math.max(
         maxOfCurrentYearMax,
         maxOfHistoricalMax,

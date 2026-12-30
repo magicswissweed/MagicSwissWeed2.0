@@ -11,7 +11,6 @@ import {
     plotColors,
     useTimeAxisClamp
 } from "../base-graph/MswGraph";
-import {MswLoader} from "../../../../../loader/MswLoader";
 import Plot from 'react-plotly.js';
 import {useTheme} from "../../../../../theme/MswThemeContext";
 import {useMemo} from "react";
@@ -19,22 +18,16 @@ import {ApiSample} from "../../../../../gen/msw-api-ts";
 
 interface MswLastMeasurementsGraphProps extends MswGraphProps {
     currentSample: ApiSample | undefined;
-    lastFewDays: Array<ApiSample> | undefined;
-    loaded: boolean;
+    lastFewDays: Array<ApiSample>;
 }
 
 export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) => {
     const {theme} = useTheme();
-    const {currentSample, acceptableRange, lastFewDays, loaded} = props;
+    const {currentSample, acceptableRange, lastFewDays} = props;
 
-    const lineData = loaded && lastFewDays ?
-        [
-            ...lastFewDays,
-            ...(currentSample ? [currentSample] : [])
-        ] :
-        [];
+    const lineData = currentSample ? [...lastFewDays, currentSample] : lastFewDays;
 
-    // All available data (~8 days) is kept so the user can pan back, but the
+    // All available data (30 days) is kept so the user can pan back, but the
     // default view shows the most recent 7 days.
     const sortedTimestamps = getTimestamps(lineData);
     const lastMs = sortedTimestamps.length
@@ -105,12 +98,8 @@ export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) =
         uirevision
     ]);
 
-    if (loaded) {
-        if (!lineData || lineData.length === 0) {
-            return <div>Detailed Graph not possible at the moment...</div>
-        }
-    } else {
-        return <MswLoader/>
+    if (lineData.length === 0) {
+        return <div>Detailed Graph not possible at the moment...</div>
     }
 
     return (

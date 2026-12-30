@@ -11,18 +11,15 @@ import {useUserAuth} from '../../../user/UserAuthContext';
 import Modal from 'react-bootstrap/Modal';
 import {Button} from "react-bootstrap";
 import {spotsService} from "../../../service/SpotsService";
-import {MswHistoricalYearsGraph} from "./graph/historical/MswHistoricalYearsGraph";
 import {MswForecastGraph} from "./graph/forecast/MswForecastGraph";
 import {MswLastMeasurementsGraph} from "./graph/historical/MswLastMeasurementsGraph";
-import {GraphTypeEnum} from "../../MswOverviewPage";
 import {SpotModel} from "../../../model/SpotModel";
 import {MswLoader} from "../../../loader/MswLoader";
 import {DateTimeConverter} from "../../../service/DateTimeConverter";
 
 interface SpotProps {
     spot: SpotModel,
-    dragHandleProps: any,
-    showGraphOfType: GraphTypeEnum
+    dragHandleProps: any
 }
 
 export const Spot = (props: SpotProps) => {
@@ -44,10 +41,7 @@ export const Spot = (props: SpotProps) => {
         setNotesDraft(props.spot.notes ?? '');
     }, [props.spot.notes]);
 
-    const shouldLoadForecast = props.showGraphOfType === GraphTypeEnum.Forecast;
-
     useEffect(() => {
-        if (!shouldLoadForecast) return;
         let cancelled = false;
         setForecastLoaded(false);
         setForecast(undefined);
@@ -70,10 +64,9 @@ export const Spot = (props: SpotProps) => {
         return () => {
             cancelled = true;
         };
-    }, [shouldLoadForecast, props.spot.stationId, props.spot.measurementType, token]);
+    }, [props.spot.stationId, props.spot.measurementType, token]);
 
     useEffect(() => {
-        if (!shouldLoadForecast) return;
         let cancelled = false;
         setLastFewDays(undefined);
         // Logged-out users can't fetch a spot's recent measurements; mark it as
@@ -97,7 +90,7 @@ export const Spot = (props: SpotProps) => {
         return () => {
             cancelled = true;
         };
-    }, [shouldLoadForecast, props.spot.id, props.spot.currentSample, token, user]);
+    }, [props.spot.id, props.spot.currentSample, token, user]);
 
     const handleDeleteSpotAndCloseModal = (spot: SpotModel) => deleteSpot(spot).then(handleCancelConfirmationModal);
     const handleCancelConfirmationModal = () => setShowConfirmationModal(false);
@@ -236,29 +229,15 @@ export const Spot = (props: SpotProps) => {
             isMini
         };
 
-        let forecastContent = <>
-            <MswForecastGraph {...graphProps} currentSample={spot.currentSample} forecast={forecast} loaded={forecastLoaded}
-                              lastFewDays={lastFewDays} lastFewDaysLoaded={lastFewDaysLoaded}/>
-        </>;
-
-        let lastMeasurementsContent = <>
-            <MswLastMeasurementsGraph {...graphProps} currentSample={spot.currentSample} lastFewDays={lastFewDays}
-                                      loaded={lastFewDaysLoaded}/>
-        </>;
-
-        let historicalYearsContent = <>
-            <MswHistoricalYearsGraph {...graphProps} historical={spot.historical}/>
-        </>;
-
-        if (props.showGraphOfType === GraphTypeEnum.Forecast) {
-            if (forecastLoaded) {
-                return forecast ? forecastContent : lastMeasurementsContent
-            } else {
-                return <><MswLoader/></>;
-            }
-        } else {
-            return <>{historicalYearsContent}</>;
+        const isLoading = !forecastLoaded || ((!forecast || !isMini) && !lastFewDaysLoaded);
+        if (isLoading) {
+            return <MswLoader/>;
         }
+        return forecast
+            ? <MswForecastGraph {...graphProps} currentSample={spot.currentSample} forecast={forecast}
+                                lastFewDays={lastFewDays}/>
+            : <MswLastMeasurementsGraph {...graphProps} currentSample={spot.currentSample}
+                                        lastFewDays={lastFewDays ?? []}/>;
     }
 
     async function deleteSpot(spot: SpotModel) {
