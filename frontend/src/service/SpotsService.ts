@@ -21,12 +21,10 @@ class SpotsService {
         // Defined here is the order in which our api-calls are executed.
         // First load the most relevant info (fast)
         // -> then load additional infos (less important) -> shown to user as soon as it's loaded.
-        new SpotsApi(config).getSpots()
-            .then(this.writeSpotsToState)
-            .then(() =>
-                new HistoricalApi(config).getHistoricalData()
-                    .then(this.addHistoricalDataToState.bind(this))
-            )
+        const spots = await new SpotsApi(config).getSpots();
+        this.writeSpotsToState(spots);
+        new HistoricalApi(config).getHistoricalData()
+            .then(this.addHistoricalDataToState.bind(this));
     }
 
     deleteSpot(id: string): void {
