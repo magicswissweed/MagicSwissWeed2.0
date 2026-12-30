@@ -9,8 +9,8 @@
   overflow-y: auto;
   text-align: center;
   text-transform: none;
-  border: 1px solid rgba(var(--bg-inverted-rgb), 0.4);
-  border-radius: 6px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--msw-radius-surface);
 
   p {
     max-width: 500px;

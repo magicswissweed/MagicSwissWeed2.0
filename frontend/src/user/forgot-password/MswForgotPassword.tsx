@@ -64,7 +64,7 @@ export function MswForgotPassword(props: MswForgotPasswordProps) {
                 </div>
             </Modal.Body>
             <Modal.Footer>
-                <Button variant="outline-dark" onClick={props.closeModal}>
+                <Button variant="msw-neutral" onClick={props.closeModal}>
                     Cancel
                 </Button>
                 <Button variant="msw"

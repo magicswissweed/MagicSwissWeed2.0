@@ -42,7 +42,7 @@ export const MswHeader = () => {
         </>
     } else {
         loginOrLogout = <>
-            <Button variant='msw me-2' size='sm' onClick={() => setShowLoginModal(true)}>Log In</Button>
+            <Button variant='msw' className='me-2' size='sm' onClick={() => setShowLoginModal(true)}>Log In</Button>
             <Button variant='msw-outline' size='sm' onClick={() => setShowSignupModal(true)}>Sign Up</Button>
 
             <MswLoginModal isOpen={showLoginModal}
@@ -71,10 +71,9 @@ export const MswHeader = () => {
                         <p>
                             ! Install this site as an app to get notifications on your mobile device !
                         </p>
-                        <div className='install-pwa-button'
-                             onClick={() => setShouldShowPwaInstallBrowserPopup(true)}>
+                        <Button variant='dark' size='sm' onClick={() => setShouldShowPwaInstallBrowserPopup(true)}>
                             Install
-                        </div>
+                        </Button>
                     </div>
                 }
                 {shouldShowPwaInstallBrowserPopup && (

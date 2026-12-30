@@ -208,7 +208,7 @@ export const Spot = (props: SpotProps) => {
                     <Modal.Body>You won't be able to retrieve this spot. If you need it again you will have to add a new
                         one.</Modal.Body>
                     <Modal.Footer>
-                        <Button variant="outline-dark" onClick={handleCancelConfirmationModal}>
+                        <Button variant="msw-neutral" onClick={handleCancelConfirmationModal}>
                             Cancel
                         </Button>
                         <Button variant="danger" onClick={() => handleDeleteSpotAndCloseModal(spot)}>

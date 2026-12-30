@@ -247,7 +247,7 @@ export function MswAddOrEditSpotModal(showModal: boolean | undefined, handleCanc
                 </div>
             </Modal.Body>
             <Modal.Footer>
-                <Button variant="outline-dark" onClick={handleCancelModal}>
+                <Button variant="msw-neutral" onClick={handleCancelModal}>
                     Cancel
                 </Button>
                 <Button disabled={isSubmitButtonDisabled} variant="msw" type="submit"
