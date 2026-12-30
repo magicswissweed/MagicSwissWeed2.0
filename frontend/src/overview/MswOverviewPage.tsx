@@ -6,7 +6,7 @@ import {SpotList} from './spotlist/SpotList'
 import {MswLoader} from '../loader/MswLoader';
 import {useUserAuth} from '../user/UserAuthContext';
 import {spotsService} from "../service/SpotsService";
-import {Col, Form, Row} from "react-bootstrap";
+import {Col, Form, Row, Toast, ToastContainer} from "react-bootstrap";
 import {MswSpotMap} from "./map/spot-map/MswSpotMap";
 import {FlowColorEnum, SpotModel} from "../model/SpotModel";
 import {stationsService} from "../service/StationsService";
@@ -65,6 +65,19 @@ function isNotEmpty(array: Array<any> | undefined) {
     return array && array.length > 0;
 }
 
+function isDragHandle(target: EventTarget) {
+    return target instanceof Element && target.closest('[data-rfd-drag-handle-draggable-id]') !== null;
+}
+
+function isWritingNotes() {
+    return document.activeElement instanceof HTMLTextAreaElement;
+}
+
+function keepIndicatorUntilPageIsReplaced() {
+    const maxReloadDurationMs = 10_000;
+    return new Promise<void>(resolve => setTimeout(resolve, maxReloadDurationMs));
+}
+
 export enum GraphTypeEnum {
     Forecast = 'FORECAST',
     Historical = 'HISTORICAL'
@@ -75,6 +88,7 @@ export const MswOverviewPage = () => {
     const [selectedFlowStatuses, setSelectedFlowStatuses] = useState([FlowColorEnum.GREEN, FlowColorEnum.ORANGE, FlowColorEnum.RED]);
     const [showGraphOfType, setShowGraphOfType] = useState<GraphTypeEnum>(GraphTypeEnum.Forecast);
     const [isLoading, setIsLoading] = useState(true);
+    const [showOfflineMessage, setShowOfflineMessage] = useState(false);
 
     const filteredSpots = useMemo(
         () =>
@@ -120,14 +134,32 @@ export const MswOverviewPage = () => {
     // Initialize pull-to-refresh for iOS PWA
     useEffect(() => {
         if (isIosPwa()) {
+            let hasTouchStartedOnDragHandle = false;
+            const rememberTouchStart = (event: TouchEvent) => {
+                const firstFinger = event.touches[0];
+                hasTouchStartedOnDragHandle = isDragHandle(firstFinger.target);
+            };
+            const beforePullToRefresh = {capture: true};
+            window.addEventListener('touchstart', rememberTouchStart, beforePullToRefresh);
+
+            const isPullAllowed = () => window.scrollY <= 0 && !hasTouchStartedOnDragHandle && !isWritingNotes();
+
+            const appWithoutModals = '.App';
             const ptr = PullToRefresh.init({
                 mainElement: '.App',
+                triggerElement: appWithoutModals,
+                shouldPullToRefresh: isPullAllowed,
                 getStyles: () => pullToRefreshStyles,
                 onRefresh() {
-                    return spotsService.fetchData(token).then(() => {
-                        // Optional: add a small delay to ensure smooth animation
-                        return new Promise(resolve => setTimeout(resolve, 300));
-                    });
+                    if (!isPullAllowed()) {
+                        return;
+                    }
+                    if (!navigator.onLine) {
+                        setShowOfflineMessage(true);
+                        return;
+                    }
+                    window.location.reload();
+                    return keepIndicatorUntilPageIsReplaced();
                 },
                 instructionsPullToRefresh: 'Pull down to refresh',
                 instructionsReleaseToRefresh: 'Release to refresh',
@@ -140,9 +172,10 @@ export const MswOverviewPage = () => {
 
             return () => {
                 ptr.destroy();
+                window.removeEventListener('touchstart', rememberTouchStart, beforePullToRefresh);
             };
         }
-    }, [token]);
+    }, []);
 
     return <>
         <div className="App">
@@ -159,6 +192,12 @@ export const MswOverviewPage = () => {
             )}
             <MswFooter/>
         </div>
+        <ToastContainer position="top-center" containerPosition="fixed" className="p-3">
+            <Toast show={showOfflineMessage} onClose={() => setShowOfflineMessage(false)} delay={3000} autohide
+                   bg="dark">
+                <Toast.Body className="text-white text-center">You are offline.</Toast.Body>
+            </Toast>
+        </ToastContainer>
     </>;
 
     function getContent() {
