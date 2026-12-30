@@ -10,15 +10,8 @@ interface MeasurementsProps {
 
 export class MswMeasurement extends Component<MeasurementsProps> {
 
-    private readonly spot: SpotModel;
-
-    constructor(props: MeasurementsProps) {
-        super(props);
-        this.spot = props.spot;
-    }
-
     render() {
-        if (!this.spot.currentSample) {
+        if (!this.props.spot.currentSample) {
             return <>
                 <div className="measurements pending"
                      tabIndex={0}>
@@ -31,12 +24,12 @@ export class MswMeasurement extends Component<MeasurementsProps> {
             <div className="measurements"
                  tabIndex={0}>
                 <div className="measurement_row meas flow">
-                    {this.getMeasurement(this.spot.currentSample.value)}
+                    {this.getMeasurement(this.props.spot.currentSample.value)}
                 </div>
 
-                {this.spot.currentTemperature &&
+                {this.props.spot.currentTemperature &&
                     <div className="measurement_row meas temp">
-                        {this.getTemp(this.spot.currentTemperature.value)}
+                        {this.getTemp(this.props.spot.currentTemperature.value)}
                     </div>
                 }
             </div>
@@ -45,9 +38,9 @@ export class MswMeasurement extends Component<MeasurementsProps> {
 
     private getMeasurement(value: number) {
         return <>
-            <div className={this.spot.flowStatus}>{formatValue(value)}</div>
+            <div className={this.props.spot.flowStatus}>{formatValue(value)}</div>
             <div className="unit">
-                {measurementUnit(this.spot.measurementType)}
+                {measurementUnit(this.props.spot.measurementType)}
             </div>
         </>;
     }
