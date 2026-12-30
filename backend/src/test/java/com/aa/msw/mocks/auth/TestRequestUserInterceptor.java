@@ -27,6 +27,10 @@ public class TestRequestUserInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws NoSuchUserException {
         String token = request.getHeader("authorization");
+        boolean isLoggedOut = token == null;
+        if (isLoggedOut) {
+            return true;
+        }
         TestUser testUser = getTestUser(token);
         UserExtId extUserId = new UserExtId(testUser.extUserId());
         return requestUserLoader.loadOrRegisterUser(extUserId, testUser.email(), response);

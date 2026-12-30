@@ -1039,7 +1039,7 @@ export const SampleApiAxiosParamCreator = function (configuration?: Configuratio
     return {
         /**
          * 
-         * @summary Get Samples from last Few Days for a single spot.
+         * @summary Get Samples from last Few Days for a public spot or a spot of the logged-in user.
          * @param {string} spotId The id of the spot to get the samples for.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1083,7 +1083,7 @@ export const SampleApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
-         * @summary Get Samples from last Few Days for a single spot.
+         * @summary Get Samples from last Few Days for a public spot or a spot of the logged-in user.
          * @param {string} spotId The id of the spot to get the samples for.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1106,7 +1106,7 @@ export const SampleApiFactory = function (configuration?: Configuration, basePat
     return {
         /**
          * 
-         * @summary Get Samples from last Few Days for a single spot.
+         * @summary Get Samples from last Few Days for a public spot or a spot of the logged-in user.
          * @param {string} spotId The id of the spot to get the samples for.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1126,7 +1126,7 @@ export const SampleApiFactory = function (configuration?: Configuration, basePat
 export class SampleApi extends BaseAPI {
     /**
      * 
-     * @summary Get Samples from last Few Days for a single spot.
+     * @summary Get Samples from last Few Days for a public spot or a spot of the logged-in user.
      * @param {string} spotId The id of the spot to get the samples for.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

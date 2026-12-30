@@ -33,6 +33,7 @@ class SecurityConfigurationTest {
 
     private static final String ORIGIN = "https://msw.ponteshare.ch";
     private static final String SPOT_NOTES_PATH = "/api/v1/spot/00000000-0000-0000-0000-000000000000/notes";
+    private static final String LAST_FEW_DAYS_SAMPLES_PATH = "/api/v1/sample/lastFewDays/00000000-0000-0000-0000-000000000000";
 
     @Autowired
     private MockMvc mvc;
@@ -57,6 +58,20 @@ class SecurityConfigurationTest {
         mvc.perform(get("/api/v1/spots/public").header("Origin", ORIGIN))
                 .andExpect(status().isOk())
                 .andExpect(header().string("Access-Control-Allow-Origin", "*"));
+    }
+
+    @Test
+    void lastFewDaysSamplesAreReachableWithoutAuthentication() throws Exception {
+        mvc.perform(get(LAST_FEW_DAYS_SAMPLES_PATH).header("Origin", ORIGIN))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void lastFewDaysSamplesWithInvalidTokenAreRejected() throws Exception {
+        when(jwtDecoder.decode("invalid")).thenThrow(new BadJwtException("invalid"));
+
+        mvc.perform(get(LAST_FEW_DAYS_SAMPLES_PATH).header("Origin", ORIGIN).header("Authorization", "Bearer invalid"))
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -103,6 +118,11 @@ class SecurityConfigurationTest {
     static class DummyController {
         @GetMapping("/api/v1/spots/public")
         String publicSpots() {
+            return "ok";
+        }
+
+        @GetMapping("/api/v1/sample/lastFewDays/{spotId}")
+        String lastFewDaysSamples() {
             return "ok";
         }
 

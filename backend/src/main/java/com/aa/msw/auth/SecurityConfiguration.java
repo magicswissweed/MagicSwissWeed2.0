@@ -33,6 +33,7 @@ public class SecurityConfiguration {
                 .requestMatchers(HttpMethod.GET, "/api/v1/historicalYears").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/forecast").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/spots").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/sample/lastFewDays/*").permitAll()
                 .anyRequest().authenticated()
         ).httpBasic(withDefaults());
         return http.build();

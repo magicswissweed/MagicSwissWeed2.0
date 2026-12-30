@@ -1,8 +1,10 @@
 package com.aa.msw.api.current;
 
+import com.aa.msw.auth.threadlocal.UserContext;
 import com.aa.msw.database.helpers.id.SpotId;
 import com.aa.msw.database.repository.dao.SampleDao;
 import com.aa.msw.database.repository.dao.SpotDao;
+import com.aa.msw.database.repository.dao.UserToSpotDao;
 import com.aa.msw.gen.api.ApiMeasurementType;
 import com.aa.msw.gen.api.ApiSample;
 import com.aa.msw.gen.api.ApiStationId;
@@ -13,6 +15,7 @@ import org.springframework.stereotype.Service;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 @Service
@@ -22,10 +25,12 @@ public class SampleApiService {
 
     private final SampleDao sampleDao;
     private final SpotDao spotDao;
+    private final UserToSpotDao userToSpotDao;
 
-    SampleApiService(final SampleDao sampleDao, final SpotDao spotDao) {
+    SampleApiService(final SampleDao sampleDao, final SpotDao spotDao, final UserToSpotDao userToSpotDao) {
         this.sampleDao = sampleDao;
         this.spotDao = spotDao;
+        this.userToSpotDao = userToSpotDao;
     }
 
     private static ApiSample mapSample(Sample sample) {
@@ -46,8 +51,22 @@ public class SampleApiService {
         return mapped;
     }
 
-    public List<ApiSample> getLastFewDaysSamples(SpotId spotId) {
-        Spot spot = spotDao.get(spotId);
+    public Optional<List<ApiSample>> getLastFewDaysSamples(SpotId spotId) {
+        return spotDao.find(spotId)
+                .filter(this::isVisibleForCurrentUser)
+                .map(this::getLastFewDaysSamples);
+    }
+
+    private boolean isVisibleForCurrentUser(Spot spot) {
+        return spot.isPublic() || isSpotOfCurrentUser(spot);
+    }
+
+    private boolean isSpotOfCurrentUser(Spot spot) {
+        boolean isLoggedIn = UserContext.getCurrentUser() != null;
+        return isLoggedIn && userToSpotDao.userHasSpot(spot.spotId());
+    }
+
+    private List<ApiSample> getLastFewDaysSamples(Spot spot) {
         return sampleDao.getSamplesOfLastNDays(spot.stationId(), spot.measurementType(), LAST_FEW_DAYS_WINDOW)
                 .stream()
                 .map(SampleApiService::mapSample)
