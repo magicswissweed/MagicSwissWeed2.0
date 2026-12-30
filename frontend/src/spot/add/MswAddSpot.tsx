@@ -2,6 +2,7 @@ import './MswAddSpot.scss';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import React, {useEffect, useRef, useState} from "react";
 import {Button} from 'react-bootstrap';
+import {PiPlus} from 'react-icons/pi';
 import {ApiMeasurementType, ApiSpot, ApiSpotSpotTypeEnum, ApiStation, ApiStationId, SpotsApi} from '../../gen/msw-api-ts';
 import {useUserAuth} from '../../user/UserAuthContext';
 import {AxiosResponse} from "axios";
@@ -10,7 +11,7 @@ import {authConfiguration} from "../../api/config/AuthConfiguration";
 import {spotsService} from "../../service/SpotsService";
 import {MswAddOrEditSpotModal} from "../MswAddOrEditUtil";
 import {stationsService} from "../../service/StationsService";
-import plus_icon from '../../assets/plus_icon.svg';
+import {MswIcon} from "../../icon/MswIcon";
 
 export const MswAddSpot = () => {
 
@@ -98,8 +99,9 @@ export const MswAddSpot = () => {
             className='icon'
             onClick={() => handleShowAddSpotModal()}
             aria-label="Add a new spot to your dashboard"
+            title="Add a new spot to your dashboard."
         >
-            <img className="button" alt="" title="Add a new spot to your dashboard." src={plus_icon}/>
+            <MswIcon icon={PiPlus}/>
         </Button>
         {MswAddOrEditSpotModal(showAddSpotModal, handleCancelAddSpotModal, formRef, handleAddSpotAndCloseModal, spotName, setSpotName, type, setType, setStationId, setStationSelectionError, stations, stationId, stationSelectionError, measurementType, setMeasurementType, minValue, setMinValue, maxValue, setMaxValue, withNotification, setWithNotification, isSubmitButtonDisabled, setIsSubmitButtonDisabled, isEditMode)}
     </>;

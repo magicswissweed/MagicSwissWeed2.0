@@ -4,10 +4,8 @@ import {ApiForecast, ApiSample, ForecastApi, SampleApi, SpotsApi} from '../../..
 import {useAutoFontSize} from './useAutoFontSize';
 import {MswEditSpot} from "../../../spot/edit/MswEditSpot";
 import {MswMeasurement} from './measurement/MswMeasurement';
-import {ReactComponent as ArrowDownIcon} from '../../../assets/arrow_down.svg';
-import {ReactComponent as DeleteIcon} from '../../../assets/trash.svg';
-import {ReactComponent as LinkIcon} from '../../../assets/link.svg';
-import {ReactComponent as DragDropIcon} from '../../../assets/drag_drop_icon.svg';
+import {PiArrowSquareOut, PiCaretDown, PiDotsSixVertical, PiTrash} from 'react-icons/pi';
+import {MswIcon} from '../../../icon/MswIcon';
 import {authConfiguration} from '../../../api/config/AuthConfiguration';
 import {useUserAuth} from '../../../user/UserAuthContext';
 import Modal from 'react-bootstrap/Modal';
@@ -158,11 +156,11 @@ export const Spot = (props: SpotProps) => {
                 {user &&
                     <Button
                         variant="link"
-                        className={'icon drag-drop-icon arrow-icon'}
+                        className={'icon drag-drop-icon'}
                         {...props.dragHandleProps}
                         aria-label="Sort the spots on your dashboard"
                     >
-                        <DragDropIcon className="svg-icon inverted-bg-icon"/>
+                        <MswIcon icon={PiDotsSixVertical}/>
                     </Button>
                 }
             </div>
@@ -187,7 +185,7 @@ export const Spot = (props: SpotProps) => {
                         rel="noreferrer"
                         aria-label="Link to the station"
                     >
-                        <LinkIcon className="svg-icon inverted-bg-icon"/>
+                        <MswIcon icon={PiArrowSquareOut}/>
                     </Button>
                 }
                 {user &&
@@ -200,7 +198,7 @@ export const Spot = (props: SpotProps) => {
                         onClick={() => handleShowConfirmationModal()}
                         aria-label="Delete this spot from your dashboard"
                     >
-                        <DeleteIcon className="svg-icon"/>
+                        <MswIcon icon={PiTrash}/>
                     </Button>
                 }
                 <Modal show={showConfirmationModal} onHide={handleCancelConfirmationModal}>
@@ -220,11 +218,11 @@ export const Spot = (props: SpotProps) => {
                 </Modal>
                 <Button
                     variant="link"
-                    className="collapsible-icon icon arrow-icon"
+                    className="collapsible-icon icon"
                     onClick={() => setIsSpotOpen(!isSpotOpen)}
                     aria-label="Toggle forecast details"
                 >
-                    <ArrowDownIcon className="svg-icon inverted-bg-icon"/>
+                    <MswIcon icon={PiCaretDown}/>
                 </Button>
             </div>
         </>

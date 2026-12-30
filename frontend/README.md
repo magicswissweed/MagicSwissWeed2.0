@@ -40,6 +40,20 @@ new SpotsApi(config).getAllSpots()
     .then(this.writeSpotsToState);
 ```
 
+## Icons
+
+The app uses [Phosphor](https://phosphoricons.com) icons via `react-icons/pi`. New icons should come from there as well,
+instead of adding SVG files to `src/assets/`.
+
+```typescript jsx
+import {PiTrash} from 'react-icons/pi';
+import {MswIcon} from '../icon/MswIcon';
+
+<MswIcon icon={PiTrash}/>
+```
+
+`MswIcon` is needed because TypeScript 4.9 does not accept the components of `react-icons` directly as JSX elements.
+
 ## Privacy policy
 
 The privacy policy (`src/privacy/MswPrivacyPage.tsx`) has to describe what the app actually does. Adapt it, including its
