@@ -58,6 +58,25 @@ export function getValues(data: TimeSeriesPoint[]): number[] {
     return data.map(item => item.value);
 }
 
+// Fits the data and the closest edge of the acceptable range, so that a wide range does not flatten the curve.
+export function getYAxisRange(data: TimeSeriesPoint[], acceptableRange: AcceptableRange | undefined): [number, number] | undefined {
+    const values = getValues(data).filter(Number.isFinite);
+    if (values.length === 0) return undefined;
+
+    const lowestValue = Math.min(...values);
+    const highestValue = Math.max(...values);
+    const distanceToData = (edge: number) => Math.max(lowestValue - edge, edge - highestValue, 0);
+    const [closestEdge] = acceptableRange
+        ? [acceptableRange.min, acceptableRange.max].sort((a, b) => distanceToData(a) - distanceToData(b))
+        : [lowestValue];
+
+    const lower = Math.min(lowestValue, closestEdge);
+    const upper = Math.max(highestValue, closestEdge);
+    const padding = (upper - lower) * 0.1 || 1;
+    const lowerWithPadding = lower >= 0 ? Math.max(lower - padding, 0) : lower - padding;
+    return [lowerWithPadding, upper + padding];
+}
+
 // One tick per distinct UTC day, anchored at the given hour:minute (UTC).
 export function getTicksAt(hour: number, timestamps: Array<string>, minute: number = 0): Array<string> {
     const seenDays = new Set<string>();

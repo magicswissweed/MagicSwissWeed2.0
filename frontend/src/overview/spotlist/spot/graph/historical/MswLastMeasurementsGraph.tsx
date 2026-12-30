@@ -6,6 +6,7 @@ import {
     getTicksAt,
     getTimestamps,
     getUiRevision,
+    getYAxisRange,
     MswGraphProps,
     ONE_WEEK,
     plotColors,
@@ -68,6 +69,10 @@ export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) =
                         const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
                         return weekdays[date.getDay()];
                     }),
+            },
+            yaxis: {
+                ...baseLayout.yaxis,
+                range: getYAxisRange(lineData, acceptableRange),
             },
             shapes: [
                 ...(baseLayout.shapes || []),

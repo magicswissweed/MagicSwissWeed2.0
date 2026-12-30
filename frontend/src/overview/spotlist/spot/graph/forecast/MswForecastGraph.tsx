@@ -9,6 +9,7 @@ import {
     getTicksAt,
     getTimestamps,
     getUiRevision,
+    getYAxisRange,
     MswGraphProps,
     ONE_DAY,
     plotColors,
@@ -105,6 +106,10 @@ export const MswForecastGraph = (props: MswForecastGraphProps) => {
                         const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
                         return weekdays[date.getDay()];
                     }),
+            },
+            yaxis: {
+                ...baseLayout.yaxis,
+                range: getYAxisRange(Object.values(processedData).flat(), acceptableRange),
             },
             shapes: [
                 ...(baseLayout.shapes || []),
