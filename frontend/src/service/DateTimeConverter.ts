@@ -17,10 +17,6 @@ export class DateTimeConverter {
         }
     }
 
-    public static utcLastFewDaysToLocalTime(lastFewDays: Array<ApiSample>): Array<ApiSample> | undefined {
-        return this.utcApiSamplesToLocalTime(lastFewDays);
-    }
-
     public static utcHistoricalToLocalTime(historical: ApiHistoricalYears | undefined): ApiHistoricalYears | undefined {
         if (historical === undefined || historical === null) {
             return historical;

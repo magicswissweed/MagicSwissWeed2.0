@@ -12,6 +12,7 @@ import {FlowColorEnum, SpotModel} from "../model/SpotModel";
 import {stationsService} from "../service/StationsService";
 import {FlowStatusFilterChips} from "./filter/FlowStatusFilterChips";
 import {MswAddSpot} from "../spot/add/MswAddSpot";
+import {MswSpotDialogProvider} from "../spot/dialog/MswSpotDialogProvider";
 import PullToRefresh from "pulltorefreshjs";
 import {isIosPwa} from "../utils/deviceDetection";
 
@@ -67,10 +68,6 @@ function isNotEmpty(array: Array<any> | undefined) {
 
 function isDragHandle(target: EventTarget) {
     return target instanceof Element && target.closest('[data-rfd-drag-handle-draggable-id]') !== null;
-}
-
-function isWritingNotes() {
-    return document.activeElement instanceof HTMLTextAreaElement;
 }
 
 function keepIndicatorUntilPageIsReplaced() {
@@ -136,7 +133,7 @@ export const MswOverviewPage = () => {
             const beforePullToRefresh = {capture: true};
             window.addEventListener('touchstart', rememberTouchStart, beforePullToRefresh);
 
-            const isPullAllowed = () => window.scrollY <= 0 && !hasTouchStartedOnDragHandle && !isWritingNotes();
+            const isPullAllowed = () => window.scrollY <= 0 && !hasTouchStartedOnDragHandle;
 
             const appWithoutModals = '.App';
             const ptr = PullToRefresh.init({
@@ -172,20 +169,22 @@ export const MswOverviewPage = () => {
     }, []);
 
     return <>
-        <div className="App">
-            <MswHeader/>
-            {isLoading ? (
-                <MswLoader />
-            ) : spots.length > 0 ? (
-                getContent()
-            ) : (
-                <div className="no-spots-message-container">
-                    <div>No spots saved.</div>
-                    <div className="add-spot-link">Add a new spot <MswAddSpot/></div>
-                </div>
-            )}
-            <MswFooter/>
-        </div>
+        <MswSpotDialogProvider spots={spots}>
+            <div className="App">
+                <MswHeader/>
+                {isLoading ? (
+                    <MswLoader />
+                ) : spots.length > 0 ? (
+                    getContent()
+                ) : (
+                    <div className="no-spots-message-container">
+                        <div>No spots saved.</div>
+                        <div className="add-spot-link">Add a new spot <MswAddSpot/></div>
+                    </div>
+                )}
+                <MswFooter/>
+            </div>
+        </MswSpotDialogProvider>
         <ToastContainer position="top-center" containerPosition="fixed" className="p-3">
             <Toast show={showOfflineMessage} onClose={() => setShowOfflineMessage(false)} delay={3000} autohide
                    bg="dark">

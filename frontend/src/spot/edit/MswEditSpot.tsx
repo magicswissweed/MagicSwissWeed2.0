@@ -12,32 +12,26 @@ import {
 } from '../../gen/msw-api-ts';
 import {useUserAuth} from '../../user/UserAuthContext';
 import {AxiosResponse} from "axios";
-import {authConfiguration} from "../../api/config/AuthConfiguration";
+import {freshAuthConfiguration, getFreshToken} from "../../api/config/AuthConfiguration";
+import {spotNotesService} from "../../service/SpotNotesService";
 import {spotsService} from "../../service/SpotsService";
 import {MswAddOrEditSpotForm} from "../MswAddOrEditUtil";
 import {stationsService} from "../../service/StationsService";
 import {SpotModel} from "../../model/SpotModel";
-import {Button} from "react-bootstrap";
-import Modal from "react-bootstrap/Modal";
-import {PiPencilSimple} from "react-icons/pi";
-import {MswIcon} from "../../icon/MswIcon";
+import {useIsMounted} from "../../utils/useIsMounted";
 
 // specify the properties (inputs) for the MswEditSpot component
 interface MswEditSpotProps {
     spot: SpotModel;
+    onCancel: () => void;
+    onSaved: () => void;
 }
 
-export const MswEditSpot: React.FC<MswEditSpotProps> = ({spot}) => {
-    // define modal states
-    const [showEditSpotModal, setShowEditSpotModal] = useState(false);
-    const handleShowEditSpotModal = () => {
-        setShowEditSpotModal(true);
-    }
-    const handleEditSpotAndCloseModal = (e: { preventDefault: any; }) => {
+export const MswEditSpot: React.FC<MswEditSpotProps> = ({spot, onCancel, onSaved}) => {
+    const handleEditSpot = (e: { preventDefault: any; }) => {
         e.preventDefault();
-        editSpot().then(() => setIsSubmitButtonDisabled(false));
+        editSpot();
     }
-    const handleCancelEditSpotModal = () => setShowEditSpotModal(false);
 
     // define form states and use the current spot data as initial values
     const [spotName, setSpotName] = useState(spot.name || "");
@@ -50,6 +44,7 @@ export const MswEditSpot: React.FC<MswEditSpotProps> = ({spot}) => {
     const [stations, setStations] = useState<ApiStation[]>([])
     const [isSubmitButtonDisabled, setIsSubmitButtonDisabled] = useState(false);
     const [stationSelectionError, setStationSelectionError] = useState('');
+    const [errorMessage, setErrorMessage] = useState('');
 
     useEffect(() => {
         setStations(stationsService.getStations());
@@ -58,7 +53,8 @@ export const MswEditSpot: React.FC<MswEditSpotProps> = ({spot}) => {
     }, []);
 
     // @ts-ignore
-    const {token} = useUserAuth();
+    const {user} = useUserAuth();
+    const isMounted = useIsMounted();
 
     const formRef = useRef<HTMLFormElement | null>(null);
 
@@ -72,7 +68,7 @@ export const MswEditSpot: React.FC<MswEditSpotProps> = ({spot}) => {
         }
 
         setIsSubmitButtonDisabled(true);
-        let config = await authConfiguration(token);
+        setErrorMessage('');
 
         // create new spot object with the updated values
         const apiSpot: ApiSpot = {
@@ -92,52 +88,62 @@ export const MswEditSpot: React.FC<MswEditSpotProps> = ({spot}) => {
         const editPrivateSpotRequest: EditPrivateSpotRequest = {
             spot: apiSpot
         };
-        let response: AxiosResponse<void, any> = await new SpotsApi(config).editPrivateSpot(spot.id, editPrivateSpotRequest)
-        if (response.status === 200) {
-            await spotsService.fetchData(token).then(() => {
-                handleCancelEditSpotModal();
-            });
-        } else {
-            alert("Sorry, it looks like we can't update that spot. Maybe the flow is not measured at this station?");
+        try {
+            const willBeReplacedByPrivateCopy = spot.isPublic;
+            if (willBeReplacedByPrivateCopy) {
+                await spotNotesService.saveUnsavedNotes(user, spot.id);
+            }
+            const config = await freshAuthConfiguration(user);
+            const response: AxiosResponse<void, any> = await new SpotsApi(config).editPrivateSpot(spot.id, editPrivateSpotRequest);
+            if (response.status !== 200) {
+                showError("Sorry, it looks like we can't update that spot. Maybe the flow is not measured at this station?");
+                return;
+            }
+        } catch (e) {
+            console.error("Failed to edit spot", e);
+            showError("Sorry, we couldn't save your changes. Please try again.");
+            return;
+        }
+
+        try {
+            await spotsService.fetchData(await getFreshToken(user));
+        } catch (e) {
+            console.error("Failed to refetch the spots", e);
+        }
+        if (isMounted()) {
+            onSaved();
         }
     }
 
+    function showError(message: string) {
+        setErrorMessage(message);
+        setIsSubmitButtonDisabled(false);
+    }
+
     let isEditMode = true;
-    return <>
-        <Button
-            variant="link"
-            className='icon'
-            onClick={() => handleShowEditSpotModal()}
-            aria-label="Edit this private spot"
-        >
-            <MswIcon icon={PiPencilSimple}/>
-        </Button>
-        <Modal dialogClassName="add-or-edit-modal" show={showEditSpotModal} onHide={handleCancelEditSpotModal}
-               scrollable={true}>
-            {MswAddOrEditSpotForm(
-                handleCancelEditSpotModal,
-                formRef,
-                handleEditSpotAndCloseModal,
-                spotName,
-                setSpotName,
-                type,
-                setType,
-                setStationId,
-                setStationSelectionError,
-                stations,
-                stationId,
-                stationSelectionError,
-                measurementType,
-                setMeasurementType,
-                minValue,
-                setMinValue,
-                maxValue,
-                setMaxValue,
-                withNotification,
-                setWithNotification,
-                isSubmitButtonDisabled,
-                setIsSubmitButtonDisabled,
-                isEditMode)}
-        </Modal>
-    </>;
+    return MswAddOrEditSpotForm(
+        onCancel,
+        formRef,
+        handleEditSpot,
+        spotName,
+        setSpotName,
+        type,
+        setType,
+        setStationId,
+        setStationSelectionError,
+        stations,
+        stationId,
+        stationSelectionError,
+        measurementType,
+        setMeasurementType,
+        minValue,
+        setMinValue,
+        maxValue,
+        setMaxValue,
+        withNotification,
+        setWithNotification,
+        isSubmitButtonDisabled,
+        setIsSubmitButtonDisabled,
+        isEditMode,
+        errorMessage);
 }
