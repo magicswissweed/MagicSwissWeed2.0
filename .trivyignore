@@ -3,3 +3,8 @@
 #
 #   # not exploitable: we never parse untrusted YAML
 #   CVE-2022-1471 exp:2027-03-31
+
+# html-minifier-terser: no fixed version yet. Only used by html-webpack-plugin (react-scripts) during the build, to minify
+# our own frontend/public/index.html. It never processes untrusted input and is not part of the shipped app.
+CVE-2026-162103 exp:2027-03-31
+CVE-2026-162110 exp:2027-03-31
