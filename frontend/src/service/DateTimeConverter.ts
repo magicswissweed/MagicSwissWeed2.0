@@ -18,10 +18,7 @@ export class DateTimeConverter {
     }
 
     public static utcLastFewDaysToLocalTime(lastFewDays: Array<ApiSample>): Array<ApiSample> | undefined {
-        if (lastFewDays === undefined || lastFewDays === null || lastFewDays.length === 0) {
-            return lastFewDays;
-        }
-        return this.utcApiSampleArrayToLocalTime(lastFewDays);
+        return this.utcApiSamplesToLocalTime(lastFewDays);
     }
 
     public static utcHistoricalToLocalTime(historical: ApiHistoricalYears | undefined): ApiHistoricalYears | undefined {
@@ -49,6 +46,10 @@ export class DateTimeConverter {
         }
     }
 
+    public static utcApiSamplesToLocalTime(samples: Array<ApiSample>): Array<ApiSample> {
+        return samples.map(sample => this.apiSampleToLocalTime(sample));
+    }
+
     private static utcApiLineEntryArrayToLocalTime(apiLineEntries: Array<ApiLineEntry>): Array<ApiLineEntry> {
         return apiLineEntries.map(d => this.utcApiLineEntryToLocalTime(d)).sort()
     }
@@ -58,10 +59,6 @@ export class DateTimeConverter {
             ...apiLineEntry,
             timestamp: this.utcToLocalString(apiLineEntry.timestamp)
         }
-    }
-
-    private static utcApiSampleArrayToLocalTime(apiSamples: Array<ApiSample>): Array<ApiSample> {
-        return apiSamples.map(d => this.apiSampleToLocalTime(d)).sort();
     }
 
     private static apiSampleToLocalTime(sample: ApiSample): ApiSample {

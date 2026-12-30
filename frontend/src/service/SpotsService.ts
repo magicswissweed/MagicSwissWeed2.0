@@ -68,6 +68,7 @@ class SpotsService {
                     s.station,
                     currentSample,
                     currentTemperature,
+                    DateTimeConverter.utcApiSamplesToLocalTime(s.currentSamples),
                     getFlowColorEnumFromFlowStatus(s.flowStatusEnum),
                     undefined,
                     s.withNotification,
