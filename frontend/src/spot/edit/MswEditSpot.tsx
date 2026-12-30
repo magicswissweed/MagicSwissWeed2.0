@@ -14,10 +14,11 @@ import {useUserAuth} from '../../user/UserAuthContext';
 import {AxiosResponse} from "axios";
 import {authConfiguration} from "../../api/config/AuthConfiguration";
 import {spotsService} from "../../service/SpotsService";
-import {MswAddOrEditSpotModal} from "../MswAddOrEditUtil";
+import {MswAddOrEditSpotForm} from "../MswAddOrEditUtil";
 import {stationsService} from "../../service/StationsService";
 import {SpotModel} from "../../model/SpotModel";
 import {Button} from "react-bootstrap";
+import Modal from "react-bootstrap/Modal";
 import {PiPencilSimple} from "react-icons/pi";
 import {MswIcon} from "../../icon/MswIcon";
 
@@ -111,30 +112,32 @@ export const MswEditSpot: React.FC<MswEditSpotProps> = ({spot}) => {
         >
             <MswIcon icon={PiPencilSimple}/>
         </Button>
-        {MswAddOrEditSpotModal(
-            showEditSpotModal,
-            handleCancelEditSpotModal,
-            formRef,
-            handleEditSpotAndCloseModal,
-            spotName,
-            setSpotName,
-            type,
-            setType,
-            setStationId,
-            setStationSelectionError,
-            stations,
-            stationId,
-            stationSelectionError,
-            measurementType,
-            setMeasurementType,
-            minValue,
-            setMinValue,
-            maxValue,
-            setMaxValue,
-            withNotification,
-            setWithNotification,
-            isSubmitButtonDisabled,
-            setIsSubmitButtonDisabled,
-            isEditMode)}
+        <Modal dialogClassName="add-or-edit-modal" show={showEditSpotModal} onHide={handleCancelEditSpotModal}
+               scrollable={true}>
+            {MswAddOrEditSpotForm(
+                handleCancelEditSpotModal,
+                formRef,
+                handleEditSpotAndCloseModal,
+                spotName,
+                setSpotName,
+                type,
+                setType,
+                setStationId,
+                setStationSelectionError,
+                stations,
+                stationId,
+                stationSelectionError,
+                measurementType,
+                setMeasurementType,
+                minValue,
+                setMinValue,
+                maxValue,
+                setMaxValue,
+                withNotification,
+                setWithNotification,
+                isSubmitButtonDisabled,
+                setIsSubmitButtonDisabled,
+                isEditMode)}
+        </Modal>
     </>;
 }
