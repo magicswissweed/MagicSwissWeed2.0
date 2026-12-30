@@ -39,7 +39,11 @@ export const MswSpotDialogProvider = ({spots, children}: MswSpotDialogProviderPr
     // @ts-ignore
     const {user} = useUserAuth();
     const {entry, open, closeView, returnToOverview} = useSpotDialogHistory();
-    const openSpotDetail = useCallback((spotId: string) => open(spotId, 'detail'), [open]);
+    const wasOpenedWithKeyboard = useRef(false);
+    const openSpotDetail = useCallback((spotId: string) => {
+        wasOpenedWithKeyboard.current = document.activeElement?.matches(':focus-visible') ?? false;
+        open(spotId, 'detail');
+    }, [open]);
 
     const spot = spots.find(s => s.id === entry?.spotId);
     const openDialog = spot && entry && {spot, view: user ? entry.view : 'detail'};
@@ -61,6 +65,8 @@ export const MswSpotDialogProvider = ({spots, children}: MswSpotDialogProviderPr
         }
     }, [view]);
 
+    const restoreFocusOptions = {preventScroll: true, focusVisible: wasOpenedWithKeyboard.current};
+
     return (
         <SpotDialogContext.Provider value={openSpotDetail}>
             {children}
@@ -68,7 +74,7 @@ export const MswSpotDialogProvider = ({spots, children}: MswSpotDialogProviderPr
                    show={openDialog !== undefined}
                    onHide={closeView}
                    dialogClassName={shownDialog && dialogClassNames[shownDialog.view]}
-                   restoreFocusOptions={{preventScroll: true}}
+                   restoreFocusOptions={restoreFocusOptions}
                    aria-label={shownDialog?.spot.name}
                    scrollable>
                 {shownDialog && getContent(shownDialog.spot, shownDialog.view)}
