@@ -14,11 +14,12 @@ import {useUserAuth} from '../../user/UserAuthContext';
 import {AxiosResponse} from "axios";
 import {authConfiguration} from "../../api/config/AuthConfiguration";
 import {spotsService} from "../../service/SpotsService";
-import {ReactComponent as EditIcon} from "../../assets/edit.svg";
 import {MswAddOrEditSpotModal} from "../MswAddOrEditUtil";
 import {stationsService} from "../../service/StationsService";
 import {SpotModel} from "../../model/SpotModel";
 import {Button} from "react-bootstrap";
+import {PiPencilSimple} from "react-icons/pi";
+import {MswIcon} from "../../icon/MswIcon";
 
 // specify the properties (inputs) for the MswEditSpot component
 interface MswEditSpotProps {
@@ -108,7 +109,7 @@ export const MswEditSpot: React.FC<MswEditSpotProps> = ({spot}) => {
             onClick={() => handleShowEditSpotModal()}
             aria-label="Edit this private spot"
         >
-            <EditIcon className="svg-icon inverted-bg-icon"/>
+            <MswIcon icon={PiPencilSimple}/>
         </Button>
         {MswAddOrEditSpotModal(
             showEditSpotModal,

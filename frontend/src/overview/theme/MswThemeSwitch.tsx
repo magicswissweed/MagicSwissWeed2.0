@@ -1,39 +1,43 @@
 import './MswThemeSwitch.scss'
+import {IconType} from "react-icons";
+import {PiCircleHalf, PiMoon, PiSun} from "react-icons/pi";
+import {MswIcon} from "../../icon/MswIcon";
 import {MswThemePreference, useTheme} from "../../theme/MswThemeContext";
 
-const CYCLE: MswThemePreference[] = ['light', 'system', 'dark'];
+interface ThemeOption {
+    preference: MswThemePreference,
+    label: string,
+    icon: IconType
+}
 
-const LABELS: Record<MswThemePreference, string> = {
-    light: 'Light mode',
-    system: 'System default',
-    dark: 'Dark mode',
-};
+const THEME_OPTIONS: ThemeOption[] = [
+    {preference: 'light', label: 'Light', icon: PiSun},
+    {preference: 'system', label: 'System', icon: PiCircleHalf},
+    {preference: 'dark', label: 'Dark', icon: PiMoon},
+];
 
 export const MswThemeSwitch = () => {
     const {preference, setPreference} = useTheme();
 
-    const cycle = () => {
-        const next = CYCLE[(CYCLE.indexOf(preference) + 1) % CYCLE.length];
-        setPreference(next);
-    };
-
-    const label = LABELS[preference];
-
     return (
-        <>
-            <button
-                type="button"
-                className={`theme-toggle pref-${preference}`}
-                onClick={cycle}
-                aria-label={`Theme: ${label}`}
-                title={label}
-            >
-                <span className="icon sun"/>
-                <span className="icon system"/>
-                <span className="icon moon"/>
-                <span className="thumb"/>
-            </button>
-            <span className="sr-only" aria-live="polite" aria-atomic="true">{label}</span>
-        </>
+        <div className={`theme-switch pref-${preference}`} role="radiogroup" aria-label="Theme">
+            <span className="selected-marker"/>
+            {THEME_OPTIONS.map(option =>
+                <label key={option.preference} className="theme-option">
+                    <input
+                        type="radio"
+                        className="visually-hidden"
+                        name="theme"
+                        value={option.preference}
+                        checked={preference === option.preference}
+                        onChange={() => setPreference(option.preference)}
+                    />
+                    <span className="theme-option-content">
+                        <MswIcon icon={option.icon}/>
+                        {option.label}
+                    </span>
+                </label>
+            )}
+        </div>
     );
 };

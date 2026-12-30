@@ -2,8 +2,9 @@ import './MswProfileModal.scss';
 import React, {useState} from "react";
 import {Button} from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
+import {PiUser} from "react-icons/pi";
 import {useUserAuth} from "../UserAuthContext";
-import user_icon from '../../assets/user_icon.svg';
+import {MswIcon} from "../../icon/MswIcon";
 import {MswDeleteAccountModal} from "./MswDeleteAccountModal";
 import {MswDownloadUserData} from "./MswDownloadUserData";
 import {MswThemeSwitch} from "../../overview/theme/MswThemeSwitch";
@@ -31,8 +32,9 @@ export const MswProfileModal = () => {
                 className='icon'
                 onClick={() => handleShowProfileModal()}
                 aria-label="Show user information"
+                title="Show user information."
             >
-                <img className="button" alt="" title="Show user information." src={user_icon}/>
+                <MswIcon icon={PiUser}/>
             </Button>
             <Modal show={showProfileModal} onHide={handleCloseProfileModal}>
                 <Modal.Header closeButton>

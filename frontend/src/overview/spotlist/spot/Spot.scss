@@ -2,7 +2,9 @@
 @import "../../../index";
 @import "../../../theme";
 
-$icons-container-width: 40px;
+$card-icon-size: 20px;
+$card-icon-row-height: 35px;
+$card-icon-row-height-small: 29px;
 
 .spot {
   display: flex;
@@ -35,7 +37,7 @@ $icons-container-width: 40px;
   display: flex;
   align-content: center;
   flex-direction: column;
-  width: $icons-container-width;
+  width: $min-touch-target-size;
 }
 
 .icon {
@@ -48,31 +50,20 @@ $icons-container-width: 40px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 5.5px 0;
   padding: 0 !important;
   border: none !important;
   border-radius: 0;
-  min-width: 0;
-
-  .inverted-bg-icon {
-    color: var(--bg-inverted);
-
-    * {
-      fill: currentColor !important;
-    }
-  }
-
-  .svg-icon {
-    width: 24px;
-    height: 24px;
-  }
+  min-width: $min-touch-target-size;
+  min-height: $card-icon-row-height;
 
   @include small {
-    margin: 2.5px 0;
+    min-height: $card-icon-row-height-small;
+  }
 
-    .arrow-icon > .svg-icon {
-      margin: 2.5px 0
-    }
+  svg {
+    width: $card-icon-size;
+    height: $card-icon-size;
+    color: var(--bg-inverted);
   }
 }
 
@@ -84,12 +75,6 @@ $icons-container-width: 40px;
 
 .spot.open .spot-summary button.collapsible-icon {
   transform: rotate(180deg);
-}
-
-.collapsible-icon {
-  .svg-icon {
-    cursor: pointer;
-  }
 }
 
 .collapsibleContent {
@@ -158,12 +143,6 @@ $icons-container-width: 40px;
     flex-direction: column;
     row-gap: 10px;
   }
-}
-
-.icons-container .arrow-icon .inverted-bg-icon {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
 }
 
 .lastFewdays-graph-container {
