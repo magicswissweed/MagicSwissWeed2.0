@@ -9,7 +9,7 @@ $dialog-icon-size: 24px;
 
 .modal-dialog.spot-detail-modal {
   @include not-small {
-    max-width: min(1000px, calc(100vw - 40px));
+    max-width: min(760px, calc(100vw - 40px));
   }
 
   @include small {
