@@ -33,7 +33,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-28T15:36:58.581878+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-29T16:23:38.178660+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
 @Validated
 @Tag(name = "sample", description = "the sample API")
 public interface SampleApi {
@@ -43,19 +43,21 @@ public interface SampleApi {
     }
 
     /**
-     * GET /api/v1/sample/lastFewDays/{spotId} : Get Samples from last Few Days for a single spot.
+     * GET /api/v1/sample/lastFewDays/{spotId} : Get Samples from last Few Days for a public spot or a spot of the logged-in user.
      *
      * @param spotId The id of the spot to get the samples for. (required)
      * @return Returns the Samples from the last Few Days for the spot. (status code 200)
+     *         or The spot does not exist or is a private spot of another user. (status code 404)
      */
     @Operation(
         operationId = "getLastFewDaysSamples",
-        summary = "Get Samples from last Few Days for a single spot.",
+        summary = "Get Samples from last Few Days for a public spot or a spot of the logged-in user.",
         tags = { "sample" },
         responses = {
             @ApiResponse(responseCode = "200", description = "Returns the Samples from the last Few Days for the spot.", content = {
                 @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ApiSample.class)))
-            })
+            }),
+            @ApiResponse(responseCode = "404", description = "The spot does not exist or is a private spot of another user.")
         }
     )
     @RequestMapping(

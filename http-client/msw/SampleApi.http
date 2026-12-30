@@ -1,14 +1,11 @@
 ###
-# @name Get Samples of last 40 days for multiple stations
-# make sure the stationIds do not not have a forecast (-> this probably means, there is a lastFewDays available)
+# @name Get Samples of last 30 days for a public spot
+# the spotId is the public spot "Zürich" from the README
 #
-POST {{base-path}}/sample/lastFewDays
-Content-Type: application/json
-Authorization: Bearer {{auth_token}}
+GET {{base-path}}/sample/lastFewDays/02dd6d9d-1a1c-4835-b81c-1a038aacd9ab
 
-[
-  {
-    "country": "CH",
-    "externalId": "2243"
-  }
-]
+###
+# @name Get Samples of last 30 days for an own private spot
+#
+GET {{base-path}}/sample/lastFewDays/37996bbb-546d-411d-837b-53fc56643f0f
+Authorization: Bearer {{auth_token}}
