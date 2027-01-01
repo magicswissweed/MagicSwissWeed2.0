@@ -1,17 +1,32 @@
 @import "../../../ReactiveMixins";
 
 .map-including-switch-container {
-  margin-top: 20px;
-  padding-top: 40px;
-  border-top: 1px var(--bg-inverted) solid;
-  text-transform: uppercase;
+  $width-without-widening-parent: 0;
+
+  width: $width-without-widening-parent;
+  min-width: 100%;
+  margin-top: 30px;
 }
 
 .map-container {
-  width: 95%;
-  max-width: $both-spot-columns-width;
+  @include card-surface;
+
+  width: calc(100% - 2 * #{$spot-card-margin});
   height: 500px;
-  border-radius: var(--msw-radius-surface);
   overflow: hidden;
   margin: auto;
+
+  @include small {
+    width: calc(100% - 2 * #{$spot-list-padding-small + $spot-card-margin});
+  }
+
+  .google-maps-consent-placeholder {
+    border: none;
+  }
+}
+
+.spot-category-switch {
+  width: 95%;
+  max-width: 360px;
+  margin: 24px auto 0;
 }

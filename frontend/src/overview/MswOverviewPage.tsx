@@ -165,17 +165,23 @@ export const MswOverviewPage = () => {
                     setSelectedFlowStatuses(statuses);
                 }}
             />
-            <div className="surfspots">
-                {isNotEmpty(riverSurfSpots) &&
-                    <SpotList title="Riversurf" spots={riverSurfSpots}
-                              areCountryFlagsShown={hasSpotsInSeveralCountries}
-                              isSavingNewOrderAllowed={areAllFlowStatusEnumsSelected}/>}
-                {isNotEmpty(bungeeSurfSpots) &&
-                    <SpotList title="Bungeesurf" spots={bungeeSurfSpots}
-                              areCountryFlagsShown={hasSpotsInSeveralCountries}
-                              isSavingNewOrderAllowed={areAllFlowStatusEnumsSelected}/>}
+            <div className="spots-and-map">
+                <div className="surfspots">
+                    {filteredSpots.length === 0 &&
+                        <p className="no-matching-spots-message" role="status">
+                            No spots match the selected filter.
+                        </p>}
+                    {isNotEmpty(riverSurfSpots) &&
+                        <SpotList title="Riversurf" spots={riverSurfSpots}
+                                  areCountryFlagsShown={hasSpotsInSeveralCountries}
+                                  isSavingNewOrderAllowed={areAllFlowStatusEnumsSelected}/>}
+                    {isNotEmpty(bungeeSurfSpots) &&
+                        <SpotList title="Bungeesurf" spots={bungeeSurfSpots}
+                                  areCountryFlagsShown={hasSpotsInSeveralCountries}
+                                  isSavingNewOrderAllowed={areAllFlowStatusEnumsSelected}/>}
+                </div>
+                <MswSpotMap riverSurfSpots={riverSurfSpots} bungeeSurfSpots={bungeeSurfSpots}/>
             </div>
-            <MswSpotMap riverSurfSpots={riverSurfSpots} bungeeSurfSpots={bungeeSurfSpots}/>
         </>;
     }
 }

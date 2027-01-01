@@ -7,8 +7,15 @@ $screen-medium-max: $screen-large-min - 1;
 $spot-column-width: 700px;
 $spot-column-gap: 40px;
 $spot-card-margin: 10px;
+$spot-list-padding-small: 5px;
 $min-touch-target-size: 44px;
 $both-spot-columns-width: 2 * $spot-column-width + $spot-column-gap - 2 * $spot-card-margin;
+
+@mixin card-surface {
+  background: var(--spot-bg);
+  border-radius: var(--msw-radius-surface);
+  box-shadow: 0 4px 20px rgba(var(--bg-inverted-rgb), 0.3);
+}
 
 @mixin not-small {
   @media screen and (min-width: ($screen-small-max + 1)) {

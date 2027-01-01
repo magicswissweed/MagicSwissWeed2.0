@@ -8,6 +8,18 @@
   flex-direction: column;
 }
 
+.spots-and-map {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  max-width: 100%;
+  margin: 0 auto;
+
+  @include small {
+    width: 100%;
+  }
+}
+
 .surfspots {
   column-gap: $spot-column-gap;
   margin: auto;
@@ -26,6 +38,15 @@
     flex-direction: column;
     width: 100%;
   }
+}
+
+.no-matching-spots-message {
+  width: $spot-column-width;
+  max-width: 100%;
+  margin: 0;
+  padding: 3rem $spot-card-margin;
+  color: var(--bs-secondary-color);
+  font-size: 1.25rem;
 }
 
 .no-spots-message-container {
@@ -62,8 +83,4 @@
       color: var(--bg-inverted);
     }
   }
-}
-
-.align-items-center {
-  text-transform: uppercase;
 }

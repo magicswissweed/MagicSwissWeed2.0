@@ -7,13 +7,12 @@ $card-min-height: 140px;
 $card-min-height-small: 116px;
 
 .spot {
+  @include card-surface;
+
   display: flex;
   min-height: $card-min-height;
   padding: 0;
   color: var(--bg-inverted);
-  background: var(--spot-bg);
-  border-radius: var(--msw-radius-surface);
-  box-shadow: 0 4px 20px rgba(var(--bg-inverted-rgb), 0.3);
 
   .miniGraph {
     font-size: 20px;
