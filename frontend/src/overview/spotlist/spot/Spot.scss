@@ -67,6 +67,12 @@ $card-min-height-small: 116px;
   min-width: 0;
 }
 
+.spot-country {
+  @include not-small {
+    display: block;
+  }
+}
+
 .spotContainer {
   flex: 1;
   display: flex;

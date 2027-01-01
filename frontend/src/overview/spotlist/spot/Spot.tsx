@@ -52,7 +52,9 @@ export const Spot = ({spot, isCountryFlagShown, dragHandleProps}: SpotProps) => 
                  onClick={openDetail}
                  onKeyDown={openDetailWithKeyboard}>
                 <div className="spot-title" ref={spotTitleRef}>
-                    {isCountryFlagShown && <><MswCountryFlag countryCode={spot.stationId.country}/>{" "}</>}
+                    {isCountryFlagShown &&
+                        <span className="spot-country"><MswCountryFlag countryCode={spot.stationId.country}/>{" "}</span>
+                    }
                     {spot.name}
                 </div>
                 <MswMeasurement spot={spot}/>
