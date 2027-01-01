@@ -1,5 +1,6 @@
-import React from "react";
+import React, {useEffect} from "react";
 import {useLoadScript} from "@react-google-maps/api";
+import {blockGoogleFonts} from "./blockGoogleFonts";
 import {useGoogleMapsConsent} from "./GoogleMapsConsentContext";
 import {MswGoogleMapsConsentPlaceholder} from "./MswGoogleMapsConsentPlaceholder";
 
@@ -14,9 +15,10 @@ export const MswGoogleMapsGate = ({children}: { children: React.ReactNode }) => 
 };
 
 const GoogleMapsScriptLoader = ({children}: { children: React.ReactNode }) => {
+    useEffect(blockGoogleFonts, []);
+
     const {isLoaded, loadError} = useLoadScript({
         googleMapsApiKey: process.env.REACT_APP_GOOGLE_MAPS_API_KEY!,
-        preventGoogleFontsLoading: true,
     });
 
     if (loadError) return <p>Error loading maps</p>;
