@@ -1,6 +1,7 @@
 import React, {useState} from "react";
-import {Alert, Button} from "react-bootstrap";
 import {DateTime} from "luxon";
+import {PiDownloadSimple} from "react-icons/pi";
+import {MswMenuButton} from "../../menu/MswMenuItem";
 import {useUserAuth} from "../UserAuthContext";
 
 const MILLIS_UNTIL_BROWSER_HAS_READ_FILE = 60_000;
@@ -36,15 +37,11 @@ export const MswDownloadUserData = () => {
     };
 
     return (
-        <div className='downloadUserData'>
-            {hasFailed &&
-                <Alert variant="danger">
-                    Your data could not be downloaded. Please try again later.
-                </Alert>
-            }
-            <Button variant='link' size='sm' onClick={handleDownload} disabled={isDownloading}>
-                {isDownloading ? "Downloading..." : "Download my data"}
-            </Button>
-        </div>
+        <MswMenuButton icon={PiDownloadSimple}
+                       label={isDownloading ? "Downloading..." : "Download my data"}
+                       description="Everything we store about you, as a file"
+                       errorMessage={hasFailed ? "Your data could not be downloaded. Please try again later." : undefined}
+                       onClick={handleDownload}
+                       isDisabled={isDownloading}/>
     );
 };

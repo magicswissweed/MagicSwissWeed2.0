@@ -2,9 +2,11 @@ import './MswProfileModal.scss';
 import React, {useState} from "react";
 import {Button} from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
-import {PiUser} from "react-icons/pi";
+import {PiSignOut, PiTrash, PiUser} from "react-icons/pi";
 import {useUserAuth} from "../UserAuthContext";
 import {MswIcon} from "../../icon/MswIcon";
+import {MswMenuButton} from "../../menu/MswMenuItem";
+import {MswMenuSection} from "../../menu/MswMenuSection";
 import {MswDeleteAccountModal} from "./MswDeleteAccountModal";
 import {MswDownloadUserData} from "./MswDownloadUserData";
 import {MswThemeSwitch} from "../../overview/theme/MswThemeSwitch";
@@ -41,26 +43,32 @@ export const MswProfileModal = () => {
                     <Modal.Title>User Profile</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    <div className='text-center profileModalActions'>
-                        {user?.email && (
-                            <div style={{marginBottom: '16px'}}>
-                                <p style={{margin: '0 0 8px 0', color: 'var(--bs-secondary-color)'}}>Email</p>
-                                <p style={{margin: '0', fontWeight: 'bold'}}>{user.email}</p>
+                    {user?.email &&
+                        <div className="profile-account">
+                            <span className="profile-avatar"><MswIcon icon={PiUser}/></span>
+                            <div className="profile-email">
+                                <div className="profile-email-label">Logged in as</div>
+                                {user.email}
                             </div>
-                        )}
-                        <MswThemeSwitch/>
-                        <Button className='logoutButton' variant='danger' onClick={logOut}>Log Out</Button>
-                        <MswDownloadUserData/>
-                        <div className='deleteAccountButton'>
-                            <Button variant='link' size='sm' onClick={handleSwitchToDeleteAccountModal}>
-                                Delete account
-                            </Button>
                         </div>
-                    </div>
+                    }
+                    <MswMenuSection title="Appearance">
+                        <MswThemeSwitch/>
+                    </MswMenuSection>
+                    <MswMenuSection title="Account">
+                        <div className="menu-list">
+                            <MswDownloadUserData/>
+                            <MswMenuButton icon={PiTrash}
+                                           label="Delete account"
+                                           onClick={handleSwitchToDeleteAccountModal}
+                                           isDangerous/>
+                        </div>
+                    </MswMenuSection>
                 </Modal.Body>
                 <Modal.Footer>
-                    <Button variant="msw-neutral" onClick={handleCloseProfileModal}>
-                        Close
+                    <Button variant="msw-neutral" className="logout-button" onClick={logOut}>
+                        <MswIcon icon={PiSignOut}/>
+                        Log Out
                     </Button>
                 </Modal.Footer>
             </Modal>

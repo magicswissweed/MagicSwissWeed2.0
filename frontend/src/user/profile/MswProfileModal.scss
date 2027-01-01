@@ -1,25 +1,41 @@
-@import "../../ReactiveMixins";
+.profile-account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 
-.profileModalActions {
-  @include small() {
+  .profile-avatar {
     display: flex;
-    flex-direction: column;
+    flex-shrink: 0;
     align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: rgba(var(--msw-blue-rgb), 0.18);
+    color: var(--msw-blue-text);
+    font-size: 24px;
+  }
+
+  .profile-email {
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-email-label {
+    color: var(--bs-secondary-color);
+    font-size: 0.8125rem;
+    font-weight: 400;
   }
 }
 
-.logoutButton {
-  margin-top: 10px;
-}
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 
-.downloadUserData {
-  margin-top: 20px;
-}
-
-.deleteAccountButton {
-  margin-top: 4px;
-
-  .btn-link {
-    color: var(--msw-danger-text);
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 }

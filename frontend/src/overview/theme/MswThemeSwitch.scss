@@ -1,16 +1,15 @@
 @import "../../ReactiveMixins";
 
 $theme-switch-padding: 4px;
+$theme-option-radius: calc(var(--msw-radius-control) - #{$theme-switch-padding});
 
 .theme-switch {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   width: 100%;
-  max-width: 330px;
-  margin: 0 auto;
   padding: $theme-switch-padding;
-  border-radius: 999px;
+  border-radius: var(--msw-radius-control);
   background-color: rgba(var(--bg-inverted-rgb), 0.08);
 
   .selected-marker {
@@ -19,7 +18,7 @@ $theme-switch-padding: 4px;
     bottom: $theme-switch-padding;
     left: $theme-switch-padding;
     width: calc((100% - 2 * #{$theme-switch-padding}) / 3);
-    border-radius: 999px;
+    border-radius: $theme-option-radius;
     background-color: var(--msw-blue);
     transition: transform 0.25s ease;
 
@@ -45,11 +44,12 @@ $theme-switch-padding: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 6px;
     min-height: $min-touch-target-size;
-    border-radius: 999px;
+    border-radius: $theme-option-radius;
     color: var(--bg-inverted);
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 600;
 
     svg {
       width: 18px;
@@ -58,8 +58,7 @@ $theme-switch-padding: 4px;
   }
 
   input:checked + .theme-option-content {
-    color: #000000;
-    font-weight: bold;
+    color: var(--msw-on-blue);
   }
 
   input:focus-visible + .theme-option-content {
