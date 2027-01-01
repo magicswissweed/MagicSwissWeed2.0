@@ -1,5 +1,7 @@
 @import "./ReactiveMixins";
 
+$space-above-rounded-screen-corners: 36px;
+
 @include small {
   .modal .modal-dialog {
     max-width: none;
@@ -15,6 +17,10 @@
 
     .modal-body {
       overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding-bottom: $space-above-rounded-screen-corners;
     }
   }
 }
