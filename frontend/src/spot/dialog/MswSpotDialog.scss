@@ -11,19 +11,6 @@ $dialog-icon-size: 24px;
   @include not-small {
     max-width: min(760px, calc(100vw - 40px));
   }
-
-  @include small {
-    max-width: none;
-    height: 100%;
-    margin: 0;
-
-    .modal-content {
-      height: 100%;
-      max-height: none;
-      border: none;
-      border-radius: 0;
-    }
-  }
 }
 
 .spot-detail-header {
