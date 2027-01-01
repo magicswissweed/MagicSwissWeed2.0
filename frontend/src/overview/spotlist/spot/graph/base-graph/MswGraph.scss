@@ -1,0 +1,5 @@
+// Plotly hides the x-axis labels next to the y-axis because of ticklabelposition: 'inside', although they do not
+// overlap: the x-axis labels are below the graph.
+.js-plotly-plot .xtick text {
+  display: inline !important;
+}
