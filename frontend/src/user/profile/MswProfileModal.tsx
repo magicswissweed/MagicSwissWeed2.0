@@ -18,7 +18,10 @@ export const MswProfileModal = () => {
     const handleCloseProfileModal = () => setShowProfileModal(false);
 
     const [showDeleteAccountModal, setShowDeleteAccountModal] = useState(false);
-    const handleCloseDeleteAccountModal = () => setShowDeleteAccountModal(false);
+    const handleReturnToProfileModal = () => {
+        setShowDeleteAccountModal(false);
+        handleShowProfileModal();
+    };
     const handleSwitchToDeleteAccountModal = () => {
         handleCloseProfileModal();
         setShowDeleteAccountModal(true);
@@ -72,7 +75,7 @@ export const MswProfileModal = () => {
                     </Button>
                 </Modal.Footer>
             </Modal>
-            <MswDeleteAccountModal isOpen={showDeleteAccountModal} closeModal={handleCloseDeleteAccountModal}/>
+            <MswDeleteAccountModal isOpen={showDeleteAccountModal} closeModal={handleReturnToProfileModal}/>
         </>
     );
 };
