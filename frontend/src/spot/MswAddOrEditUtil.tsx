@@ -23,10 +23,10 @@ export function MswAddOrEditSpotForm(handleCancelModal: (() => void) | undefined
 
     // If the selected measurement type isn't supported by the chosen station, snap to a supported one.
     useEffect(() => {
-        if (!supportedMeasurements.includes(measurementType)) {
-            setMeasurementType(measurementType ?? supportedMeasurements[0]);
+        if (selectedStation && !supportedMeasurements.includes(measurementType)) {
+            setMeasurementType(supportedMeasurements[0]);
         }
-    }, [supportedMeasurements, measurementType, setMeasurementType]);
+    }, [selectedStation, supportedMeasurements, measurementType, setMeasurementType]);
 
     // Validation effect for enabling/disabling submit button
     useEffect(() => {
