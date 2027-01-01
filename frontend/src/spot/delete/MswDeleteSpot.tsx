@@ -50,7 +50,7 @@ export const MswDeleteSpot = ({spot, onCancel, onDeleted}: MswDeleteSpotProps) =
             </div>}
         </Modal.Body>
         <Modal.Footer>
-            <Button variant="outline-dark" onClick={onCancel}>
+            <Button variant="msw-neutral" onClick={onCancel}>
                 Cancel
             </Button>
             <Button variant="danger" disabled={isDeleting} onClick={handleDelete}>

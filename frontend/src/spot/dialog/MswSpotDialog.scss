@@ -4,7 +4,7 @@ $dialog-icon-size: 24px;
 
 .dialog-error {
   flex: 1;
-  color: #dc3545;
+  color: var(--msw-danger-text);
 }
 
 .modal-dialog.spot-detail-modal {
