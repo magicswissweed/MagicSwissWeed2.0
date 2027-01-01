@@ -48,9 +48,28 @@
       }
     }
 
-    a, .btn-link {
+    a:not(.btn), .btn-link {
       color: white;
     }
 
+    .buy-me-a-coffee-button {
+      --bs-btn-color: white;
+      --bs-btn-border-color: white;
+      --bs-btn-hover-color: var(--msw-blue-dark);
+      --bs-btn-hover-bg: white;
+      --bs-btn-hover-border-color: white;
+      --bs-btn-active-color: var(--msw-blue-dark);
+      --bs-btn-active-bg: white;
+      --bs-btn-active-border-color: white;
+      --bs-btn-focus-box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      svg {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
   }
 }
