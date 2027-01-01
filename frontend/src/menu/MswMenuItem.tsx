@@ -5,24 +5,28 @@ import {PiArrowSquareOut, PiCaretRight} from "react-icons/pi";
 import {Link} from "react-router-dom";
 import {MswIcon} from "../icon/MswIcon";
 
-interface MenuItemContent {
+interface MenuItemInformation {
     icon: IconType;
     label: string;
     description?: string;
     errorMessage?: string;
 }
 
-interface MswMenuButtonProps extends MenuItemContent {
+interface MenuItemContentProps extends MenuItemInformation {
+    trailingIcon: IconType;
+}
+
+interface MswMenuButtonProps extends MenuItemInformation {
     onClick: () => void;
     isDisabled?: boolean;
     isDangerous?: boolean;
 }
 
-interface MswMenuExternalLinkProps extends MenuItemContent {
+interface MswMenuExternalLinkProps extends MenuItemInformation {
     href: string;
 }
 
-interface MswMenuPageLinkProps extends MenuItemContent {
+interface MswMenuPageLinkProps extends MenuItemInformation {
     to: string;
     onClick: () => void;
 }
@@ -32,24 +36,24 @@ export const MswMenuButton = ({onClick, isDisabled, isDangerous, ...content}: Ms
             className={`menu-item ${isDangerous ? 'dangerous' : ''}`}
             onClick={onClick}
             disabled={isDisabled}>
-        {getContent(content, PiCaretRight)}
+        <MenuItemContent {...content} trailingIcon={PiCaretRight}/>
     </button>
 );
 
 export const MswMenuExternalLink = ({href, ...content}: MswMenuExternalLinkProps) => (
     <a className="menu-item" href={href} target="_blank" rel="noreferrer">
-        {getContent(content, PiArrowSquareOut)}
+        <MenuItemContent {...content} trailingIcon={PiArrowSquareOut}/>
     </a>
 );
 
 export const MswMenuPageLink = ({to, onClick, ...content}: MswMenuPageLinkProps) => (
     <Link className="menu-item" to={to} onClick={onClick}>
-        {getContent(content, PiCaretRight)}
+        <MenuItemContent {...content} trailingIcon={PiCaretRight}/>
     </Link>
 );
 
-function getContent({icon, label, description, errorMessage}: MenuItemContent, trailingIcon: IconType) {
-    return <>
+export const MenuItemContent = ({icon, label, description, errorMessage, trailingIcon}: MenuItemContentProps) => (
+    <>
         <span className="menu-item-icon"><MswIcon icon={icon}/></span>
         <span className="menu-item-text">
             <span className="menu-item-label">{label}</span>
@@ -57,5 +61,5 @@ function getContent({icon, label, description, errorMessage}: MenuItemContent, t
             {errorMessage && <span className="menu-item-error" role="alert">{errorMessage}</span>}
         </span>
         <span className="menu-item-trailing-icon"><MswIcon icon={trailingIcon}/></span>
-    </>;
-}
+    </>
+);
