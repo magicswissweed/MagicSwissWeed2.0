@@ -26,6 +26,7 @@ export const MswThemeProvider = ({children}: { children: React.ReactNode }) => {
     // Apply theme to DOM and persist preference
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-bs-theme', theme);
         localStorage.setItem(STORAGE_KEY, preference);
         syncAndroidToolbarWithTheme();
     }, [preference, theme]);

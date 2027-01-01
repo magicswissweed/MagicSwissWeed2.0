@@ -95,7 +95,7 @@ const MswSignup = (props: MswSignUpProps) => {
                     <MswPrivacyHint action="signing up"/>
                 </Modal.Body>
                 <Modal.Footer>
-                    <Button variant="outline-dark" onClick={props.closeModal}>
+                    <Button variant="msw-neutral" onClick={props.closeModal}>
                         Cancel
                     </Button>
                     <Button variant="msw"

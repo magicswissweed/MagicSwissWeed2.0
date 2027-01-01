@@ -2,9 +2,9 @@ import "@fontsource/montserrat/400.css";
 import "@fontsource/montserrat/500.css";
 import "@fontsource/montserrat/600.css";
 import "@fontsource/montserrat/700.css";
-import "./index.scss"
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@firebase-oss/ui-styles/dist.min.css";
+import "./index.scss";
 import {FirebaseUIProvider} from "@firebase-oss/ui-react";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
 import ReactDOM from 'react-dom/client';

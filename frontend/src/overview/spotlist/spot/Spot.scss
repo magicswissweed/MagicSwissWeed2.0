@@ -1,6 +1,4 @@
 @import "../../../ReactiveMixins";
-@import "../../../index";
-@import "../../../theme";
 
 $card-icon-size: 20px;
 $card-min-height: 140px;
@@ -12,7 +10,7 @@ $card-min-height-small: 116px;
   padding: 0;
   color: var(--bg-inverted);
   background: var(--spot-bg);
-  border-radius: 20px;
+  border-radius: var(--msw-radius-surface);
   box-shadow: 0 4px 20px rgba(var(--bg-inverted-rgb), 0.3);
 
   .miniGraph {

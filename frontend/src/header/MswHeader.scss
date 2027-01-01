@@ -42,16 +42,8 @@
   @include small() {
     display: block;
     background-color: #f8ad4c;
-    border-radius: 5px;
+    border-radius: var(--msw-radius-control);
   }
-}
-
-.install-pwa-button {
-  margin: auto;
-  width: 70px;
-  font-size: medium;
-  border: 1px var(--bg-inverted) solid;
-  border-radius: 5px;
 }
 
 .loginOrLogoutContainer {

@@ -3,70 +3,95 @@
 
 body {
   font-family: 'Montserrat', 'Helvetica Neue', sans-serif;
-  background-color: var(--bg);
-  color: var(--bg-inverted);
 }
 
-a {
-  color: var(--msw-blue);
+.btn {
+  --bs-btn-padding-x: 1rem;
+  --bs-btn-padding-y: 0.5rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-focus-box-shadow: 0 0 0 0.2rem rgba(var(--msw-blue-rgb), 0.5);
+}
+
+.btn-sm {
+  --bs-btn-padding-x: 0.875rem;
+  --bs-btn-padding-y: 0.375rem;
 }
 
 .btn-msw {
-  background-color: var(--msw-blue);
-  color: white;
-
-  &:hover {
-    background-color: white;
-    color: var(--msw-blue);
-    border-color: var(--msw-blue);
-  }
+  --bs-btn-color: var(--msw-on-blue);
+  --bs-btn-bg: var(--msw-blue);
+  --bs-btn-hover-color: var(--msw-on-blue);
+  --bs-btn-hover-bg: var(--msw-blue-hover);
+  --bs-btn-active-color: var(--msw-on-blue);
+  --bs-btn-active-bg: var(--msw-blue-pressed);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--msw-on-blue);
+  --bs-btn-disabled-bg: var(--msw-blue);
+  --bs-btn-disabled-border-color: transparent;
 }
 
 .btn-msw-outline {
-  background-color: white;
-  color: var(--msw-blue);
-  border-color: var(--msw-blue);
-
-  &:hover {
-    background-color: var(--msw-blue);
-    color: white;
-  }
+  --bs-btn-color: var(--msw-blue-text);
+  --bs-btn-border-color: var(--msw-blue);
+  --bs-btn-hover-color: var(--msw-blue-text);
+  --bs-btn-hover-bg: rgba(var(--msw-blue-rgb), 0.12);
+  --bs-btn-hover-border-color: var(--msw-blue);
+  --bs-btn-active-color: var(--msw-blue-text);
+  --bs-btn-active-bg: rgba(var(--msw-blue-rgb), 0.12);
+  --bs-btn-active-border-color: var(--msw-blue);
 }
 
-.btn-danger {
-  &:hover {
-    background-color: white;
-    color: #dc3545;
-    border-color: #dc3545;
-  }
+.btn-msw-neutral {
+  --bs-btn-color: var(--bg-inverted);
+  --bs-btn-bg: rgba(var(--bg-inverted-rgb), 0.08);
+  --bs-btn-hover-color: var(--bg-inverted);
+  --bs-btn-hover-bg: rgba(var(--bg-inverted-rgb), 0.14);
+  --bs-btn-active-color: var(--bg-inverted);
+  --bs-btn-active-bg: rgba(var(--bg-inverted-rgb), 0.2);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--bg-inverted);
+  --bs-btn-disabled-bg: rgba(var(--bg-inverted-rgb), 0.08);
+  --bs-btn-disabled-border-color: transparent;
 }
 
 .btn-link {
-  color: var(--msw-blue);
+  --bs-btn-padding-x: 0.75rem;
+  --bs-btn-font-weight: 400;
 }
 
-input[type="radio"]:checked {
-  border-color: var(--msw-blue);
-  background-color: var(--msw-blue);
+.modal {
+  --bs-modal-padding: 1.25rem;
+  --bs-modal-header-padding: 1.25rem 1.25rem 0.5rem;
+  --bs-modal-header-border-width: 0;
+  --bs-modal-footer-border-width: 0;
 }
 
-#graph-toggle.form-check-input:checked {
-  background-color: var(--msw-blue);
+.modal-title {
+  font-weight: 600;
+}
+
+.form-check-input {
+  border-color: rgba(var(--bg-inverted-rgb), 0.4);
+}
+
+[data-bs-theme='dark'] .form-switch .form-check-input:not(:checked):not(:focus) {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255, 255, 255, 0.6%29'/%3e%3c/svg%3e");
+}
+
+.form-control:focus,
+.form-check-input:focus {
   border-color: var(--msw-blue);
+  box-shadow: 0 0 0 0.2rem rgba(var(--msw-blue-rgb), 0.25);
+}
+
+.form-check-input:checked {
+  border-color: var(--msw-blue);
+  background-color: var(--msw-blue);
 }
 
 // Styles for authentication modals (login, signup, forgot password)
 
 .auth-modal {
-  .form-control {
-    border-color: var(--msw-blue);
-  }
-
-  .form-control:focus {
-    border-color: var(--msw-blue);
-    box-shadow: 0 0 0 0.2rem rgba(59, 186, 232, 0.25);
-  }
-
   .auth-separator {
     display: flex;
     align-items: center;
@@ -77,11 +102,11 @@ input[type="radio"]:checked {
   .auth-separator::after {
     content: "";
     flex: 1;
-    border-top: 1px solid #d0d7de;
+    border-top: 1px solid var(--bs-border-color);
   }
 
   .auth-separator span {
-    color: #57606a;
+    color: var(--bs-secondary-color);
     font-weight: 500;
     text-transform: lowercase;
   }
@@ -90,50 +115,7 @@ input[type="radio"]:checked {
   .google-signin-button-container button {
     color: black;
     background-color: white;
-    border: 1px solid var(--msw-blue);
-    border-radius: 6px;
-  }
-}
-
-// Dark mode for Bootstrap modals. They render at the document body level (so
-// outside any app container) but still inside <html data-theme='dark'>, which
-// is why these overrides are scoped here rather than on a wrapping element.
-[data-theme='dark'] {
-  .modal-content {
-    background-color: var(--bg);
-    color: var(--bg-inverted);
-    border: 1px solid rgba(var(--bg-inverted-rgb), 0.4);
-  }
-
-  .modal-header,
-  .modal-footer {
-    border-color: rgba(var(--bg-inverted-rgb), 0.2);
-  }
-
-  // Bootstrap's close button is a dark "X" background image; invert it so it
-  // stays visible on the dark modal.
-  .btn-close {
-    filter: invert(1) grayscale(100%) brightness(200%);
-  }
-
-  .modal-content .form-control {
-    background-color: var(--bg);
-    color: var(--bg-inverted);
-
-    &::placeholder {
-      color: rgba(var(--bg-inverted-rgb), 0.5);
-    }
-  }
-
-  // "Cancel"/secondary buttons use the outline-dark variant, which is dark text
-  // on a dark background here — flip it to light.
-  .modal-content .btn-outline-dark {
-    color: var(--bg-inverted);
-    border-color: var(--bg-inverted);
-
-    &:hover {
-      color: var(--bg);
-      background-color: var(--bg-inverted);
-    }
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--msw-radius-control);
   }
 }

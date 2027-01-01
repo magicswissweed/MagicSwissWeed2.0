@@ -65,3 +65,17 @@ date, whenever a change
 
 New personal data also has to be added to the data export (`ApiUserDataExport` in `user.yaml`), which users can download
 in their profile as a complete copy of their data.
+
+## Design
+
+We use Bootstrap (`react-bootstrap`) and adapt it in two places, instead of overriding it in the components:
+
+- `src/theme.scss` defines the colors and the two corner radii as CSS variables, and sets Bootstrap's variables from
+  them. Use `--msw-radius-surface` for cards, modals and maps, and `--msw-radius-control` for buttons and inputs.
+- `src/index.scss` styles the Bootstrap components. It is loaded once in `index.tsx`, after Bootstrap. Don't import it
+  in other stylesheets.
+
+Use these button variants: `msw` for the main action, `msw-outline` for a second important action, `msw-neutral` for
+"Cancel" and "Close", `danger` for deleting and `link` for everything less important.
+
+White text on `--msw-blue` is hard to read. Use `--msw-on-blue` for text on blue, and `--msw-blue-text` for blue text.

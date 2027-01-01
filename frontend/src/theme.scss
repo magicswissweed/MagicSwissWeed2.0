@@ -5,6 +5,16 @@
   --bg-inverted-rgb: 0, 0, 0;
   --bg-inverted: #000000;
   --msw-blue: #3bbae8;
+  --msw-blue-rgb: 59, 186, 232;
+  --msw-blue-hover: #5cc8ee;
+  --msw-blue-pressed: #22a7d8;
+  --msw-on-blue: #06222e;
+  --msw-blue-dark: #0b7299;
+  --msw-blue-text: var(--msw-blue-dark);
+  --msw-blue-text-rgb: 11, 114, 153;
+  --msw-danger-text: #dc3545;
+  --msw-radius-surface: 20px;
+  --msw-radius-control: 12px;
   // Pull-to-refresh colors
   --ptr-text-color: #3bbae8;
   --ptr-icon-color: #3bbae8;
@@ -16,6 +26,24 @@
   --spot-bg: #101010;
   --bg-inverted-rgb: 255, 255, 255;
   --bg-inverted: #ffffff;
+  --msw-blue-text: var(--msw-blue);
+  --msw-blue-text-rgb: var(--msw-blue-rgb);
+  --msw-danger-text: #ea868f;
+}
+
+:root,
+[data-bs-theme='dark'] {
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--bg-inverted);
+  --bs-border-color: rgba(var(--bg-inverted-rgb), 0.2);
+  --bs-border-color-translucent: rgba(var(--bg-inverted-rgb), 0.2);
+  --bs-link-color: var(--msw-blue-text);
+  --bs-link-color-rgb: var(--msw-blue-text-rgb);
+  --bs-link-hover-color: var(--msw-blue-text);
+  --bs-link-hover-color-rgb: var(--msw-blue-text-rgb);
+  --bs-border-radius: var(--msw-radius-control);
+  --bs-border-radius-sm: var(--msw-radius-control);
+  --bs-border-radius-lg: var(--msw-radius-surface);
 }
 
 * {

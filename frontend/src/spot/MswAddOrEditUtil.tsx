@@ -246,7 +246,7 @@ export function MswAddOrEditSpotForm(handleCancelModal: (() => void) | undefined
         </Modal.Body>
         <Modal.Footer>
             {errorMessage && <div className="dialog-error" role="alert">{errorMessage}</div>}
-            <Button variant="outline-dark" onClick={handleCancelModal}>
+            <Button variant="msw-neutral" onClick={handleCancelModal}>
                 Cancel
             </Button>
             <Button disabled={isSubmitButtonDisabled} variant="msw" type="submit"

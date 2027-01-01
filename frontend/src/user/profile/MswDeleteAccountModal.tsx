@@ -51,7 +51,7 @@ export const MswDeleteAccountModal = (props: MswDeleteAccountModalProps) => {
                 <p className="mb-0">This cannot be undone.</p>
             </Modal.Body>
             <Modal.Footer>
-                <Button variant="outline-dark" onClick={handleClose} disabled={isDeleting}>
+                <Button variant="msw-neutral" onClick={handleClose} disabled={isDeleting}>
                     Cancel
                 </Button>
                 <Button variant="danger" onClick={handleDelete} disabled={isDeleting}>

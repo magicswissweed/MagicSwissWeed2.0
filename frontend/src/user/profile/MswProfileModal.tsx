@@ -44,7 +44,7 @@ export const MswProfileModal = () => {
                     <div className='text-center profileModalActions'>
                         {user?.email && (
                             <div style={{marginBottom: '16px'}}>
-                                <p style={{margin: '0 0 8px 0', color: '#666'}}>Email</p>
+                                <p style={{margin: '0 0 8px 0', color: 'var(--bs-secondary-color)'}}>Email</p>
                                 <p style={{margin: '0', fontWeight: 'bold'}}>{user.email}</p>
                             </div>
                         )}
@@ -59,7 +59,7 @@ export const MswProfileModal = () => {
                     </div>
                 </Modal.Body>
                 <Modal.Footer>
-                    <Button variant="outline-dark" onClick={handleCloseProfileModal}>
+                    <Button variant="msw-neutral" onClick={handleCloseProfileModal}>
                         Close
                     </Button>
                 </Modal.Footer>
