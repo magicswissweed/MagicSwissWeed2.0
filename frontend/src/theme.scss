@@ -47,6 +47,8 @@
   --bs-border-radius-lg: var(--msw-radius-surface);
 }
 
-* {
-  transition: background-color 0.2s ease, color 0.2s ease;
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
 }
