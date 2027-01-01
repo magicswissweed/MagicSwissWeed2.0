@@ -51,11 +51,9 @@ export const Spot = ({spot, isCountryFlagShown, dragHandleProps}: SpotProps) => 
                  aria-haspopup="dialog"
                  onClick={openDetail}
                  onKeyDown={openDetailWithKeyboard}>
-                <div className="spot-title" ref={spotTitleRef}>
-                    {isCountryFlagShown &&
-                        <span className="spot-country"><MswCountryFlag countryCode={spot.stationId.country}/>{" "}</span>
-                    }
-                    {spot.name}
+                <div className={`spot-title ${isCountryFlagShown ? 'with-country-flag' : ''}`} ref={spotTitleRef}>
+                    {isCountryFlagShown && <MswCountryFlag countryCode={spot.stationId.country}/>}
+                    <span>{spot.name}</span>
                 </div>
                 <MswMeasurement spot={spot}/>
                 <div className="miniGraph" style={{width: '100%', height: '100%'}}>

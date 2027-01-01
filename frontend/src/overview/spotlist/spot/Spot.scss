@@ -1,6 +1,8 @@
 @import "../../../ReactiveMixins";
 
 $card-icon-size: 20px;
+$country-flag-width: 28px;
+$country-flag-gap: 8px;
 $card-min-height: 140px;
 $card-min-height-small: 116px;
 
@@ -63,13 +65,17 @@ $card-min-height-small: 116px;
 }
 
 .spot-title {
+  display: flex;
   flex: 1;
+  align-items: center;
+  justify-content: safe center;
+  column-gap: $country-flag-gap;
   min-width: 0;
-}
 
-.spot-country {
-  @include not-small {
-    display: block;
+  &.with-country-flag {
+    @include not-small {
+      flex-basis: $country-flag-width + $country-flag-gap;
+    }
   }
 }
 
