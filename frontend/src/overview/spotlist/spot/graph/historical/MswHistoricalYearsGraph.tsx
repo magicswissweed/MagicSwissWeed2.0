@@ -29,6 +29,7 @@ export const MswHistoricalYearsGraph = (props: MswHistoricalYearsGraphProps) => 
 
     const uirevision = getUiRevision(props);
     const medianTimestamps = getTimestamps(props.historical.median);
+    const yearOfData = new Date(medianTimestamps[medianTimestamps.length - 1]).getFullYear();
     const clampHandlers = useTimeAxisClamp(
         medianTimestamps.length ? Date.parse(medianTimestamps[0]) : undefined,
         medianTimestamps.length ? Date.parse(medianTimestamps[medianTimestamps.length - 1]) : undefined);
@@ -49,13 +50,7 @@ export const MswHistoricalYearsGraph = (props: MswHistoricalYearsGraphProps) => 
             xaxis: {
                 ...baseLayout.xaxis,
                 // Show month labels in the middle of each month
-                tickvals: Array.from({length: 12}, (_, i) => {
-                    const date = new Date();
-                    date.setMonth(i);
-                    date.setDate(15); // Middle of month
-                    date.setHours(12, 0, 0, 0);
-                    return date.getTime();
-                }),
+                tickvals: Array.from({length: 12}, (_, month) => new Date(yearOfData, month, 15, 12).getTime()),
                 // Format labels as month abbreviations
                 ticktext: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 
@@ -67,13 +62,7 @@ export const MswHistoricalYearsGraph = (props: MswHistoricalYearsGraphProps) => 
             shapes: [
                 ...(baseLayout.shapes || []),
                 // Vertical lines at month boundaries (1st of each month)
-                ...Array.from({length: 11}, (_, i) => {
-                    const date = new Date();
-                    date.setMonth(i + 1);
-                    date.setDate(1);
-                    date.setHours(0, 0, 0, 0);
-                    return date.getTime();
-                }).map(timestamp => ({
+                ...Array.from({length: 11}, (_, i) => new Date(yearOfData, i + 1, 1).getTime()).map(timestamp => ({
                     type: 'line' as const,
                     x0: timestamp,
                     x1: timestamp,
@@ -90,6 +79,7 @@ export const MswHistoricalYearsGraph = (props: MswHistoricalYearsGraphProps) => 
         }
     }, [
         getTimestamps(props.historical.median),
+        yearOfData,
         props.acceptableRange?.min,
         props.acceptableRange?.max,
         theme,
