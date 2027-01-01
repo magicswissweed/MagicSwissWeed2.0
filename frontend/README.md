@@ -78,4 +78,6 @@ We use Bootstrap (`react-bootstrap`) and adapt it in two places, instead of over
 Use these button variants: `msw` for the main action, `msw-outline` for a second important action, `msw-neutral` for
 "Cancel" and "Close", `danger` for deleting and `link` for everything less important.
 
+Lists of links and actions in modals, as in the profile and in "About", use the components in `src/menu/`.
+
 White text on `--msw-blue` is hard to read. Use `--msw-on-blue` for text on blue, and `--msw-blue-text` for blue text.

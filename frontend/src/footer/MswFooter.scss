@@ -2,74 +2,52 @@
 
 .Footer {
   margin-top: 30px;
-  padding: 1.25rem;
-  color: white;
-  background-color: var(--msw-blue);
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--bs-border-color);
 
-  .Footer_list {
-    list-style: none;
-    padding: 0;
-    width: calc(100% - 4rem);
+  .footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     max-width: $both-spot-columns-width;
     margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
 
     @include small {
-      flex-direction: column;
+      flex-direction: column-reverse;
+      gap: 0.25rem;
     }
+  }
 
-    @include medium {
-      flex-direction: column;
-    }
+  .footer-links {
+    display: flex;
+    gap: 1.75rem;
 
-    li {
-      margin: 1rem;
-      min-width: 11rem;
-
-      @include small {
-        margin: 5px;
-      }
-
-      @include medium {
-        margin: 5px;
-      }
-
-      @include large {
-        margin: 1rem 0;
-        min-width: auto;
-      }
-    }
-
-    .btn-link {
-      @include large {
-        padding-inline: 0;
-      }
-    }
-
-    a:not(.btn), .btn-link {
-      color: white;
-    }
-
-    .buy-me-a-coffee-button {
-      --bs-btn-color: white;
-      --bs-btn-border-color: white;
-      --bs-btn-hover-color: var(--msw-blue-dark);
-      --bs-btn-hover-bg: white;
-      --bs-btn-hover-border-color: white;
-      --bs-btn-active-color: var(--msw-blue-dark);
-      --bs-btn-active-bg: white;
-      --bs-btn-active-border-color: white;
-      --bs-btn-focus-box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.5);
-      display: inline-flex;
+    a, button {
+      display: flex;
       align-items: center;
-      gap: 0.5rem;
+      min-height: $min-touch-target-size;
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--bs-secondary-color);
+      font-weight: 500;
+      text-decoration: none;
 
-      svg {
-        width: 1.5rem;
-        height: 1.5rem;
+      &:hover {
+        color: var(--bg-inverted);
+        text-decoration: underline;
       }
+    }
+  }
+
+  .buy-me-a-coffee-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
     }
   }
 }
