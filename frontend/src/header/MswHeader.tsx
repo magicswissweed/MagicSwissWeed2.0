@@ -1,14 +1,16 @@
 import './MswHeader.scss'
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Button} from 'react-bootstrap';
 import {useUserAuth} from '../user/UserAuthContext';
 import {MswAddSpot} from "../spot/add/MswAddSpot";
 import {MswLoginModal} from "../user/login/MswLoginModal";
 import MswSignUpModal from "../user/signup/MswSignUp";
 import {MswForgotPassword} from "../user/forgot-password/MswForgotPassword";
+import {MswInstallHint} from "./MswInstallHint";
 import {MswProfileModal} from "../user/profile/MswProfileModal";
 import {useAuthModal} from '../user/AuthModalContext';
 import '@khmyznikov/pwa-install';
+import type {PWAInstallElement} from '@khmyznikov/pwa-install';
 import {usePwaInstalled} from "../utils/isPwaInstalled";
 import {subscribeToPushNotifications} from "../subscribeToPushNotifications";
 
@@ -25,6 +27,21 @@ export const MswHeader = () => {
     } = useAuthModal();
     const isPwaInstalled = usePwaInstalled();
     const [shouldShowPwaInstallBrowserPopup, setShouldShowPwaInstallBrowserPopup] = useState<boolean>(false);
+
+    const pwaInstallElement = useRef<PWAInstallElement>(null);
+
+    const showPwaInstallDialogEvenIfDismissedBefore = () => pwaInstallElement.current?.showDialog();
+
+    const handleInstall = () => {
+        setShouldShowPwaInstallBrowserPopup(true);
+        showPwaInstallDialogEvenIfDismissedBefore();
+    };
+
+    useEffect(() => {
+        if (shouldShowPwaInstallBrowserPopup) {
+            showPwaInstallDialogEvenIfDismissedBefore();
+        }
+    }, [shouldShowPwaInstallBrowserPopup]);
 
     let loginOrLogout: React.JSX.Element;
 
@@ -66,20 +83,11 @@ export const MswHeader = () => {
             <div className="title">
                 <h1>MagicSwissWeed</h1>
                 <p>Know when the rivers flow</p>
-                {!isPwaInstalled && token &&
-                    <div className='info-box'>
-                        <p>
-                            ! Install this site as an app to get notifications on your mobile device !
-                        </p>
-                        <Button variant='dark' size='sm' onClick={() => setShouldShowPwaInstallBrowserPopup(true)}>
-                            Install
-                        </Button>
-                    </div>
-                }
                 {shouldShowPwaInstallBrowserPopup && (
                     <div>
                         {/* PWA Install Element - automatically shows install button when available */}
                         <pwa-install
+                            ref={pwaInstallElement}
                             manifest-url="/manifest.json"
                             name="MagicSwissWeed"
                             description="Know when the rivers flow."
@@ -89,6 +97,8 @@ export const MswHeader = () => {
                     </div>
                 )}
             </div>
+            {!isPwaInstalled && token &&
+                <MswInstallHint onInstall={handleInstall}/>}
         </header>
     </>;
 }

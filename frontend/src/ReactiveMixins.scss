@@ -17,6 +17,19 @@ $both-spot-columns-width: 2 * $spot-column-width + $spot-column-gap - 2 * $spot-
   box-shadow: 0 4px 20px rgba(var(--bg-inverted-rgb), 0.3);
 }
 
+@mixin icon-badge($size) {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background-color: rgba(var(--msw-blue-rgb), 0.18);
+  color: var(--msw-blue-text);
+  font-size: $size * 0.5;
+}
+
 @mixin not-small {
   @media screen and (min-width: ($screen-small-max + 1)) {
     @content;

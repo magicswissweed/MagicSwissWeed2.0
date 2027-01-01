@@ -1,0 +1,40 @@
+@import "../ReactiveMixins";
+
+.install-hint {
+  display: none;
+
+  @include small {
+    @include card-surface;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px ($spot-list-padding-small + $spot-card-margin) 20px;
+    padding: 14px;
+    color: var(--bg-inverted);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  .install-hint-icon {
+    @include icon-badge(44px);
+  }
+
+  .install-hint-text {
+    flex: 1;
+    min-width: 0;
+    color: var(--bs-secondary-color);
+  }
+
+  .install-hint-title {
+    color: var(--bg-inverted);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .btn {
+    flex-shrink: 0;
+    min-height: $min-touch-target-size;
+  }
+}

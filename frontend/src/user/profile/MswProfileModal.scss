@@ -1,19 +1,12 @@
+@import "../../ReactiveMixins";
+
 .profile-account {
   display: flex;
   align-items: center;
   gap: 14px;
 
   .profile-avatar {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background-color: rgba(var(--msw-blue-rgb), 0.18);
-    color: var(--msw-blue-text);
-    font-size: 24px;
+    @include icon-badge(48px);
   }
 
   .profile-email {
