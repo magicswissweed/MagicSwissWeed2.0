@@ -21,12 +21,10 @@ class SpotsService {
         // Defined here is the order in which our api-calls are executed.
         // First load the most relevant info (fast)
         // -> then load additional infos (less important) -> shown to user as soon as it's loaded.
-        new SpotsApi(config).getSpots()
-            .then(this.writeSpotsToState)
-            .then(() =>
-                new HistoricalApi(config).getHistoricalData()
-                    .then(this.addHistoricalDataToState.bind(this))
-            )
+        const spots = await new SpotsApi(config).getSpots();
+        this.writeSpotsToState(spots);
+        new HistoricalApi(config).getHistoricalData()
+            .then(this.addHistoricalDataToState.bind(this));
     }
 
     deleteSpot(id: string): void {
@@ -35,12 +33,15 @@ class SpotsService {
     }
 
     updateNotes(id: string, notes: string): void {
-        this.spots = this.spots.map((spot) => {
-            if (spot.id !== id) return spot;
-            spot.notes = notes;
-            return spot;
-        });
+        this.spots = this.spots.map((spot) => spot.id === id ? {...spot, notes} : spot);
         this.notifySubscribers();
+    }
+
+    reorder(reorderedSpots: Array<SpotModel>): void {
+        const reorderedIds = new Set(reorderedSpots.map((spot) => spot.id));
+        const remainingReorderedSpots = [...reorderedSpots];
+        this.setSpots(this.spots.map((spot) =>
+            reorderedIds.has(spot.id) ? remainingReorderedSpots.shift()! : spot));
     }
 
     subscribe(callback: SubscriberCallback): void {
@@ -70,6 +71,7 @@ class SpotsService {
                     s.station,
                     currentSample,
                     currentTemperature,
+                    DateTimeConverter.utcApiSamplesToLocalTime(s.currentSamples),
                     getFlowColorEnumFromFlowStatus(s.flowStatusEnum),
                     undefined,
                     s.withNotification,

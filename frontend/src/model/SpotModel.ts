@@ -20,6 +20,7 @@ export class SpotModel {
     station: ApiStation;
     currentSample: ApiSample | undefined;
     currentTemperature: ApiSample | undefined;
+    currentSamples: Array<ApiSample>;
     flowStatus: FlowColorEnum;
     historical: ApiHistoricalYears | undefined;
     withNotification: boolean;
@@ -38,6 +39,7 @@ export class SpotModel {
         station: ApiStation,
         currentSample: ApiSample | undefined,
         currentTemperature: ApiSample | undefined,
+        currentSamples: Array<ApiSample>,
         flowStatus: FlowColorEnum,
         historical: ApiHistoricalYears | undefined,
         withNotification: boolean,
@@ -54,6 +56,7 @@ export class SpotModel {
         this.station = station;
         this.currentSample = currentSample;
         this.currentTemperature = currentTemperature;
+        this.currentSamples = currentSamples;
         this.flowStatus = flowStatus
         this.historical = historical;
         this.withNotification = withNotification;

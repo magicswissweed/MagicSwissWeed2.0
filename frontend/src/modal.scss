@@ -1,0 +1,26 @@
+@import "./ReactiveMixins";
+
+$space-above-rounded-screen-corners: 36px;
+
+@include small {
+  .modal .modal-dialog {
+    max-width: none;
+    height: 100%;
+    margin: 0;
+
+    .modal-content {
+      height: 100%;
+      max-height: none;
+      border: none;
+      border-radius: 0;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding-bottom: $space-above-rounded-screen-corners;
+    }
+  }
+}

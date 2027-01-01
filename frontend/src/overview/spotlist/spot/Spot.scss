@@ -3,12 +3,12 @@
 @import "../../../theme";
 
 $card-icon-size: 20px;
-$card-icon-row-height: 35px;
-$card-icon-row-height-small: 29px;
+$card-min-height: 140px;
+$card-min-height-small: 116px;
 
 .spot {
   display: flex;
-  flex-direction: column;
+  min-height: $card-min-height;
   padding: 0;
   color: var(--bg-inverted);
   background: var(--spot-bg);
@@ -27,6 +27,8 @@ $card-icon-row-height-small: 29px;
   }
 
   @include small {
+    min-height: $card-min-height-small;
+
     .miniGraph {
       display: none;
     }
@@ -54,11 +56,6 @@ $card-icon-row-height-small: 29px;
   border: none !important;
   border-radius: 0;
   min-width: $min-touch-target-size;
-  min-height: $card-icon-row-height;
-
-  @include small {
-    min-height: $card-icon-row-height-small;
-  }
 
   svg {
     width: $card-icon-size;
@@ -67,67 +64,9 @@ $card-icon-row-height-small: 29px;
   }
 }
 
-.spot > .spot-summary button.collapsible-icon {
-  transition: all 1s;
-  align-self: center;
-  width: 100%;
-}
-
-.spot.open .spot-summary button.collapsible-icon {
-  transform: rotate(180deg);
-}
-
-.collapsibleContent {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 10px;
-  height: 400px;
-
-  @include small() {
-    height: 200px;
-  }
-
-  .timestamps {
-    display: flex;
-    flex-direction: row;
-
-    .forecast-timestamp {
-      flex: min-content;
-      font-size: 70%;
-    }
-
-    .sample-timestamp {
-      flex: min-content;
-      font-size: 70%;
-    }
-  }
-}
-
-.spot-summary {
-  display: flex;
-  width: 100%;
-}
-
-.spot-title > a {
-  flex: 1;
-  text-overflow: ellipsis;
-  color: var(--bg-inverted);
-  text-decoration: none;
-  text-transform: uppercase;
-  font-size: 85%;
-}
-
 .spot-title {
   flex: 1;
   min-width: 0;
-}
-
-.spot-summary a:hover {
-  text-decoration: underline;
-}
-
-.spot.open .spot-summary .measurements {
-  flex-direction: row;
 }
 
 .spotContainer {
@@ -137,7 +76,15 @@ $card-icon-row-height-small: 29px;
   justify-content: center;
   font-size: 130%;
   font-weight: bold;
-  margin: 20px 0;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 20px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid var(--msw-blue);
+    outline-offset: -3px;
+  }
 
   @include small() {
     flex-direction: column;
@@ -145,29 +92,7 @@ $card-icon-row-height-small: 29px;
   }
 }
 
-.lastFewdays-graph-container {
-  width: 100px;
-}
-
-.spot-notes {
-  width: calc(100% - 20px);
-  margin: 0 10px 10px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(var(--bg-inverted-rgb), 0.3);
-  background: transparent;
-  color: var(--bg-inverted);
-  font-size: 85%;
-  resize: vertical;
-  min-height: 60px;
-  font-family: inherit;
-
-  &::placeholder {
-    color: rgba(var(--bg-inverted-rgb), 0.4);
-  }
-
-  &:focus {
-    outline: none;
-    border-color: rgba(var(--bg-inverted-rgb), 0.7);
-  }
+.icons-container + .spotContainer {
+  padding-left: 0;
+  padding-right: $min-touch-target-size;
 }

@@ -5,6 +5,7 @@
  */
 package com.aa.msw.gen.api;
 
+import com.aa.msw.gen.api.ApiMeasurementType;
 import com.aa.msw.gen.api.ApiSample;
 import java.util.UUID;
 import io.swagger.v3.oas.annotations.ExternalDocumentation;
@@ -33,7 +34,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-29T16:23:38.178660+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-30T12:01:24.693103+01:00[Europe/Zurich]", comments = "Generator version: 7.5.0")
 @Validated
 @Tag(name = "sample", description = "the sample API")
 public interface SampleApi {
@@ -46,7 +47,8 @@ public interface SampleApi {
      * GET /api/v1/sample/lastFewDays/{spotId} : Get Samples from last Few Days for a public spot or a spot of the logged-in user.
      *
      * @param spotId The id of the spot to get the samples for. (required)
-     * @return Returns the Samples from the last Few Days for the spot. (status code 200)
+     * @param measurementType The measurement type of the samples. Defaults to the main measurement type of the spot. (optional)
+     * @return Returns the Samples from the last Few Days for the spot. Empty if there are none. (status code 200)
      *         or The spot does not exist or is a private spot of another user. (status code 404)
      */
     @Operation(
@@ -54,7 +56,7 @@ public interface SampleApi {
         summary = "Get Samples from last Few Days for a public spot or a spot of the logged-in user.",
         tags = { "sample" },
         responses = {
-            @ApiResponse(responseCode = "200", description = "Returns the Samples from the last Few Days for the spot.", content = {
+            @ApiResponse(responseCode = "200", description = "Returns the Samples from the last Few Days for the spot. Empty if there are none.", content = {
                 @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ApiSample.class)))
             }),
             @ApiResponse(responseCode = "404", description = "The spot does not exist or is a private spot of another user.")
@@ -67,7 +69,8 @@ public interface SampleApi {
     )
     
     default ResponseEntity<List<ApiSample>> getLastFewDaysSamples(
-        @Parameter(name = "spotId", description = "The id of the spot to get the samples for.", required = true, in = ParameterIn.PATH) @PathVariable("spotId") UUID spotId
+        @Parameter(name = "spotId", description = "The id of the spot to get the samples for.", required = true, in = ParameterIn.PATH) @PathVariable("spotId") UUID spotId,
+        @Parameter(name = "measurementType", description = "The measurement type of the samples. Defaults to the main measurement type of the spot.", in = ParameterIn.QUERY) @Valid @RequestParam(value = "measurementType", required = false) ApiMeasurementType measurementType
     ) {
         getRequest().ifPresent(request -> {
             for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {

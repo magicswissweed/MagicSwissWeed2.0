@@ -1,8 +1,8 @@
 import './MswMeasurement.scss'
 import {Component} from 'react';
+import {ApiMeasurementType} from "../../../../gen/msw-api-ts";
 import {SpotModel} from "../../../../model/SpotModel";
-import {formatValue} from "../../../../utils/formatValue";
-import {measurementUnit} from "../../../../helper/ApiMeasurementTypeHelper";
+import {formatMeasurement, measurementUnit} from "../../../../helper/ApiMeasurementTypeHelper";
 
 interface MeasurementsProps {
     spot: SpotModel
@@ -13,16 +13,14 @@ export class MswMeasurement extends Component<MeasurementsProps> {
     render() {
         if (!this.props.spot.currentSample) {
             return <>
-                <div className="measurements pending"
-                     tabIndex={0}>
+                <div className="measurements pending">
                     <div className="pending-message">Data is being fetched...</div>
                 </div>
             </>;
         }
 
         return <>
-            <div className="measurements"
-                 tabIndex={0}>
+            <div className="measurements">
                 <div className="measurement_row meas flow">
                     {this.getMeasurement(this.props.spot.currentSample.value)}
                 </div>
@@ -38,7 +36,7 @@ export class MswMeasurement extends Component<MeasurementsProps> {
 
     private getMeasurement(value: number) {
         return <>
-            <div className={this.props.spot.flowStatus}>{formatValue(value)}</div>
+            <div className={this.props.spot.flowStatus}>{formatMeasurement(this.props.spot.measurementType, value)}</div>
             <div className="unit">
                 {measurementUnit(this.props.spot.measurementType)}
             </div>
@@ -47,8 +45,8 @@ export class MswMeasurement extends Component<MeasurementsProps> {
 
     private getTemp(temp: number) {
         return <>
-            <div>{temp.toFixed(1)}</div>
-            <div className="unit">°C</div>
+            <div>{formatMeasurement(ApiMeasurementType.Temperature, temp)}</div>
+            <div className="unit">{measurementUnit(ApiMeasurementType.Temperature)}</div>
         </>;
     }
 }

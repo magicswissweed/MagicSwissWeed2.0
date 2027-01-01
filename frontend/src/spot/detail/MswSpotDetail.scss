@@ -1,0 +1,253 @@
+@import "../../ReactiveMixins";
+
+$graph-side-margin: 12px; // same as in getCommonPlotlyLayout, aligns the plot area with the text
+$muted-color: rgba(var(--bg-inverted-rgb), 0.65);
+$separator: 1px solid rgba(var(--bg-inverted-rgb), 0.15);
+
+.spot-detail {
+  padding: 0 8px 12px;
+
+  @include small {
+    padding: 0 0 24px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .station-name {
+    margin-bottom: 18px;
+    color: $muted-color;
+    font-size: 14px;
+
+    a {
+      margin: -12px 0;
+      padding: 12px 0;
+      color: inherit;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: var(--bg-inverted);
+      }
+    }
+
+    svg {
+      margin-left: 6px;
+      font-size: 16px;
+      vertical-align: text-bottom;
+    }
+  }
+
+  section {
+    margin-top: 36px;
+  }
+
+  .current-measurements + section {
+    margin-top: 24px;
+  }
+}
+
+.current-measurements {
+  display: flex;
+
+  &.selectable {
+    gap: 24px;
+    border-bottom: $separator;
+
+    @include small {
+      gap: 12px;
+    }
+  }
+}
+
+.current-measurement {
+  display: flex;
+  flex: 0 1 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0 0 12px;
+  border: none;
+  background: none;
+  color: $muted-color;
+  text-align: left;
+
+  @include small {
+    flex: 1 1 auto;
+  }
+
+  .measurement-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @include small {
+      gap: 4px;
+      font-size: 13px;
+    }
+  }
+
+  .measurement-value {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 44px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    @include small {
+      gap: 4px;
+      font-size: clamp(24px, 8vw, 34px);
+    }
+  }
+
+  .measurement-unit {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0;
+
+    @include small {
+      font-size: 13px;
+    }
+  }
+
+  &:not(button),
+  &[aria-pressed='true'] {
+    color: var(--bg-inverted);
+  }
+
+  &[aria-pressed='true'] {
+    margin-bottom: -1px;
+    border-bottom: 3px solid var(--msw-blue);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--msw-blue);
+    outline-offset: 4px;
+  }
+}
+
+.graph-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 20px;
+  margin-bottom: 12px;
+
+  p {
+    color: $muted-color;
+    font-size: 14px;
+  }
+}
+
+.graph {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 (-$graph-side-margin);
+  touch-action: pan-y;
+
+  &.recent {
+    height: 270px;
+
+    @include small {
+      height: 280px;
+    }
+  }
+
+  &.year {
+    height: 210px;
+
+    @include small {
+      height: 230px;
+    }
+  }
+}
+
+.zoom-hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.2s;
+
+  &.visible {
+    opacity: 1;
+  }
+}
+
+.graph-message {
+  color: $muted-color;
+  text-align: center;
+
+  .btn {
+    margin-top: 12px;
+  }
+}
+
+.spot-detail .notes-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+
+  span {
+    color: $muted-color;
+    font-size: 14px;
+  }
+}
+
+.spot-detail textarea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid rgba(var(--bg-inverted-rgb), 0.3);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--bg-inverted);
+  font-size: 16px;
+  resize: vertical;
+
+  &::placeholder {
+    color: rgba(var(--bg-inverted-rgb), 0.5);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--msw-blue);
+  }
+}
+
+.notes-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  color: #dc3545;
+}

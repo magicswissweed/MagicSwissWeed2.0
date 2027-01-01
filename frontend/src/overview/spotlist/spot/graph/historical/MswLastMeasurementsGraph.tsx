@@ -5,36 +5,32 @@ import {
     getPlotlyConfig,
     getTicksAt,
     getTimestamps,
+    getUiRevision,
+    getYAxisRange,
     MswGraphProps,
     ONE_WEEK,
     plotColors,
     useTimeAxisClamp
 } from "../base-graph/MswGraph";
-import {MswLoader} from "../../../../../loader/MswLoader";
 import Plot from 'react-plotly.js';
 import {useTheme} from "../../../../../theme/MswThemeContext";
 import {useMemo} from "react";
 import {ApiSample} from "../../../../../gen/msw-api-ts";
 
 interface MswLastMeasurementsGraphProps extends MswGraphProps {
-    lastFewDays: Array<ApiSample> | undefined;
-    loaded: boolean;
+    currentSample: ApiSample | undefined;
+    lastFewDays: Array<ApiSample>;
 }
 
 export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) => {
     const {theme} = useTheme();
-    const {lastFewDays, loaded} = props;
+    const {currentSample, acceptableRange, lastFewDays} = props;
 
-    const lineData = loaded && lastFewDays ?
-        [
-            ...lastFewDays,
-            ...(props.spot.currentSample
-                ? [{timestamp: props.spot.currentSample.timestamp, value: props.spot.currentSample.value}]
-                : [])
-        ] :
-        [];
+    const latestTimestamp = lastFewDays[lastFewDays.length - 1]?.timestamp;
+    const isCurrentSampleNewer = currentSample && (!latestTimestamp || currentSample.timestamp > latestTimestamp);
+    const lineData = isCurrentSampleNewer ? [...lastFewDays, currentSample] : lastFewDays;
 
-    // All available data (~8 days) is kept so the user can pan back, but the
+    // All available data (30 days) is kept so the user can pan back, but the
     // default view shows the most recent 7 days.
     const sortedTimestamps = getTimestamps(lineData);
     const lastMs = sortedTimestamps.length
@@ -45,7 +41,7 @@ export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) =
     let midDayTicks = getTicksAt(12, sortedTimestamps);
     let startOfDayTicks = getTicksAt(0, sortedTimestamps);
 
-    const uirevision = `${props.spot.stationId.externalId}-${props.spot.measurementType}`;
+    const uirevision = getUiRevision(props);
     const clampHandlers = useTimeAxisClamp(
         sortedTimestamps.length ? Date.parse(sortedTimestamps[0]) : undefined,
         lastMs,
@@ -54,8 +50,7 @@ export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) =
         const baseLayout = getCommonPlotlyLayout(
             props.isMini,
             sortedTimestamps,
-            props.spot.minValue,
-            props.spot.maxValue,
+            acceptableRange,
             false,
             theme,
             uirevision);
@@ -74,6 +69,10 @@ export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) =
                         const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
                         return weekdays[date.getDay()];
                     }),
+            },
+            yaxis: {
+                ...baseLayout.yaxis,
+                range: getYAxisRange(lineData, acceptableRange),
             },
             shapes: [
                 ...(baseLayout.shapes || []),
@@ -99,25 +98,21 @@ export const MswLastMeasurementsGraph = (props: MswLastMeasurementsGraphProps) =
         };
     }, [
         props.isMini,
-        props.spot.minValue,
-        props.spot.maxValue,
+        acceptableRange?.min,
+        acceptableRange?.max,
         lineData,
         theme,
         uirevision
     ]);
 
-    if (loaded) {
-        if (!lineData || lineData.length === 0) {
-            return <div>Detailed Graph not possible at the moment...</div>
-        }
-    } else {
-        return <MswLoader/>
+    if (lineData.length === 0) {
+        return <div>Detailed Graph not possible at the moment...</div>
     }
 
     return (
         <Plot
             data={[
-                createTrace(lineData, !props.isMini, props.isMini, plotColors.measured, 'Measured', props.spot.measurementType)
+                createTrace(lineData, !props.isMini, props.isMini, plotColors.measured, 'Measured', props.measurementType)
             ]}
             layout={layout}
             style={{width: '100%', height: '100%'}}

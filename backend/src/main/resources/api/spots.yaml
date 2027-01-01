@@ -172,12 +172,17 @@ components:
       allOf:
         - $ref: '#/components/schemas/ApiSpot'
         - type: object
-          required: [ flowStatusEnum, dataPending ]
+          required: [ currentSamples, flowStatusEnum, dataPending ]
           properties:
             currentSample:
               $ref: 'shared.yaml#/components/schemas/ApiSample'
             currentTemperature:
               $ref: 'shared.yaml#/components/schemas/ApiSample'
+            currentSamples:
+              type: array
+              description: The current sample of every measurement type available at the spot's station, including the main measurement type of the spot.
+              items:
+                $ref: 'shared.yaml#/components/schemas/ApiSample'
             flowStatusEnum:
               $ref: '#/components/schemas/ApiFlowStatusEnum'
             dataPending:

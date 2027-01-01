@@ -51,10 +51,10 @@ public class SampleApiService {
         return mapped;
     }
 
-    public Optional<List<ApiSample>> getLastFewDaysSamples(SpotId spotId) {
+    public Optional<List<ApiSample>> getLastFewDaysSamples(SpotId spotId, Optional<ApiMeasurementType> requestedMeasurementType) {
         return spotDao.find(spotId)
                 .filter(this::isVisibleForCurrentUser)
-                .map(this::getLastFewDaysSamples);
+                .map(spot -> getLastFewDaysSamples(spot.stationId(), requestedMeasurementType.orElse(spot.measurementType())));
     }
 
     private boolean isVisibleForCurrentUser(Spot spot) {
@@ -66,8 +66,8 @@ public class SampleApiService {
         return isLoggedIn && userToSpotDao.userHasSpot(spot.spotId());
     }
 
-    private List<ApiSample> getLastFewDaysSamples(Spot spot) {
-        return sampleDao.getSamplesOfLastNDays(spot.stationId(), spot.measurementType(), LAST_FEW_DAYS_WINDOW)
+    private List<ApiSample> getLastFewDaysSamples(ApiStationId stationId, ApiMeasurementType measurementType) {
+        return sampleDao.getSamplesOfLastNDays(stationId, measurementType, LAST_FEW_DAYS_WINDOW)
                 .stream()
                 .map(SampleApiService::mapSample)
                 .toList();

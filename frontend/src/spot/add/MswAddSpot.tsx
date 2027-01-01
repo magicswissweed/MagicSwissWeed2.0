@@ -2,6 +2,7 @@ import './MswAddSpot.scss';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import React, {useEffect, useRef, useState} from "react";
 import {Button} from 'react-bootstrap';
+import Modal from "react-bootstrap/Modal";
 import {PiPlus} from 'react-icons/pi';
 import {ApiMeasurementType, ApiSpot, ApiSpotSpotTypeEnum, ApiStation, ApiStationId, SpotsApi} from '../../gen/msw-api-ts';
 import {useUserAuth} from '../../user/UserAuthContext';
@@ -9,7 +10,7 @@ import {AxiosResponse} from "axios";
 import {v4 as uuid} from 'uuid';
 import {authConfiguration} from "../../api/config/AuthConfiguration";
 import {spotsService} from "../../service/SpotsService";
-import {MswAddOrEditSpotModal} from "../MswAddOrEditUtil";
+import {MswAddOrEditSpotForm} from "../MswAddOrEditUtil";
 import {stationsService} from "../../service/StationsService";
 import {MswIcon} from "../../icon/MswIcon";
 
@@ -86,7 +87,8 @@ export const MswAddSpot = () => {
         };
         let response: AxiosResponse<void, any> = await new SpotsApi(config).addPrivateSpot({spot: apiSpot, position: 0})
         if (response.status === 200) {
-            spotsService.fetchData(token).then(handleCancelAddSpotModal);
+            handleCancelAddSpotModal();
+            spotsService.fetchData(token);
         } else {
             alert("Sorry, it looks like we can't add that spot. Maybe the flow is not measured at this station?");
         }
@@ -103,6 +105,9 @@ export const MswAddSpot = () => {
         >
             <MswIcon icon={PiPlus}/>
         </Button>
-        {MswAddOrEditSpotModal(showAddSpotModal, handleCancelAddSpotModal, formRef, handleAddSpotAndCloseModal, spotName, setSpotName, type, setType, setStationId, setStationSelectionError, stations, stationId, stationSelectionError, measurementType, setMeasurementType, minValue, setMinValue, maxValue, setMaxValue, withNotification, setWithNotification, isSubmitButtonDisabled, setIsSubmitButtonDisabled, isEditMode)}
+        <Modal dialogClassName="add-or-edit-modal" show={showAddSpotModal} onHide={handleCancelAddSpotModal}
+               scrollable={true}>
+            {MswAddOrEditSpotForm(handleCancelAddSpotModal, formRef, handleAddSpotAndCloseModal, spotName, setSpotName, type, setType, setStationId, setStationSelectionError, stations, stationId, stationSelectionError, measurementType, setMeasurementType, minValue, setMinValue, maxValue, setMaxValue, withNotification, setWithNotification, isSubmitButtonDisabled, setIsSubmitButtonDisabled, isEditMode)}
+        </Modal>
     </>;
 }
