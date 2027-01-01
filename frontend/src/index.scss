@@ -61,9 +61,21 @@ body {
 
 .modal {
   --bs-modal-padding: 1.25rem;
-  --bs-modal-header-padding: 1.25rem 1.25rem 0.5rem;
+  --bs-modal-header-padding: 1rem 1.25rem;
   --bs-modal-header-border-width: 0;
   --bs-modal-footer-border-width: 0;
+}
+
+.modal-header {
+  color: var(--msw-on-blue);
+  background-color: var(--msw-blue);
+
+  .btn-close {
+    --bs-btn-close-filter: none;
+    --bs-btn-close-opacity: 0.8;
+    --bs-btn-close-hover-opacity: 1;
+    --bs-btn-close-focus-shadow: 0 0 0 0.2rem rgba(var(--msw-on-blue-rgb), 0.5);
+  }
 }
 
 .modal-title {
