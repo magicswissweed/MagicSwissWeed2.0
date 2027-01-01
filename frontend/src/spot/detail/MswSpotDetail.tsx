@@ -2,6 +2,7 @@ import './MswSpotDetail.scss';
 import React, {useState} from "react";
 import {PiArrowSquareOut} from "react-icons/pi";
 import {ApiMeasurementType, ApiSample} from "../../gen/msw-api-ts";
+import {MswCountryFlag} from "../../country/MswCountryFlag";
 import {MswIcon} from "../../icon/MswIcon";
 import {SpotModel} from "../../model/SpotModel";
 import {useUserAuth} from "../../user/UserAuthContext";
@@ -25,6 +26,7 @@ export const MswSpotDetail = ({spot}: MswSpotDetailProps) => {
     return (
         <div className="spot-detail">
             <p className="station-name">
+                <MswCountryFlag countryCode={spot.stationId.country}/>{" "}
                 {spot.station.sourceLink
                     ? <a href={spot.station.sourceLink} target="_blank" rel="noreferrer">
                         {spot.station.label}

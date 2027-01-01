@@ -13,6 +13,7 @@ import {DragDropContext, Draggable, Droppable} from "@hello-pangea/dnd";
 interface SpotListProps {
     title: string,
     spots: Array<SpotModel>,
+    areCountryFlagsShown: boolean,
     isSavingNewOrderAllowed: boolean
 }
 
@@ -69,6 +70,7 @@ export const SpotList = (props: SpotListProps) => {
                                             <div className="draggable-container"
                                                  ref={draggableProvided.innerRef} {...draggableProvided.draggableProps}>
                                                 <Spot spot={spot}
+                                                      isCountryFlagShown={props.areCountryFlagsShown}
                                                       dragHandleProps={draggableProvided.dragHandleProps}/>
                                             </div>
                                         )}

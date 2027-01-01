@@ -6,6 +6,7 @@ import Modal from "react-bootstrap/Modal";
 import {MswStationMap} from "../overview/map/station-map/MswStationMap";
 import './MswAddOrEditUtil.scss';
 import {measurementLabel} from "../helper/ApiMeasurementTypeHelper";
+import {MswCountryFlag} from "../country/MswCountryFlag";
 
 export function MswAddOrEditSpotForm(handleCancelModal: (() => void) | undefined, formRef: React.MutableRefObject<HTMLFormElement | null>, handleSaveAndCloseModal: (e: {
     preventDefault: any
@@ -45,14 +46,6 @@ export function MswAddOrEditSpotForm(handleCancelModal: (() => void) | undefined
     }, [minValue, maxValue, spotName, stationId, stations]);
 
     const unitLabel = measurementLabel(measurementType);
-
-    // Builds the flag emoji from an ISO 3166-1 alpha-2 code: each letter maps to its "regional indicator symbol".
-    const countryEmoji = (country: string) => {
-        if (!/^[A-Z]{2}$/.test(country)) {
-            return '🌍';
-        }
-        return String.fromCodePoint(...[...country].map(c => 0x1F1E6 + c.charCodeAt(0) - 'A'.charCodeAt(0)));
-    };
 
     const sortedStations = useMemo(() => {
         return [...stations].sort((a, b) => a.label.localeCompare(b.label));
@@ -141,7 +134,7 @@ export function MswAddOrEditSpotForm(handleCancelModal: (() => void) | undefined
                                     return (
                                         <div>
                                             <span style={{marginRight: 8}}>
-                                                {countryEmoji(station.id.country)}
+                                                <MswCountryFlag countryCode={station.id.country}/>
                                             </span>
                                             <span>{station.label}</span>
                                         </div>

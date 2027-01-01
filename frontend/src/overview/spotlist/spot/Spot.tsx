@@ -5,6 +5,7 @@ import {MswMeasurement} from './measurement/MswMeasurement';
 import {MswMiniGraph} from "./graph/MswMiniGraph";
 import {PiDotsSixVertical} from 'react-icons/pi';
 import {MswIcon} from '../../../icon/MswIcon';
+import {MswCountryFlag} from '../../../country/MswCountryFlag';
 import {useUserAuth} from '../../../user/UserAuthContext';
 import {Button} from "react-bootstrap";
 import {SpotModel} from "../../../model/SpotModel";
@@ -12,10 +13,11 @@ import {useOpenSpotDetail} from "../../../spot/dialog/MswSpotDialogProvider";
 
 interface SpotProps {
     spot: SpotModel,
+    isCountryFlagShown: boolean,
     dragHandleProps: any
 }
 
-export const Spot = ({spot, dragHandleProps}: SpotProps) => {
+export const Spot = ({spot, isCountryFlagShown, dragHandleProps}: SpotProps) => {
     // @ts-ignore
     const {user} = useUserAuth();
     const openSpotDetail = useOpenSpotDetail();
@@ -50,6 +52,7 @@ export const Spot = ({spot, dragHandleProps}: SpotProps) => {
                  onClick={openDetail}
                  onKeyDown={openDetailWithKeyboard}>
                 <div className="spot-title" ref={spotTitleRef}>
+                    {isCountryFlagShown && <><MswCountryFlag countryCode={spot.stationId.country}/>{" "}</>}
                     {spot.name}
                 </div>
                 <MswMeasurement spot={spot}/>

@@ -51,6 +51,11 @@ export const MswOverviewPage = () => {
         [selectedFlowStatuses]
     );
 
+    const hasSpotsInSeveralCountries = useMemo(
+        () => new Set(spots.map(spot => spot.stationId.country)).size > 1,
+        [spots]
+    );
+
     // @ts-ignore
     const {user, token} = useUserAuth();
 
@@ -163,9 +168,11 @@ export const MswOverviewPage = () => {
             <div className="surfspots">
                 {isNotEmpty(riverSurfSpots) &&
                     <SpotList title="Riversurf" spots={riverSurfSpots}
+                              areCountryFlagsShown={hasSpotsInSeveralCountries}
                               isSavingNewOrderAllowed={areAllFlowStatusEnumsSelected}/>}
                 {isNotEmpty(bungeeSurfSpots) &&
                     <SpotList title="Bungeesurf" spots={bungeeSurfSpots}
+                              areCountryFlagsShown={hasSpotsInSeveralCountries}
                               isSavingNewOrderAllowed={areAllFlowStatusEnumsSelected}/>}
             </div>
             <MswSpotMap riverSurfSpots={riverSurfSpots} bungeeSurfSpots={bungeeSurfSpots}/>
