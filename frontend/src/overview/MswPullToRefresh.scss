@@ -1,0 +1,44 @@
+// pulltorefreshjs would inject its styles at runtime, but the Google Maps loader drops them because of
+// preventGoogleFontsLoading. The class names are given by the library.
+.ptr--ptr {
+  display: flex;
+  align-content: stretch;
+  align-items: flex-end;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.12);
+  font-size: 0.85em;
+  font-weight: bold;
+  text-align: center;
+  pointer-events: none;
+  transition: height 0.3s, min-height 0.3s;
+}
+
+.ptr--box {
+  flex-basis: 100%;
+  padding: 10px;
+  background-color: var(--ptr-bg);
+}
+
+.ptr--pull {
+  transition: none;
+}
+
+.ptr--text {
+  margin-top: 0.33em;
+  color: var(--ptr-text-color);
+}
+
+.ptr--icon {
+  color: var(--ptr-icon-color);
+  transition: transform 0.3s;
+}
+
+.ptr--top {
+  touch-action: pan-x pan-down pinch-zoom;
+}
+
+.ptr--release .ptr--icon {
+  transform: rotate(180deg);
+}

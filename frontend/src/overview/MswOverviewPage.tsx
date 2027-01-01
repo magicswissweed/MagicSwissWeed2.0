@@ -1,4 +1,5 @@
 import "./MswOverviewPage.scss";
+import "./MswPullToRefresh.scss";
 import React, {useEffect, useMemo, useState} from "react";
 import {MswHeader} from '../header/MswHeader';
 import {MswFooter} from '../footer/MswFooter';
@@ -16,51 +17,7 @@ import {MswSpotDialogProvider} from "../spot/dialog/MswSpotDialogProvider";
 import PullToRefresh from "pulltorefreshjs";
 import {isIosPwa} from "../utils/deviceDetection";
 
-const pullToRefreshStyles = `
-.__PREFIX__ptr {
-    box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.12);
-    pointer-events: none;
-    font-size: 0.85em;
-    font-weight: bold;
-    top: 0;
-    height: 0;
-    transition: height 0.3s, min-height 0.3s;
-    text-align: center;
-    width: 100%;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    align-content: stretch;
-}
-
-.__PREFIX__box {
-    padding: 10px;
-    flex-basis: 100%;
-    background-color: var(--ptr-bg);
-}
-
-.__PREFIX__pull {
-    transition: none;
-}
-
-.__PREFIX__text {
-    margin-top: .33em;
-    color: var(--ptr-text-color);
-}
-
-.__PREFIX__icon {
-    color: var(--ptr-icon-color);
-    transition: transform .3s;
-}
-
-.__PREFIX__top {
-    touch-action: pan-x pan-down pinch-zoom;
-}
-
-.__PREFIX__release .__PREFIX__icon {
-    transform: rotate(180deg);
-}
-`;
+const stylesAreInMswPullToRefreshScss = () => '';
 
 function isNotEmpty(array: Array<any> | undefined) {
     return array && array.length > 0;
@@ -140,7 +97,7 @@ export const MswOverviewPage = () => {
                 mainElement: '.App',
                 triggerElement: appWithoutModals,
                 shouldPullToRefresh: isPullAllowed,
-                getStyles: () => pullToRefreshStyles,
+                getStyles: stylesAreInMswPullToRefreshScss,
                 onRefresh() {
                     if (!isPullAllowed()) {
                         return;
