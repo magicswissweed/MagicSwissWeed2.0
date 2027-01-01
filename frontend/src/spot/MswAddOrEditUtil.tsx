@@ -1,12 +1,15 @@
 import React, {useEffect, useMemo} from "react";
 import {ApiMeasurementType, ApiSpotSpotTypeEnum, ApiStation, ApiStationId} from "../gen/msw-api-ts";
-import {Button, Col, Form, Row} from "react-bootstrap";
+import {Button, Form} from "react-bootstrap";
 import {Typeahead} from "react-bootstrap-typeahead";
 import Modal from "react-bootstrap/Modal";
 import {MswStationMap} from "../overview/map/station-map/MswStationMap";
 import './MswAddOrEditUtil.scss';
 import {measurementLabel} from "../helper/ApiMeasurementTypeHelper";
 import {MswCountryFlag} from "../country/MswCountryFlag";
+import {MswSegmentedControl} from "../segmented-control/MswSegmentedControl";
+import {MswSwitch} from "../switch/MswSwitch";
+import {SPOT_TYPE_OPTIONS} from "./spotTypeOptions";
 
 export function MswAddOrEditSpotForm(handleCancelModal: (() => void) | undefined, formRef: React.MutableRefObject<HTMLFormElement | null>, handleSaveAndCloseModal: (e: {
     preventDefault: any
@@ -79,29 +82,16 @@ export function MswAddOrEditSpotForm(handleCancelModal: (() => void) | undefined
                             />
                         </Form.Group>
 
-                        <Form.Label htmlFor="formBasicSpotType">Type of the Spot</Form.Label>
-                        <Form.Group className="mb-3" controlId="formBasicSpotType">
-                            <Form>
-                                <Form.Check
-                                    inline
-                                    type="radio"
-                                    label="Riversurf"
-                                    name="radioTypeGroup"
-                                    id="riversurf"
-                                    checked={type === ApiSpotSpotTypeEnum.RiverSurf}
-                                    onChange={() => setType(ApiSpotSpotTypeEnum.RiverSurf)}
-                                />
-                                <Form.Check
-                                    inline
-                                    type="radio"
-                                    label="Bungeesurf"
-                                    name="radioTypeGroup"
-                                    id="bungeesurf"
-                                    checked={type === ApiSpotSpotTypeEnum.BungeeSurf}
-                                    onChange={() => setType(ApiSpotSpotTypeEnum.BungeeSurf)}
-                                />
-                            </Form>
-                        </Form.Group>
+                        <div className="form-label">Type of the Spot</div>
+                        <div className="mb-3">
+                            <MswSegmentedControl
+                                name="spot-type"
+                                label="Type of the Spot"
+                                options={SPOT_TYPE_OPTIONS}
+                                selectedValue={type}
+                                onSelect={setType}
+                            />
+                        </div>
 
                         <Form.Label htmlFor="formBasicStationId">The measuring station</Form.Label>
                         <Form.Group className="mb-3" controlId="formBasicStationId">
@@ -154,21 +144,16 @@ export function MswAddOrEditSpotForm(handleCancelModal: (() => void) | undefined
 
                         {supportedMeasurements.length > 1 && (
                             <>
-                                <Form.Label htmlFor="formBasicMeasurementType">Measurement</Form.Label>
-                                <Form.Group className="mb-3" controlId="formBasicMeasurementType">
-                                    {supportedMeasurements.map(m => (
-                                        <Form.Check
-                                            key={m}
-                                            inline
-                                            type="radio"
-                                            label={measurementLabel(m)}
-                                            name="radioMeasurementGroup"
-                                            id={`measurement-${m}`}
-                                            checked={measurementType === m}
-                                            onChange={() => setMeasurementType(m)}
-                                        />
-                                    ))}
-                                </Form.Group>
+                                <div className="form-label">Measurement</div>
+                                <div className="mb-3">
+                                    <MswSegmentedControl
+                                        name="measurement-type"
+                                        label="Measurement"
+                                        options={supportedMeasurements.map(m => ({value: m, label: measurementLabel(m)}))}
+                                        selectedValue={measurementType}
+                                        onSelect={setMeasurementType}
+                                    />
+                                </div>
                             </>
                         )}
 
@@ -211,21 +196,7 @@ export function MswAddOrEditSpotForm(handleCancelModal: (() => void) | undefined
                         )}
                     </Form>
 
-                    <Form>
-                        <Row className="align-items-center">
-                            <Col className="text-start">Enable Notifications</Col>
-                            <Col xs="auto">
-                                <Form.Check
-                                    type="switch"
-                                    id="enable-notification-toggle"
-                                    checked={withNotification}
-                                    onChange={() => {
-                                        setWithNotification(!withNotification)
-                                    }}
-                                />
-                            </Col>
-                        </Row>
-                    </Form>
+                    <MswSwitch label="Enable Notifications" isOn={withNotification} onToggle={setWithNotification}/>
                 </div>
                 <div className="container-right">
                     <MswStationMap

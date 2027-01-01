@@ -1,0 +1,51 @@
+@import "../ReactiveMixins";
+
+$track-padding: 4px;
+$thumb-size: 24px;
+$thumb-travel: 24px;
+
+.msw-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: $min-touch-target-size;
+  cursor: pointer;
+
+  .switch-track {
+    flex-shrink: 0;
+    width: $thumb-size + $thumb-travel + 2 * $track-padding;
+    padding: $track-padding;
+    border-radius: var(--msw-radius-control);
+    background-color: rgba(var(--bg-inverted-rgb), 0.08);
+
+    &::before {
+      content: "";
+      display: block;
+      width: $thumb-size;
+      height: $thumb-size;
+      border-radius: calc(var(--msw-radius-control) - #{$track-padding});
+      background-color: rgba(var(--bg-inverted-rgb), 0.5);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+
+  input:checked + .switch-track {
+    background-color: var(--msw-blue);
+
+    &::before {
+      background-color: var(--msw-on-blue);
+      transform: translateX($thumb-travel);
+    }
+  }
+
+  input:focus-visible + .switch-track {
+    outline: 2px solid var(--bg-inverted);
+    outline-offset: 2px;
+  }
+}

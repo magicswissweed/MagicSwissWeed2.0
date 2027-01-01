@@ -17,9 +17,10 @@ const getOffsetPosition = (latitude: number, longitude: number, index: number) =
 
 interface MswSpotMapPropsPerCategory {
     spots: SpotModel[];
+    onMapLoaded: () => void;
 }
 
-export const MswSpotMapPerCategory = ({spots}: MswSpotMapPropsPerCategory) => {
+export const MswSpotMapPerCategory = ({spots, onMapLoaded}: MswSpotMapPropsPerCategory) => {
     const [selectedSpot, setSelectedSpot] = useState<SpotModel | null>(null);
     const [selectedPosition, setSelectedPosition] = useState<google.maps.LatLngLiteral | null>(null);
 
@@ -108,6 +109,7 @@ export const MswSpotMapPerCategory = ({spots}: MswSpotMapPropsPerCategory) => {
     const handleMapLoad = (map: google.maps.Map) => {
         mapRef.current = map;
         updateMap();
+        onMapLoaded();
     };
 
     return (

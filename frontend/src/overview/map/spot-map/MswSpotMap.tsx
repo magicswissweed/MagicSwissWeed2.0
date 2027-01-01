@@ -2,47 +2,47 @@ import './MswSpotMap.scss';
 import React, {useState} from "react";
 import {ApiSpotSpotTypeEnum} from "../../../gen/msw-api-ts";
 import {MswSpotMapPerCategory} from "./per-category/MswSpotMapPerCategory";
-import {Col, Form, Row} from "react-bootstrap";
 import {SpotModel} from "../../../model/SpotModel";
 import {MswGoogleMapsGate} from "../../../map-provider/MswGoogleMapsGate";
+import {MswSegmentedControl} from "../../../segmented-control/MswSegmentedControl";
+import {SPOT_TYPE_OPTIONS} from "../../../spot/spotTypeOptions";
 
 interface MswSpotMapProps {
     riverSurfSpots: Array<SpotModel>,
     bungeeSurfSpots: Array<SpotModel>
 }
 
-export const MswSpotMap: React.FC<MswSpotMapProps> = (props: MswSpotMapProps) => {
-    const [showSpotCategory, setShowSpotCategory] = useState<ApiSpotSpotTypeEnum>(ApiSpotSpotTypeEnum.RiverSurf);
+export const MswSpotMap: React.FC<MswSpotMapProps> = ({riverSurfSpots, bungeeSurfSpots}: MswSpotMapProps) => {
+    const [selectedCategory, setSelectedCategory] = useState<ApiSpotSpotTypeEnum>(ApiSpotSpotTypeEnum.RiverSurf);
+    const [isMapLoaded, setIsMapLoaded] = useState(false);
 
-    return <>
+    const hasBothCategories = riverSurfSpots.length > 0 && bungeeSurfSpots.length > 0;
+    const onlyAvailableCategory = bungeeSurfSpots.length > 0 ?
+        ApiSpotSpotTypeEnum.BungeeSurf : ApiSpotSpotTypeEnum.RiverSurf;
+    const shownCategory = hasBothCategories ? selectedCategory : onlyAvailableCategory;
+
+    return (
         <div className='map-including-switch-container'>
             <div className="map-container">
                 <MswGoogleMapsGate>
-                    <MswSpotMapPerCategory spots={showSpotCategory === ApiSpotSpotTypeEnum.RiverSurf ?
-                        props.riverSurfSpots : props.bungeeSurfSpots}/>
+                    <MswSpotMapPerCategory
+                        spots={shownCategory === ApiSpotSpotTypeEnum.RiverSurf ? riverSurfSpots : bungeeSurfSpots}
+                        onMapLoaded={() => setIsMapLoaded(true)}
+                    />
                 </MswGoogleMapsGate>
             </div>
 
-            <Form>
-                <Row className="align-items-center">
-                    <Col className="text-end">Riversurf</Col>
-                    <Col xs="auto">
-                        <Form.Check
-                            type="switch"
-                            id="graph-toggle"
-                            checked={showSpotCategory === ApiSpotSpotTypeEnum.BungeeSurf}
-                            onChange={() => {
-                                if (showSpotCategory === ApiSpotSpotTypeEnum.RiverSurf) {
-                                    setShowSpotCategory(ApiSpotSpotTypeEnum.BungeeSurf)
-                                } else {
-                                    setShowSpotCategory(ApiSpotSpotTypeEnum.RiverSurf)
-                                }
-                            }}
-                        />
-                    </Col>
-                    <Col className="text-start">Bungeesurf</Col>
-                </Row>
-            </Form>
+            {isMapLoaded && hasBothCategories &&
+                <div className="spot-category-switch">
+                    <MswSegmentedControl
+                        name="spot-category"
+                        label="Spots shown on the map"
+                        options={SPOT_TYPE_OPTIONS}
+                        selectedValue={selectedCategory}
+                        onSelect={setSelectedCategory}
+                    />
+                </div>
+            }
         </div>
-    </>;
+    );
 };
